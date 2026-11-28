@@ -58,7 +58,7 @@ function ChuThich() {
 // ---------- /form ----------
 
 export const metaForm = (lang: Lang) =>
-  meta("/form", "Phong độ các đội bóng: bảng form 5 trận gần nhất", "Đội phong độ tốt nhất, sân nhà và sân khách tốt nhất, ghi bàn nhiều nhất, thủng lưới ít nhất, chuỗi bất bại: xếp từ 5 trận giải gần nhất của các đội ở Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1 và hơn nữa.", lang);
+  meta("/form", "Phong độ các đội bóng: form 5 trận gần nhất", `Xếp phong độ 5 trận giải gần nhất của các đội ở ${tepXgDoi().giai.length} giải: sân nhà, sân khách, ghi bàn, thủng lưới và chuỗi bất bại.`, lang);
 
 export function TrangForm({ lang }: { lang: Lang }) {
   const tep = tepXgDoi();
