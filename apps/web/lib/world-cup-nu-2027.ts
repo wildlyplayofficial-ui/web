@@ -12,6 +12,7 @@ const CHUA_CONG_BO = "Chưa công bố";
 export const DU_LIEU: DuLieuTrang = {
   duong: "/world-cup-nu-2027",
   h1: "World Cup nữ 2027: lịch thi đấu, đội có vé, Việt Nam có dự không",
+  tua: "World Cup nữ 2027: lịch thi đấu, đội có vé",
   moTa: "World Cup nữ 2027 đá từ 24/6 đến 25/7/2027 tại Brazil, 32 đội. Việt Nam không có vé. 20 đội đã có vé tính đến 28/11/2026. Lịch từng trận: chưa công bố.",
   ogPhu: "24/6 – 25/7/2027 · Brazil · 32 đội",
   capNhat: CAP_NHAT,
