@@ -32,13 +32,13 @@ export function metadataLich2027(d: DuLieuTrang, lang: Lang): Metadata {
   const h = hinhLich2027(d.duong);
   const og = `${h.src}?v=${OG_VERSION}`;
   return {
-    title: d.h1,
+    title: d.tua ?? d.h1,
     description: d.moTa,
     alternates: buildAlternates(d.duong, lang),
     robots: { index: true, follow: true },
     openGraph: {
       locale: "vi_VN",
-      title: `${d.h1} | banhbong.net`,
+      title: `${d.tua ?? d.h1} | banhbong.net`,
       description: d.moTa,
       images: [{ url: og, width: h.width, height: h.height, alt: h.alt }],
     },

@@ -12,6 +12,7 @@ const CHUA_CONG_BO = "Chưa công bố";
 export const DU_LIEU: DuLieuTrang = {
   duong: "/sea-games-2027",
   h1: "SEA Games 2027: tổ chức ở đâu, ngày khai mạc, bóng đá đá ở đâu",
+  tua: "SEA Games 2027: ngày khai mạc, địa điểm",
   moTa: "SEA Games 2027 (SEA Games 34) diễn ra 18-29/9/2027 tại Malaysia. Bóng đá đá ở Johor. Lịch từng trận và độ tuổi cầu thủ: chưa công bố.",
   ogPhu: "18 – 29/9/2027 · Malaysia",
   capNhat: CAP_NHAT,
