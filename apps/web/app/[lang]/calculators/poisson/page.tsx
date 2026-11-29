@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buildAlternates, getDict, resolveLang, withLang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { PoissonCalculator } from "./calculator";
+import { NOINDEX_FOLLOW } from "@/lib/chi-muc";
 
 export const revalidate = 86400;
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: NAME,
     description: DESC,
     alternates: buildAlternates("/calculators/poisson", lang),
+    robots: NOINDEX_FOLLOW,
     openGraph: {
       title: `${NAME} | banhbong.net`,
       description: DESC,

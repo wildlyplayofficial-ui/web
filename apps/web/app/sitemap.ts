@@ -199,6 +199,8 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
   // /daily-board, /archive, /stats, /matches, /analysis, /news, /guides, /ket-qua,
   // /calculators/*, /responsible-play. Trước đó đã rút: /keo, /play/*, /daily-line (301),
   // /track-record + /transparency (noindex).
+  // Sau đó chuyển sang noindex,follow vì trang mỏng: /learn, /daily-board (16/11);
+  // /calculators + 4 công cụ, /donate, /admin (29/11).
   const staticRoutes: MetadataRoute.Sitemap = ([
     { url: BASE, changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/du-doan`, changeFrequency: "daily", priority: 0.8 },
