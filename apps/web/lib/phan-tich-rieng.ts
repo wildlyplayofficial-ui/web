@@ -34,21 +34,21 @@ const NGOAI_HANG_ANH: PhanTichRieng = {
       tieuDe: "Cuộc đua vô địch: Arsenal hơn 6 điểm dù hòa ở Newcastle",
       noiDung: [
         "Arsenal có 28 điểm sau 11 trận (9 thắng, 1 hòa, 1 thua), hơn Brighton và Manchester City 6 điểm. Trận hòa 2-2 trên sân Newcastle ở vòng 11 làm dừng chuỗi thắng, nhưng vì cả hai đội bám đuổi cùng mất điểm nên khoảng cách còn nới rộng thêm 1 điểm so với sau vòng 10. Hàng thủ vẫn là nền tảng: Arsenal thủng 7 bàn, ít nhất giải, và giữ sạch lưới 7 trận.",
-        "Điểm cần lưu ý là hàng công. Arsenal ghi 17 bàn, 1,55 bàn mỗi trận, kém Brighton 9 bàn và kém Man City 5 bàn. Hiệu số xG trừ xGA của họ là +0,76 mỗi trận, giờ xếp thứ hai, chỉ sau Man City. Lực lượng đang mỏng: Saka chấn thương đùi, dự kiến trở lại khoảng 20/12, Zubimendi chấn thương gân kheo chưa rõ ngày về, còn thủ môn Raya chấn thương vai, khoảng 50% khả năng ra sân.",
+        "Điểm cần lưu ý là hàng công. Arsenal ghi 17 bàn, 1,55 bàn mỗi trận, kém Brighton 9 bàn và kém Man City 5 bàn. Hiệu số xG trừ xGA của họ là +0,76 mỗi trận, giờ xếp thứ hai, chỉ sau Man City.",
       ],
     },
     {
       tieuDe: "Brighton và Man City: cùng 22 điểm, cùng hụt hơi",
       noiDung: [
-        "Brighton thua 0-2 trên sân Hull City, trận thua thứ hai trong 5 vòng gần nhất. Họ vẫn ghi nhiều nhất giải với 26 bàn và chỉ thủng 9, hiệu số +17, nên đứng trên Man City nhờ hiệu số. Mức ghi bàn vượt xG đã giảm từ khoảng 0,67 xuống 0,40 bàn mỗi trận, đúng như số liệu báo trước. Mitoma chấn thương gân kheo và Costinha bị treo giò, cả hai dự kiến trở lại khoảng 2/12. Groß, người dẫn đầu kiến tạo cùng Wirtz với 6 lần, đang mang 4 thẻ vàng.",
-        "Man City hòa Fulham 1-1 trên sân nhà, nâng chuỗi không thắng lên 4 trận (thua 3, hòa 1). Năm trận gần nhất họ chỉ có 4 điểm và thủng 9 bàn. Nghịch lý là hiệu số xG +0,77 mỗi trận của City vẫn cao nhất giải, và họ tạo ra 2,0 xG mỗi trận, cũng nhiều nhất. Haaland vẫn dẫn đầu danh sách ghi bàn với 9 bàn (xG 8,09). Semenyo tiếp tục nghỉ vì chấn thương đầu gối.",
+        "Brighton thua 0-2 trên sân Hull City, trận thua thứ hai trong 5 vòng gần nhất. Họ vẫn ghi nhiều nhất giải với 26 bàn và chỉ thủng 9, hiệu số +17, nên đứng trên Man City nhờ hiệu số. Mức ghi bàn vượt xG đã giảm từ khoảng 0,67 xuống 0,40 bàn mỗi trận, đúng như số liệu báo trước.",
+        "Man City hòa Fulham 1-1 trên sân nhà, nâng chuỗi không thắng lên 4 trận (thua 3, hòa 1). Năm trận gần nhất họ chỉ có 4 điểm và thủng 9 bàn. Nghịch lý là hiệu số xG +0,77 mỗi trận của City vẫn cao nhất giải, và họ tạo ra 2,0 xG mỗi trận, cũng nhiều nhất. Haaland vẫn dẫn đầu danh sách ghi bàn với 9 bàn (xG 8,09).",
       ],
     },
     {
       tieuDe: "Top 4: Liverpool chỉ kém nhóm nhì 1 điểm, Bournemouth thắng 5 trận liền",
       noiDung: [
-        "Liverpool thắng Manchester United 4-0, có 21 điểm, kém Brighton và Man City đúng 1 điểm. Bốn trong 5 trận gần nhất họ thắng, ghi 11 bàn và chỉ thủng 3. Isak có 7 bàn, Wirtz 6 kiến tạo. Danh sách vắng mặt vẫn dài: Ekitiké (gân Achilles), Bradley và Leoni (đầu gối, dự kiến trở lại khoảng 12/12), còn Gakpo và Gravenberch chỉ khoảng 75% khả năng ra sân.",
-        "Bournemouth thắng Nottingham Forest 2-0, chuỗi thắng lên 5 trận, ghi 11 bàn và chỉ thủng 1 trong giai đoạn này. Với 18 điểm, họ đứng thứ 5, kém Liverpool 3 điểm, và hiệu số xG +0,69 xếp thứ ba giải. Evanilson có 6 bàn. Silva, Smith và Tavernier vẫn đang mang 4 thẻ vàng. Phía sau là Brentford (thắng Everton 4-0) và Leeds (thắng 4-1 trên sân Chelsea) cùng 17 điểm. Chelsea và Everton cùng 16 điểm nhưng thua đậm ở vòng này, và Chelsea thua 3 trong 5 trận gần nhất, hiệu số xG -0,28.",
+        "Liverpool thắng Manchester United 4-0, có 21 điểm, kém Brighton và Man City đúng 1 điểm. Bốn trong 5 trận gần nhất họ thắng, ghi 11 bàn và chỉ thủng 3. Isak có 7 bàn, Wirtz 6 kiến tạo.",
+        "Bournemouth thắng Nottingham Forest 2-0, chuỗi thắng lên 5 trận, ghi 11 bàn và chỉ thủng 1 trong giai đoạn này. Với 18 điểm, họ đứng thứ 5, kém Liverpool 3 điểm, và hiệu số xG +0,69 xếp thứ ba giải. Evanilson có 6 bàn. Phía sau là Brentford (thắng Everton 4-0) và Leeds (thắng 4-1 trên sân Chelsea) cùng 17 điểm. Chelsea và Everton cùng 16 điểm nhưng thua đậm ở vòng này, và Chelsea thua 3 trong 5 trận gần nhất, hiệu số xG -0,28.",
       ],
     },
     {
@@ -56,6 +56,15 @@ const NGOAI_HANG_ANH: PhanTichRieng = {
       noiDung: [
         "Crystal Palace vẫn đứng cuối với 7 điểm sau khi thua Coventry 2-3. Đây là trận thua thứ 5 liên tiếp, trong 5 trận đó họ thủng 15 bàn. Palace thủng 27 bàn, nhiều nhất giải, và hiệu số xG -0,77 cũng tệ nhất. Manchester United hạng 19 có 8 điểm (1 thắng, 5 hòa, 5 thua), chưa giữ sạch lưới trận nào và chỉ lấy 2 điểm trong 5 vòng gần nhất. United tạo ra 1,66 xG mỗi trận nhưng chỉ ghi 1,27 bàn, còn hàng thủ để đối thủ tạo 2,02 xG mỗi trận.",
         "Sunderland hạng 18 và Nottingham Forest hạng 17 cùng 9 điểm. Sunderland ghi 8 bàn sau 11 trận, ít nhất giải. Forest là đội chơi tốt hơn kết quả rõ nhất: hiệu số xG +0,34, thứ sáu giải, nhưng mỗi trận ghi ít hơn xG khoảng 0,79 bàn, mức hụt lớn nhất Ngoại hạng Anh. Phía trên, Ipswich và Fulham cùng 11 điểm, Coventry 12 điểm. Ipswich chỉ có 2 điểm trong 5 trận gần nhất và chưa giữ sạch lưới trận nào. Từ hạng 20 lên hạng 13 chỉ cách 6 điểm, còn 27 vòng.",
+      ],
+    },
+    {
+      tieuDe: "Lực lượng và thẻ phạt sau vòng 11",
+      anSau: "2026-12-02T00:00:00+07:00",
+      noiDung: [
+        "Arsenal đang mỏng lực lượng: Saka chấn thương đùi, dự kiến trở lại khoảng 20/12, Zubimendi chấn thương gân kheo chưa rõ ngày về, còn thủ môn Raya chấn thương vai, khoảng 50% khả năng ra sân. Man City có Semenyo tiếp tục nghỉ vì chấn thương đầu gối.",
+        "Brighton có Mitoma chấn thương gân kheo và Costinha bị treo giò, cả hai dự kiến trở lại khoảng 2/12. Danh sách vắng mặt của Liverpool vẫn dài: Ekitiké (gân Achilles), Bradley và Leoni (đầu gối, dự kiến trở lại khoảng 12/12), còn Gakpo và Gravenberch chỉ khoảng 75% khả năng ra sân.",
+        "Về thẻ phạt, Groß (Brighton), người dẫn đầu kiến tạo cùng Wirtz với 6 lần, cùng Silva, Smith và Tavernier (Bournemouth) đang mang 4 thẻ vàng.",
       ],
     },
     {
