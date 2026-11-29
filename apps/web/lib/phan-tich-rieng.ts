@@ -257,7 +257,7 @@ const CUP_C1: PhanTichRieng = {
     {
       tieuDe: "Cách đọc bảng 36 đội",
       noiDung: [
-        "Cúp C1 mùa này dùng thể thức league phase: 36 đội xếp chung một bảng, mỗi đội đá 8 trận với 8 đối thủ khác nhau. Theo bài thể thức trên banhbong.net, sau 8 lượt top 8 vào thẳng vòng 1/8, các đội hạng 9 đến 24 đá play-off hai lượt, còn hạng 25 trở xuống bị loại. Mới qua 4 vòng nên mỗi đội còn đúng 4 trận, và các vạch 8, 24 chưa đội nào chắc chắn. Vì vậy bài này đọc bảng theo từng vạch thay vì chỉ nhìn đội đầu bảng.",
+        "Cúp C1 mùa này dùng thể thức league phase: 36 đội xếp chung một bảng, mỗi đội đá 8 trận với 8 đối thủ khác nhau. Theo bài thể thức trên banhbong.net, sau 8 lượt top 8 vào thẳng vòng 1/8, các đội hạng 9 đến 24 đá play-off hai lượt, còn hạng 25 trở xuống bị loại. Tại thời điểm viết, mới qua 4 vòng nên mỗi đội còn đúng 4 trận, và chưa đội nào chắc chắn ở các vạch 8, 24. Vì vậy bài này đọc bảng theo từng vạch thay vì chỉ nhìn đội đầu bảng.",
       ],
     },
     {
@@ -271,7 +271,7 @@ const CUP_C1: PhanTichRieng = {
       tieuDe: "Vạch hạng 24: sáu đội cùng 4 điểm",
       noiDung: [
         "Roma (hạng 20), Shakhtar Donetsk, Viking, Atlético Madrid, PSV Eindhoven (hạng 24) và Bodø/Glimt (hạng 25) cùng có 4 điểm. Chỉ hiệu số tách PSV (-1) khỏi Bodø/Glimt (-5). Atlético mới có 4 bàn sau 4 trận. Roma ghi 10 bàn nhưng thủng 8, mới thắng 1 trận.",
-        "Ngay dưới vạch này là Porto, Napoli, Villarreal, AEK Athens, RB Leipzig, Sabah, Feyenoord và Lens, cùng 3 điểm. Napoli và RB Leipzig đều là đội mạnh ở giải trong nước, nhưng mới thắng 1 trận mỗi đội. Vì chỉ còn 4 trận, một chuỗi thắng sẽ đủ để đổi hạng rất nhiều.",
+        "Ngay dưới vạch này là Porto, Napoli, Villarreal, AEK Athens, RB Leipzig, Sabah, Feyenoord và Lens, cùng 3 điểm. Napoli và RB Leipzig đều là đội mạnh ở giải trong nước, nhưng mới thắng 1 trận mỗi đội. Sau vòng 4, mỗi đội còn 4 trận, nên một chuỗi thắng đủ để đổi hạng rất nhiều.",
       ],
     },
     {
@@ -305,8 +305,15 @@ const THEO_GIAI: Record<string, PhanTichRieng> = {
   "champions-league": CUP_C1,
 };
 
-export function phanTichRieng(slug: string, bayGio: number = Date.now()): PhanTichRieng | null {
+/** Quá hạn này kể từ ngày dữ liệu thì khối phải nói rõ số liệu đã cũ. */
+const HAN_SO_LIEU_MS = 14 * 24 * 60 * 60 * 1000;
+
+export function phanTichRieng(slug: string, bayGio: number = Date.now()): (PhanTichRieng & { daCu: boolean }) | null {
   const pt = THEO_GIAI[slug];
   if (!pt) return null;
-  return { ...pt, doan: pt.doan.filter((d) => !d.anSau || Date.parse(d.anSau) > bayGio) };
+  return {
+    ...pt,
+    doan: pt.doan.filter((d) => !d.anSau || Date.parse(d.anSau) > bayGio),
+    daCu: bayGio - Date.parse(`${pt.capNhatIso}T00:00:00+07:00`) > HAN_SO_LIEU_MS,
+  };
 }
