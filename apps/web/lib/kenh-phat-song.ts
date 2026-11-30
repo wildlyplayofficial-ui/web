@@ -48,7 +48,21 @@ const THEO_MA: Readonly<Record<string, KenhGiai>> = {
   "ucl-2026": { giai: "Cúp C1", kenh: "TV360, VTVcab", ghiChu: "TV360 phát đầy đủ, VTVcab phát một số trận", nguon: TUOI_TRE, bai: "xem-cup-c1-2026-27-o-dau-vtvcab", tenBai: "xem Cúp C1 2026/27 ở đâu", linkChu: "Cách xem Cúp C1 2026/27" },
 };
 
-export const BANG_KENH: readonly KenhGiai[] = Object.values(THEO_MA);
+/** Chỉ hiện ở bảng, chưa nối vào trang trận. */
+const V_LEAGUE = {
+  giai: "V-League",
+  kenh: "FPT Play",
+  ghiChu: "Một số trận có thêm trên VTV6 và HTV Thể thao",
+  nguon: {
+    ten: "VTC News, 27/11/2026",
+    url: "https://vtcnews.vn/day-du-lich-thi-dau-v-league-2026-2027-vong-9-moi-nhat-ar1053961.html",
+  },
+};
+
+export const BANG_KENH: ReadonlyArray<Pick<KenhGiai, "giai" | "kenh" | "ghiChu" | "nguon">> = [
+  ...Object.values(THEO_MA),
+  V_LEAGUE,
+];
 
 /** Khớp theo TIỀN TỐ tên giải. `MatchData.league` là chuỗi hiển thị dạng
  *  "Premier League 2026-27" nên phải bỏ phần mùa giải khi so. */
