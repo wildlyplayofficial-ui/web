@@ -10,6 +10,7 @@ import { getDict, withLang, type Lang } from "@/lib/i18n";
 import { canonicalTrang } from "@/lib/canonical-trang";
 import type { AnalysisArticle } from "@/lib/types";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 
 /** Nhãn tiếng Việt của loại bài Desk. */
 const DESK_KIND_LABELS: Record<string, string> = {
@@ -212,12 +213,16 @@ export async function AnalysisView({ lang, sp }: { lang: Lang; sp: Sp }) {
         </>
       )}
 
-      <p className="pb-10 pt-2 text-center text-sm text-muted">
+      <p className="pt-2 text-center text-sm text-muted">
         Muốn tự tính số liệu?{" "}
         <Link href={withLang("/calculators", lang)} className="font-semibold text-brand hover:underline">
           Mở công cụ tính miễn phí &rarr;
         </Link>
       </p>
+
+      <div className="pb-10">
+        <KhoiLinkDuDoan chu="/analysis" lang={lang} />
+      </div>
     </div>
   );
 }

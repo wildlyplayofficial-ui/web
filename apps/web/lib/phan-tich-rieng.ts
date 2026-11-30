@@ -248,7 +248,7 @@ const LIGUE_1: PhanTichRieng = {
 };
 
 const CUP_C1: PhanTichRieng = {
-  tieuDe: "Nhận định Cúp C1 sau vòng 4 league phase: PSG và Real Madrid cùng 12 điểm, chín đội dồn ở mức 9 điểm",
+  tieuDe: "Nhận định Cúp C1 sau lượt 4 vòng phân hạng: PSG và Real Madrid cùng 12 điểm, chín đội dồn ở mức 9 điểm",
   capNhat: "19/11/2026",
   capNhatIso: "2026-11-19",
   tacGia: "Ban biên tập banhbong.net",
@@ -257,7 +257,7 @@ const CUP_C1: PhanTichRieng = {
     {
       tieuDe: "Cách đọc bảng 36 đội",
       noiDung: [
-        "Cúp C1 mùa này dùng thể thức league phase: 36 đội xếp chung một bảng, mỗi đội đá 8 trận với 8 đối thủ khác nhau. Theo bài thể thức trên banhbong.net, sau 8 lượt top 8 vào thẳng vòng 1/8, các đội hạng 9 đến 24 đá play-off hai lượt, còn hạng 25 trở xuống bị loại. Tại thời điểm viết, mới qua 4 vòng nên mỗi đội còn đúng 4 trận, và chưa đội nào chắc chắn ở các vạch 8, 24. Vì vậy bài này đọc bảng theo từng vạch thay vì chỉ nhìn đội đầu bảng.",
+        "Cúp C1 mùa này dùng thể thức vòng phân hạng: 36 đội xếp chung một bảng, mỗi đội đá 8 trận với 8 đối thủ khác nhau. Theo bài thể thức trên banhbong.net, sau 8 lượt top 8 vào thẳng vòng 1/8, các đội hạng 9 đến 24 đá play-off hai lượt, còn hạng 25 trở xuống bị loại. Tại thời điểm viết, mới qua 4 vòng nên mỗi đội còn đúng 4 trận, và chưa đội nào chắc chắn ở các vạch 8, 24. Vì vậy bài này đọc bảng theo từng vạch thay vì chỉ nhìn đội đầu bảng.",
       ],
     },
     {

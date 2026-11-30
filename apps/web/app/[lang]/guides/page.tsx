@@ -7,6 +7,7 @@ import { getDict, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import type { PostListItem } from "@/lib/types";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { biaUrl, hasBia } from "@/lib/bia-guide";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 
 export const revalidate = 3600;
 
@@ -130,6 +131,10 @@ export default async function GuidesPage({ params }: Props) {
           </p>
         </div>
       )}
+
+      <div className="pb-10">
+        <KhoiLinkDuDoan chu="/guides" lang={lang} />
+      </div>
     </div>
   );
 }

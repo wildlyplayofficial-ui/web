@@ -13,6 +13,7 @@ import { getCompetitionFixtures, getStandingsCompetitions } from "@/lib/standing
 import { localizedCompetitionName } from "@/lib/competition-logos";
 import { teamBadge } from "@/lib/team-badges";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 import { HomeNextMatches, type StripMatch } from "@/components/home-next-matches";
 import { ScrollRow } from "@/components/scroll-row";
 import { TeamCrest } from "@/components/team-crest";
@@ -656,6 +657,8 @@ export async function NewsView({ lang, sp }: { lang: Lang; sp: Sp }) {
           </div>
         </>
       )}
+
+      <KhoiLinkDuDoan chu="/news" lang={lang} />
     </div>
   );
 }

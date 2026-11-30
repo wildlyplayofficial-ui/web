@@ -7,6 +7,7 @@ import { getDict, withLang, type Lang } from "@/lib/i18n";
 import { canonicalTrang } from "@/lib/canonical-trang";
 import { MatchDateGroups } from "./match-date-groups";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 
 export function metadataTrang(lang: Lang, sp: Sp): Metadata {
   const dict = getDict(lang);
@@ -231,6 +232,10 @@ export async function MatchesView({ lang, sp }: { lang: Lang; sp: Sp }) {
           )}
         </nav>
       )}
+
+      <div className="pb-10">
+        <KhoiLinkDuDoan chu="/matches" lang={lang} />
+      </div>
     </div>
   );
 }
