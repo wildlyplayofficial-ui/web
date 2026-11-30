@@ -155,7 +155,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "vi_VN",
       title: `${title} | banhbong.net`,
       description,
-      images: [{ url: `/api/og/editorial?title=${encodeURIComponent(compName)}&subtitle=Standings%2C%20fixtures%2C%20and%20predictions&color=${encodeURIComponent(LEAGUE_COLORS[slug] ?? "")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
+      images: [{ url: `/api/og/editorial?title=${encodeURIComponent(compName)}&subtitle=${encodeURIComponent("Bảng xếp hạng, lịch thi đấu và dự đoán")}&color=${encodeURIComponent(LEAGUE_COLORS[slug] ?? "")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
   };
 }

@@ -44,7 +44,7 @@ export function metadataTrang(lang: Lang, sp: Sp): Metadata {
       locale: "vi_VN",
       title: `${dict.news.title} | banhbong.net`,
       description: dict.news.subtitle,
-      images: [{ url: `/api/og/editorial?title=News&subtitle=Match%20news%20and%20updates&v=${OG_VERSION}`, width: 1200, height: 630 }],
+      images: [{ url: `/api/og/editorial?title=${encodeURIComponent("Tin Bóng Đá")}&subtitle=${encodeURIComponent("Tin trận đấu và cập nhật mới")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
     ...canonicalTrang("/news", lang, sp),
   };

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "vi_VN",
       title: `${title} | banhbong.net`,
       description,
-      images: [{ url: `/api/og/editorial?title=Competitions&subtitle=Standings%2C%20fixtures%2C%20and%20predictions%20by%20league&v=${OG_VERSION}`, width: 1200, height: 630 }],
+      images: [{ url: `/api/og/editorial?title=${encodeURIComponent("Các Giải Đấu")}&subtitle=${encodeURIComponent("Bảng xếp hạng, lịch thi đấu và dự đoán theo giải")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
     alternates: buildAlternates("/competitions", lang),
   };
