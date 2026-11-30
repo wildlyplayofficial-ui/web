@@ -7,6 +7,7 @@ import { laBlogLichCaMua, laTrangLichCaMua } from "@/lib/chi-muc";
 import { resolveLang, withLang, type Lang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
+import { BangKenhGiai } from "@/components/bang-kenh-giai";
 
 /**
  * Hub /xem-bong-da-o-dau (16/11/2026). GSC: nhóm "xem … ở đâu / lịch cả mùa / đá mấy giờ" là nhóm
@@ -141,6 +142,8 @@ export default async function XemBongDaODau({ params }: Props) {
           <p>Danh sách tự cập nhật khi có bài mới. Bấm vào tên bài để xem chi tiết từng giải.</p>
         </div>
       </section>
+
+      <BangKenhGiai />
 
       {bang.length > 0 && (
         <section aria-labelledby="theo-giai" className="pb-8">
