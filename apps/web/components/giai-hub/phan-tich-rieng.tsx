@@ -10,6 +10,11 @@ export function PhanTichRieng({ slug }: { slug: string }) {
       <p className="text-sm text-muted">
         {pt.tacGia} · cập nhật <time dateTime={pt.capNhatIso}>{pt.capNhat}</time> (số liệu sau vòng {pt.sauVong})
       </p>
+      {pt.daCu && (
+        <p className="mt-2 text-sm font-semibold text-ink">
+          Bài viết theo số liệu chốt ngày {pt.capNhat}. Thứ hạng, phong độ và lực lượng hiện tại có thể đã khác.
+        </p>
+      )}
       <div className="mt-3 space-y-5">
         {pt.doan.map((d) => (
           <div key={d.tieuDe}>

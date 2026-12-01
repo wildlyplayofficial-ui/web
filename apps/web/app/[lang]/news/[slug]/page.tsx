@@ -13,6 +13,7 @@ import { getNewsItemBySlug, getHeadline, getBody, getKickoffByMatchId } from "@/
 import { getTeamHub } from "@/lib/teams";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { LocalDate } from "@/components/local-date";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 import { LocalKickoffTime } from "@/components/local-kickoff-time";
 import { locales } from "@/lib/format";
 import { buildAlternates, getDict, resolveLang, withLang, type Lang } from "@/lib/i18n";
@@ -23,7 +24,7 @@ export const dynamic = "force-static";
 export async function generateStaticParams() {
   return [];
 }
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const BASE = "https://www.banhbong.net";
 
@@ -253,6 +254,8 @@ export default async function NewsDetail({ params }: Props) {
           {dict.nav.standings} &rarr;
         </Link>
       </nav>
+
+      <KhoiLinkDuDoan chu={`/news/${slug}`} lang={lang} />
 
       <p className="mt-10 border-t border-line pt-4 text-xs text-muted">
         {authorByName(item.byline)?.disclosure ?? dict.watching.disclosureWatching}
