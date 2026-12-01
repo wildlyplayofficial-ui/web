@@ -6,7 +6,7 @@ import type { GiaiTrang } from "@/lib/du-doan-loc";
 import { ngayThang, thuVN } from "@/lib/du-doan-tran";
 import { tomTatGiai } from "@/lib/du-doan-loc";
 import { bangTheoNgay, faqGiai } from "@/lib/du-doan-tong-quan";
-import type { HubGiaiData, NgayDuDoan } from "@/lib/giai-hub";
+import type { HubTheoTuoi, NgayDuDoan } from "@/lib/giai-hub";
 import { gioiThieuGiai } from "@/lib/gioi-thieu-giai";
 import { withLang, type Lang } from "@/lib/i18n";
 import { duongTipGiai } from "@/lib/tip-giai";
@@ -34,7 +34,7 @@ interface Props {
   compName: string;
   mua: string;
   giai: GiaiTrang;
-  data: HubGiaiData;
+  data: HubTheoTuoi;
   ngay: NgayDuDoan[];
   /** Bảng xếp hạng đầy đủ (LeagueTable + tab sân nhà/khách) dựng sẵn ở trang. */
   bang: ReactNode;
@@ -111,7 +111,7 @@ export function HubGiai(p: Props) {
       <header className="pt-6 pb-4">
         <h1 className="font-display text-[26px] font-bold leading-tight sm:text-3xl">{`Lịch thi đấu, kết quả, dự đoán ${compName} ${mua}`}</h1>
         <p className="mt-2 text-sm text-muted">
-          {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
+          {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, data.ngayChot ? `số liệu cầu thủ chốt ngày ${data.ngayChot}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
         </p>
         {/* Peter 15/11: đoạn giới thiệu cho SEO/GEO kiểu PredictZ, chỉ ghi điều mình làm thật. */}
         {tomTat && <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink">{tomTat}</p>}
@@ -184,7 +184,9 @@ export function HubGiai(p: Props) {
           <Khoi
             id="luc-luong"
             tieuDe={data.coTreoGio ? "Lực lượng: chấn thương & treo giò" : "Chấn thương"}
-            phu={`${soVang} cầu thủ có thể vắng${data.vongToi ? ` ở vòng ${data.vongToi}` : ""}`}
+            phu={data.ngayChot
+              ? `Danh sách chốt ngày ${data.ngayChot}: ${soVang} cầu thủ`
+              : `${soVang} cầu thủ có thể vắng${data.vongToi ? ` ở vòng ${data.vongToi}` : ""}`}
           >
             <LucLuong data={data} />
           </Khoi>
