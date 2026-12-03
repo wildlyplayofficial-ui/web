@@ -5,8 +5,8 @@
  */
 import type { DuLieuTrang } from "@/lib/lich-2027-kieu";
 
-export const CAP_NHAT = "29/11/2026";
-export const CAP_NHAT_ISO = "2026-11-29";
+export const CAP_NHAT = "3/12/2026";
+export const CAP_NHAT_ISO = "2026-12-03";
 const CHUA_CONG_BO = "Chưa công bố";
 
 export const DU_LIEU: DuLieuTrang = {
@@ -46,7 +46,8 @@ export const DU_LIEU: DuLieuTrang = {
       tieuDe: "22 đội đã có vé dự World Cup nữ 2027",
       doan: [
         "Tính đến ngày 29/11/2026 đã có 22 đội: 18 đội trong danh sách của ESPN, cộng thêm Mỹ, Jamaica, Canada và Mexico sau tứ kết Concacaf W Championship ngày 27 và 28/11 (giờ Mỹ). Danh sách dưới đây sẽ đổi.",
-        "Các mốc vòng loại còn lại: play-off châu Âu (8 cặp, 26/11 – 5/12/2026); play-in Concacaf ngày 2/12 (giờ Mỹ) gồm El Salvador – Costa Rica và Panama – Haiti, tranh 2 suất dự play-off liên lục địa; play-off liên lục địa.",
+        "Các mốc vòng loại còn lại: play-off châu Âu (8 cặp, 26/11 – 5/12/2026); play-off liên lục địa.",
+        "Play-in Concacaf ngày 2/12 (giờ Mỹ) đã xong: Haiti thắng Panama 6-0; El Salvador hòa Costa Rica 1-1 rồi thắng luân lưu 3-1. Haiti và El Salvador giành quyền dự play-off liên lục địa, chưa phải vé vòng chung kết.",
       ],
       danhSach: [
         "Chủ nhà: Brazil",
@@ -98,6 +99,8 @@ export const DU_LIEU: DuLieuTrang = {
     { ten: "Concacaf: Canada giành vé sau trận thắng Panama (28/11/2026)", url: "https://concacaf.com/competitions/w-championship/news/canada-secures-spot-in-women-s-world-cup-2027" },
     { ten: "AP/ABC News: Mexico giành vé sau trận thắng Haiti 4-2 (28/11/2026)", url: "https://abcnews.com/Sports/wireStory/ovalle-scores-mexico-earns-womens-world-cup-berth-138505444" },
     { ten: "Concacaf: cặp bán kết và play-in", url: "https://www.concacaf.com/competitions/w-championship/news/2026-concacaf-w-championship-semifinal-and-play-in-matchups-confirmed" },
+    { ten: "FIFA: kết quả play-in Concacaf (2/12/2026)", url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/el-salvador-costa-rica-panama-haiti-play-ins-roundup" },
+    { ten: "Concacaf: Haiti thắng Panama ở play-in", url: "https://www.concacaf.com/competitions/w-championship/news/haiti-secures-win-against-panama-in-w-championship-play-in" },
     { ten: "Wikipedia: 2026 Concacaf W Championship, nhánh đấu và play-in", url: "https://en.wikipedia.org/wiki/2026_CONCACAF_W_Championship" },
   ],
   lienKetDuDoan: [
