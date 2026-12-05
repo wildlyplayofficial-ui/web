@@ -127,6 +127,14 @@ export function HubGiai(p: Props) {
 
       {/* Peter 15/11: 1 cột, BXH → thống kê cầu thủ → kết quả vòng. */}
       <div className="space-y-10">
+        {/* Peter 5/12 "quan trọng dự đoán lên": khối dự đoán đứng đầu. */}
+        <Khoi id="du-doan" tieuDe={`Lịch thi đấu & dự đoán vòng ${data.vongToi ?? ""}`.trim()}>
+          <DuDoanTheoNgay
+            ngay={ngay}
+            lang={lang}
+            nl={{ ungVien: [...p.tenBang, ...data.ketQua.flatMap((k) => [k.nha, k.khach]), ...data.vang.map((v) => v.doi), ...Object.keys(data.logo ?? {})], du: data.logo }}
+          />
+        </Khoi>
         {theoNgay.length > 0 && (
           <Khoi id="lich-tom-tat" tieuDe={`Lịch ${compName} sắp tới theo ngày`}>
             <div className="overflow-x-auto">
@@ -150,13 +158,6 @@ export function HubGiai(p: Props) {
             </div>
           </Khoi>
         )}
-        <Khoi id="du-doan" tieuDe={`Lịch thi đấu & dự đoán vòng ${data.vongToi ?? ""}`.trim()}>
-          <DuDoanTheoNgay
-            ngay={ngay}
-            lang={lang}
-            nl={{ ungVien: [...p.tenBang, ...data.ketQua.flatMap((k) => [k.nha, k.khach]), ...data.vang.map((v) => v.doi), ...Object.keys(data.logo ?? {})], du: data.logo }}
-          />
-        </Khoi>
         {/* Peter 15/11: câu hỏi nhiều người tìm, kiểu "Who Is Top Of The Premier League?" của PredictZ. */}
         <Khoi id="bang-xep-hang" tieuDe={gt.hoiDauBang(mua)}>
           {p.dauBang && (
@@ -192,7 +193,13 @@ export function HubGiai(p: Props) {
       </div>
 
       {/* Peter 5/12 "nhiều chữ quá, để dưới": giới thiệu + phân tích viết tay xuống cuối, dữ liệu lên trước. */}
-      <div className="mt-10 space-y-10">
+      {/* Peter 5/12 "uk": gập khối chữ dài, bấm mới mở; chữ vẫn nằm trong HTML cho Google đọc. */}
+      <details className="group mt-10 rounded-card border border-line bg-card">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 font-semibold [&::-webkit-details-marker]:hidden">
+          {`Xem giới thiệu & phân tích ${compName}`}
+          <span aria-hidden className="text-muted transition-transform group-open:rotate-180">▾</span>
+        </summary>
+      <div className="space-y-10 px-4 pb-5 pt-2">
         <section aria-label={`Giới thiệu ${compName}`}>
           {/* Peter 15/11: đoạn giới thiệu cho SEO/GEO kiểu PredictZ, chỉ ghi điều mình làm thật. */}
           {tomTat && <p className="text-[15px] font-medium leading-relaxed text-ink">{tomTat}</p>}
@@ -202,6 +209,7 @@ export function HubGiai(p: Props) {
         </section>
         <PhanTichRieng slug={giai.bxh ?? ""} />
       </div>
+      </details>
 
       {hoiDap.length > 0 && (
         <div className="mt-10">
