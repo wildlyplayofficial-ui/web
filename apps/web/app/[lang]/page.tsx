@@ -137,6 +137,10 @@ export default async function Home({ params }: Props) {
 
   // 13/11 (Peter: "ghi vừa đủ"): còn 3 bài (1 lớn + 2 nhỏ). Trước đây 6, ba thẻ lớn cuối là
   // bài lịch tháng 9 đã qua, dài thêm ~1.100px trên điện thoại.
+  const ngayVN = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(d);
+  const homNay = ngayVN(new Date());
+  const keoHomNay = oddsMatches.filter((m) => ngayVN(new Date(m.kickoffUtc)) === homNay).length;
+
   const restArticles = articles.slice(0, 3);
   // Nhận định mới nhất — lấp ô trống cột phải (Nick 20/8, Cách A). Bài dự đoán/nhận
   // định (kind preview|analysis) — loại đã hiện ở lead/2 thẻ compact, tối đa 4, text-only.
