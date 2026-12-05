@@ -301,3 +301,14 @@ body {
 .bb-mark-white { display: none; }
 :root.dark .bb-mark-ink { display: none; }
 :root.dark .bb-mark-white { display: block; }
+
+/* Lớp lặp hàng trăm lần trên /du-doan (dòng trận). Gom vào đây để HTML nhẹ đi:
+   5/12 trang nặng 2,2 MB, hơn nửa là chuỗi class. Lớp tiện ích gắn thêm vẫn đè được. */
+@layer components {
+  .bb-logo-chu { @apply inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line font-display text-xs font-bold leading-none tracking-tighter text-muted; }
+  .bb-o-pd { @apply inline-flex h-[18px] w-[18px] items-center justify-center rounded-[3px] font-display text-xs font-bold leading-none; }
+  .bb-o-keo { @apply flex-1 rounded border py-0.5 text-center text-[13px] tabular-nums; }
+  .bb-dong { @apply grid min-h-[68px] grid-cols-[44px_minmax(0,1fr)_auto_12px] items-center gap-x-2.5 border-b border-line/60 px-0.5 py-2.5 transition-colors lg:min-h-[60px] lg:gap-x-3; }
+  .bb-o-ty { @apply inline-block min-w-[50px] rounded-md px-2 py-px font-display text-base font-bold tabular-nums lg:min-w-[58px] lg:px-3 lg:text-lg; }
+  .bb-o-ou { @apply hidden whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-center text-xs lg:col-start-6 lg:row-start-1 lg:block; }
+}
