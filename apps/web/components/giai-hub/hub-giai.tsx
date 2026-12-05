@@ -9,6 +9,7 @@ import { bangTheoNgay, faqGiai } from "@/lib/du-doan-tong-quan";
 import type { HubTheoTuoi, NgayDuDoan } from "@/lib/giai-hub";
 import { gioiThieuGiai } from "@/lib/gioi-thieu-giai";
 import { withLang, type Lang } from "@/lib/i18n";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 import { duongTipGiai } from "@/lib/tip-giai";
 import type { AnalysisArticle } from "@/lib/types";
 import { LogoLoi } from "@/components/logo-loi";
@@ -206,6 +207,8 @@ export function HubGiai(p: Props) {
           </Khoi>
         </div>
       )}
+      {/* 5/12: trang giải không có trận sắp tới thì thân trang mất hết link về /du-doan. */}
+      <KhoiLinkDuDoan chu="/competitions" lang={lang} />
       {suKien && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(suKien) }} />}
     </div>
   );
