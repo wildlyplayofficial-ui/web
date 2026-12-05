@@ -52,7 +52,7 @@ export function DaiDuDoanGiai({ lang, baiMoi, blogMoi }: { lang: Lang; baiMoi: B
               className="flex w-[200px] shrink-0 flex-col rounded-card border border-line px-4 py-3 transition-colors hover:border-line-hover hover:bg-card-hover"
             >
               <span className="flex items-center gap-2">
-                {t.logo && <img src={t.logo} alt="" width={24} height={24} className="h-6 w-6 object-contain" loading="lazy" />}
+                {t.logo && <img src={t.logo} alt="" width={24} height={24} className="h-7 w-7 rounded-md bg-white object-contain p-0.5" loading="lazy" />}
                 <span className="font-display text-[11px] font-bold uppercase tracking-wide text-brand">{t.nhan}</span>
               </span>
               <span className="mt-1.5 line-clamp-3 text-sm font-semibold leading-snug">{t.ten}</span>
