@@ -18,7 +18,7 @@ export function PhongDoNho({ kq, doi }: { kq: readonly KQ[] | null; doi: string 
         <span
           key={i}
           aria-hidden
-          className={`inline-flex h-[18px] w-[18px] items-center justify-center rounded-[3px] font-display text-xs font-bold leading-none ${NEN[k]}`}
+          className={`bb-o-pd ${NEN[k]}`}
         >
           {k}
         </span>
@@ -54,7 +54,7 @@ export function Keo1X2({ mot, chieu }: { mot: readonly [number, number, number];
       {mot.map((x, i) => (
         <span
           key={i}
-          className={`flex-1 rounded border py-0.5 text-center text-[13px] tabular-nums ${
+          className={`bb-o-keo ${
             i === chieu ? "border-brand font-bold text-brand" : "border-line bg-card"
           }`}
         >
