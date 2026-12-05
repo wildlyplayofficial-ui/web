@@ -46,7 +46,7 @@ function publishedPick(overrides: Partial<NewPick> = {}): NewPick {
 // Mirrors the real odds-api.io /v3/odds shape (string odds values).
 const PAYLOAD: OddsPayload = {
   bookmakers: {
-    Bet365: [
+    Bwin: [
       { name: 'ML', updatedAt: '', odds: [{ home: '1.850', draw: '3.500', away: '4.500' }] },
       {
         name: 'Spread', updatedAt: '',
