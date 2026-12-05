@@ -5,7 +5,6 @@ import {
   getActiveWatching,
   getTodaysNoPlays,
   getAllBlogSlugs,
-  getRecentRecapPosts,
   getTodaysPicks,
   getTrackRecordForAuthor,
 } from "@/lib/data";
@@ -22,7 +21,7 @@ import { getAnalysisArticles, getAllAnalysisArticleSlugs } from "@/lib/analysis-
 import { laTrangLichCaMua, newsDuocIndex, demChu } from "@/lib/chi-muc";
 import { KhoiTrangTru } from "@/components/khoi-trang-tru";
 import { KhoiBaiNoiBat } from "@/components/khoi-bai-noi-bat";
-import { AnalysisCard, analysisExcerpt } from "@/components/analysis-card";
+import { AnalysisCard } from "@/components/analysis-card";
 import { getNewsItems, getHeadline, getBody } from "@/lib/news";
 import { getOddsBoard } from "@/lib/odds-data";
 import { getMucDuDoan } from "@/lib/du-doan";
@@ -30,9 +29,6 @@ import { doiCanPhongDo, dungHang } from "@/lib/du-doan-hang";
 import { getTranDaDa } from "@/lib/phong-do-db";
 import { doiThieuPhongDo, dongTuan, gopTuan, hangTuan } from "@/lib/du-doan-tuan";
 import { KhoiDuDoanHomNay } from "@/components/khoi-du-doan-hom-nay";
-import { KhoiHomNayBlog } from "@/components/khoi-hom-nay-blog";
-import { getBlogs } from "@/lib/data";
-import { duongTran } from "@/lib/du-doan-tran";
 
 export const revalidate = 300;
 
@@ -80,7 +76,7 @@ const bayGioMs = () => Date.now();
 export default async function Home({ params }: Props) {
   const lang = resolveLang((await params).lang);
   const dict = getDict(lang);
-  const [allPicks, record, noPlays, watching, eplDays, competitions, articles, newsTho, oddsMatches, recapPosts, trangLich, blogs, mucDuDoan, lsKq] =
+  const [allPicks, record, noPlays, watching, eplDays, competitions, articles, newsTho, oddsMatches, trangLich, blogs, mucDuDoan, lsKq] =
     await Promise.all([
       getTodaysPicks(),
       getTrackRecordForAuthor("curator"),
@@ -95,7 +91,6 @@ export default async function Home({ params }: Props) {
       getAnalysisArticles(undefined, 12),
       getNewsItems(undefined, 30),
       getOddsBoard(),
-      getRecentRecapPosts(lang, 2),
       // Khối "Lịch & xem ở đâu" (9/11): trang chủ là trang duy nhất Google còn giữ,
       // trỏ thẳng vào nhóm trang duy nhất từng ăn click để Google đi tiếp vào đó.
       getAllAnalysisArticleSlugs()
@@ -134,84 +129,19 @@ export default async function Home({ params }: Props) {
   const daDoi = new Set(hangDuDoan.map((h) => h.slug));
   const duongBai = (slug: string) => (daDoi.has(slug) ? `/du-doan/${slug}` : `/analysis/${slug}`);
   const blogConLai = blogs.filter((b) => !daDoi.has(b.slug));
-  // 18/11: 5 bài blog mới nhất cho khối link đầu trang; blog đã có trang trận (301) thì bỏ.
-  const blogMoiNhat = (await getBlogs(lang).catch(() => [])).filter((b) => !duongTran(hangDuDoan, b.slug));
   const railMatches = railTran(hangDuDoan, bayGioMs(), tySoTuLS(canTraTySo(dongTuan()), lsKq));
   // Mùa nghỉ: bảng rỗng HẲN và đã biết ngày khai mạc. Chỉ rỗng thôi thì vẫn giữ
   // teaser cũ vì có thể là ngày trống giữa mùa, không phải trước khai mạc.
   const preseason =
     daysToOpen !== null && picks.length === 0 && noPlays.length === 0 && watching.length === 0;
 
-  // Khối nổi bật = 2 bài MỚI NHẤT, BẤT KỂ LOẠI, gộp cả ba nguồn (Nick 25/8).
-  //
-  // Trước đây chỉ lấy bài NHÌN LẠI (recap). Hỏng ở chỗ: recap chỉ có khi trận đã
-  // đá xong và có tỷ số, nên vài ngày không trận là đầu trang đứng hình — Nick
-  // chụp lại 25/8, hai thẻ đầu vẫn là bài 22/8 và 23/8 trong khi tin 25/8 nằm
-  // dưới màn hình đầu.
-  //
-  // Buộc khối này vào MỘT loại nội dung là sai từ gốc: loại đó ngừng ra thì khối
-  // đứng. Nick chỉ ra tin chuyển nhượng cũng sẽ dính y hệt khi hết kỳ chuyển
-  // nhượng (30 ngày qua: 27/30 bài là chuyển nhượng, tức 90%).
-  //
-  // Nên gộp cả ba nguồn rồi xếp theo ngày đăng: mùa chuyển nhượng thì tin lên
-  // đầu, mùa giải chạy thì bài nhìn lại lên, lúc khác thì bài phân tích lên.
-  type RecapCard = { slug: string; title: string; league: string; published_at: string; hero: string; excerpt: string; href: string; nhan: string };
-  const recaps: RecapCard[] = [
-    ...articles.map((a): RecapCard => ({
-      slug: a.slug,
-      title: a.title,
-      league: a.league,
-      published_at: a.published_at,
-      hero: a.hero_image ?? `/api/og/analysis/${a.slug}?locale=${lang}&v=${OG_VERSION}`,
-      excerpt: a.meta_description || analysisExcerpt(a.body),
-      href: withLang(duongBai(a.slug), lang),
-      nhan: a.kind === "recap" ? dict.analysis.tabs.recap : dict.analysis.tabs.analysis,
-    })),
-    ...recapPosts.map((p): RecapCard => ({
-      slug: p.slug,
-      title: p.title,
-      league: "",
-      published_at: p.published_at ?? "",
-      // Thẻ recap dùng CHUNG khuôn với /api/og/news: bài recap nằm trong bảng
-      // posts (getPost đọc được), có pick_ids đã chấm → route dựng THẺ KẾT QUẢ
-      // (tỉ số + HAI huy hiệu đội + cầu thủ). Trước đây trỏ /editorial ra thẻ
-      // chữ trơn KHÔNG có logo đội — Peter chê xấu 13/9.
-      hero: `/api/og/news/${p.slug}?locale=${lang}&v=${OG_VERSION}`,
-      // Recap posts thường không có meta_description → rơi về tóm tắt lấy từ đầu
-      // thân bài (Nick 13/9: thẻ nổi bật thiếu phần tóm tắt dưới tiêu đề).
-      excerpt: p.meta_description || analysisExcerpt(p.body_md ?? null),
-      href: withLang(duongBai(p.slug), lang),
-      nhan: dict.analysis.tabs.recap,
-    })),
-    ...newsItems.map((n): RecapCard => ({
-      slug: n.slug,
-      title: getHeadline(n, lang),
-      league: "",
-      published_at: n.published_at ?? "",
-      hero: n.hero_card_url ?? `/api/og/news/${n.slug}?locale=${lang}&v=${OG_VERSION}`,
-      excerpt: (getBody(n, lang) ?? "").slice(0, 160),
-      href: withLang(`/news/${n.slug}`, lang),
-      nhan: dict.home.latestNews,
-    })),
-  ]
-    .filter((x) => x.published_at)
-    .sort((a, b) => b.published_at.localeCompare(a.published_at))
-    .slice(0, 2);
-  // Banner kèo — Peter 25/8: "trang chủ mình có gì đó move sang trang Dự đoán
-  // và kèo". Dự đoán đã có banner riêng từ trước; /keo thì KHÔNG xuất hiện ở đâu
-  // trên trang chủ, người dùng chỉ vào được qua thanh menu trên cùng.
-  const ngayVN = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(d);
-  const homNay = ngayVN(new Date());
-  const keoHomNay = oddsMatches.filter((m) => ngayVN(new Date(m.kickoffUtc)) === homNay).length;
-
-  const hot = recaps[0] ?? null;
   // 13/11 (Peter: "ghi vừa đủ"): còn 3 bài (1 lớn + 2 nhỏ). Trước đây 6, ba thẻ lớn cuối là
   // bài lịch tháng 9 đã qua, dài thêm ~1.100px trên điện thoại.
-  const restArticles = articles.filter((a) => !recaps.some((r) => r.slug === a.slug)).slice(0, 3);
+  const restArticles = articles.slice(0, 3);
   // Nhận định mới nhất — lấp ô trống cột phải (Nick 20/8, Cách A). Bài dự đoán/nhận
   // định (kind preview|analysis) — loại đã hiện ở lead/2 thẻ compact, tối đa 4, text-only.
   const shownSlugs = new Set(
-    [hot?.slug, ...restArticles.slice(0, 3).map((a) => a.slug)].filter(Boolean),
+    restArticles.map((a) => a.slug),
   );
   const predictions = articles
     .filter((a) => (a.kind === "preview" || a.kind === "analysis") && !shownSlugs.has(a.slug))
@@ -233,10 +163,8 @@ export default async function Home({ params }: Props) {
         labels={{ title: dict.home.scoreboardTitle, finished: dict.matches.finished }}
       />
       <div className="mx-auto max-w-[1100px] px-5 overflow-x-hidden">
-      {/* Thiết kế lại 10/11 (Peter duyệt mẫu): h1 + Chú Tám chọn + 8 trận sắp đá + MỘT nút
-          sang /du-doan. Đã gỡ khối hero cũ, băng "Bảng Dự Đoán Hôm Nay" và thẻ pick nổi bật
-          — ba lối vào dự đoán chồng nhau; pick Chú Tám nay nằm ở dòng vàng trong khối này. */}
-      <KhoiHomNayBlog rows={hangDuDoan} homNay={homNay} blogs={blogMoiNhat} lang={lang} />
+      {/* 5/12 Peter "rối mắt": bỏ khối danh sách trên đầu (trùng bảng), 2 thẻ xanh bài cũ,
+          dải Công cụ/Hướng dẫn/Giới thiệu (đã có ở chân trang); khối link SEO gập vào "Xem thêm". */}
       <KhoiDuDoanHomNay rows={hangDuDoan} homNay={homNay} lang={lang} />
       {/* Mùa nghỉ: đếm ngược tới ngày khai mạc (bảng rỗng hẳn và đã biết ngày mở màn). */}
       {preseason && (
@@ -262,53 +190,6 @@ export default async function Home({ params }: Props) {
             </span>
           </Link>
       </section>
-      )}
-
-      {/* 2b. Hai bài NHÌN LẠI gần nhất — BELOW the pick/watching/noplay content.
-          Nick 22/8: "Hai bài nhìn lại gần nhất phải hiện ở đây. Bài mới ở
-          trên/trái, bài cũ ở dưới/phải" (replaces the 17/8 hand-picked marquee). */}
-      {recaps.length > 0 && (
-        <section className="pt-4 pb-10">
-          <div className="grid gap-5 md:grid-cols-2">
-            {recaps.map((r, i) => (
-              <Link
-                key={r.slug}
-                // Không hardcode /analysis nữa: khối này giờ có cả bài tin, mà
-                // bài tin nằm ở /news — trỏ nhầm là ra trang 404.
-                href={r.href}
-                prefetch={false}
-                className="group flex flex-col overflow-hidden rounded-card border border-brand/40 bg-card shadow-raised transition-colors hover:border-brand/60"
-              >
-                <div
-                  className="relative aspect-[1.9/1] bg-cover bg-center"
-                  style={{ backgroundImage: `url(${r.hero})` }}
-                  aria-hidden
-                />
-                <div className="flex flex-1 flex-col gap-2.5 p-5 md:p-6">
-                  <span className="font-display text-xs font-bold uppercase tracking-widest text-brand">
-                    ◆ {i === 0 ? dict.home.featuredStory : r.nhan}
-                  </span>
-                  <h2 className="line-clamp-2 font-display text-xl font-bold leading-tight transition-colors group-hover:text-brand md:text-2xl">
-                    {r.title}
-                  </h2>
-                  <p className="text-sm text-muted">
-                    {r.league && (
-                      <>
-                        {r.league}
-                        <span className="mx-2">·</span>
-                      </>
-                    )}
-                    {formatPostDate(r.published_at, lang)}
-                  </p>
-                  {r.excerpt && <p className="text-sm text-muted line-clamp-2">{r.excerpt}</p>}
-                  <span className="mt-auto inline-flex w-fit items-center gap-2 pt-1 font-display text-sm font-semibold text-brand transition-transform group-hover:-translate-y-0.5">
-                    {dict.home.viewAnalysisCta} &rarr;
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
       )}
 
       {/* 3b. Dải dự đoán theo giải + bài mới (12/11) — THAY dải trận cũ (HomeNextMatches)
@@ -461,61 +342,25 @@ export default async function Home({ params }: Props) {
         </section>
       )}
 
-      <KhoiTrangTru
-        lang={lang}
-        trangLich={trangLich}
-        blogs={blogConLai}
-        giai={competitions.filter((c) => c.status === "active" && c.slug)}
-      />
+      {/* Link cho Google bò vẫn nằm trong HTML, chỉ gập lại cho người đọc đỡ rối. */}
+      <details className="group mb-14 rounded-card border border-line bg-card/40">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-6 py-4 font-display text-base font-bold [&::-webkit-details-marker]:hidden">
+          Xem thêm: lịch thi đấu, bảng xếp hạng, bài viết
+          <span className="text-brand transition-transform group-open:rotate-180" aria-hidden>&#9662;</span>
+        </summary>
+        <div className="px-4 pb-2 sm:px-6">
+          <KhoiTrangTru
+            lang={lang}
+            trangLich={trangLich}
+            blogs={blogConLai}
+            giai={competitions.filter((c) => c.status === "active" && c.slug)}
+          />
 
-      {/* 16/11: link tới phần blog còn lại chưa có link nào từ trang chủ (Google chỉ bò trang chủ). */}
-      <KhoiBaiNoiBat lang={lang} blogs={blogConLai} />
-
-      {/* 4. Learn strip: calculators + guides */}
-      <section className="grid gap-4 pb-10 sm:grid-cols-2">
-        <Link
-          href={withLang("/calculators", lang)}
-          prefetch={false}
-          className="group rounded-card border border-line bg-card p-6 transition-colors hover:border-brand/30"
-        >
-          <h2 className="font-display text-lg font-bold transition-colors group-hover:text-brand">
-            {dict.nav.calculators} &rarr;
-          </h2>
-          <p className="mt-2 text-sm text-muted">{dict.calculators.subtitle}</p>
-        </Link>
-        <Link
-          href={withLang("/guides", lang)}
-          prefetch={false}
-          className="group rounded-card border border-line bg-card p-6 transition-colors hover:border-brand/30"
-        >
-          <h2 className="font-display text-lg font-bold transition-colors group-hover:text-brand">
-            {dict.nav.guides} &rarr;
-          </h2>
-          <p className="mt-2 text-sm text-muted">{dict.guides.subtitle}</p>
-        </Link>
-      </section>
-
-      {/* 5. Trust strip: §7.1 firewall stated in plain words + About */}
-      <section className="pb-14">
-        <div className="rounded-card border border-line bg-card px-6 py-6">
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href={withLang("/about", lang)}
-              prefetch={false}
-              className="text-sm font-semibold text-brand hover:underline"
-            >
-              {dict.nav.about} &rarr;
-            </Link>
-            <Link
-              href={withLang("/archive", lang)}
-              prefetch={false}
-              className="text-sm font-semibold text-brand hover:underline"
-            >
-              {dict.board.trackRecordCta} &rarr;
-            </Link>
-          </div>
+          {/* 16/11: link tới phần blog còn lại chưa có link nào từ trang chủ (Google chỉ bò trang chủ). */}
+          <KhoiBaiNoiBat lang={lang} blogs={blogConLai} />
         </div>
-      </section>
+      </details>
+
       </div>
     </>
   );
