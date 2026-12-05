@@ -142,7 +142,7 @@ async function fetchTotalsOdds(
 ): Promise<{ overOdds: number; underOdds: number; point: number } | null> {
   let data: { bookmakers?: Record<string, unknown> };
   try {
-    const res = await goiOdds(`odds?eventId=${eventId}`, { cache: "no-store" });
+    const res = await goiOdds(`odds?eventId=${eventId}&bookmakers=Bwin,1xbet`, { cache: "no-store" }); // 5/12: thiếu bookmakers giờ trả 400, khoá free chỉ có Bwin + 1xbet
     if (!res?.ok) return null;
     data = (await res.json()) as { bookmakers?: Record<string, unknown> };
   } catch {

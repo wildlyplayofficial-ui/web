@@ -34,6 +34,7 @@ const TEN_NHA_CAI = /bet365|pinnacle|sbobet|1xbet|188bet|12bet|dafabet|fb88|w88|
 /** Tệp được phép có tên nhà cái trong chuỗi vì KHÔNG hiển thị — mỗi dòng một lý do. */
 const CHO_PHEP_TEN_NHA_CAI: Readonly<Record<string, string>> = {
   "app/api/goalline/debug-sports/route.ts": "tham số gọi API nguồn kèo trong đường dò lỗi nội bộ, không in ra trang",
+  "lib/goalline/line-engine.ts": "tham số bookmakers gọi API nguồn kèo (thiếu thì odds-api trả 400), không in ra trang",
 };
 
 type Doan = { tep: string; dong: number; chu: string };

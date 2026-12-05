@@ -47,7 +47,7 @@ describe('buildOddsRows', () => {
     expect(ml.away_odds).toBe(1.909);
     expect(ml.over_odds).toBeNull();
     expect(ml.hdp).toBeNull();
-    expect(ml.bookmaker).toBe('Bet365');
+    expect(ml.bookmaker).toBe('Bwin');
     expect(ml.kickoff_utc).toBe(EVENT.date);
   });
 
@@ -100,7 +100,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       }
       return {
         ok: true,
-        json: async () => ({ bookmakers: { Bet365: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }),
+        json: async () => ({ bookmakers: { Bwin: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }),
       } as Response;
     });
     const n = await collectOddsTick({
@@ -130,7 +130,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       if (u.includes('events?')) return { ok: true, json: async () => [EVENT] } as Response;
       return {
         ok: true,
-        json: async () => ({ bookmakers: { Bet365: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }),
+        json: async () => ({ bookmakers: { Bwin: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }),
       } as Response;
     });
     const n = await collectOddsTick({
@@ -172,7 +172,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       if (String(url).includes('events?')) return { ok: true, json: async () => [EVENT] } as Response;
       return {
         ok: true,
-        json: async () => ({ bookmakers: { Bet365: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }),
+        json: async () => ({ bookmakers: { Bwin: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }),
       } as Response;
     });
     const chung = {
@@ -198,7 +198,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       const s = store();
       const fetchImpl = vi.fn(async (url: string | URL | Request) => {
         if (String(url).includes('events?')) return { ok: true, json: async () => [XA] } as Response;
-        return { ok: true, json: async () => ({ bookmakers: { Bet365: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }) } as Response;
+        return { ok: true, json: async () => ({ bookmakers: { Bwin: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }) } as Response;
       });
       await collectOddsTick({
         apiKey: 'k', store: s as never, fetchImpl: fetchImpl as never,
@@ -221,7 +221,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       const s = store();
       const fetchImpl = vi.fn(async (url: string | URL | Request) => {
         if (String(url).includes('events?')) return { ok: true, json: async () => [GAN] } as Response;
-        return { ok: true, json: async () => ({ bookmakers: { Bet365: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }) } as Response;
+        return { ok: true, json: async () => ({ bookmakers: { Bwin: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }) } as Response;
       });
       await collectOddsTick({
         apiKey: 'k', store: s as never, fetchImpl: fetchImpl as never,
@@ -239,7 +239,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       if (String(url).includes('events?')) {
         return { ok: true, json: async () => [{ ...EVENT, date: '2026-09-30T15:30:00Z' }] } as Response;
       }
-      return { ok: true, json: async () => ({ bookmakers: { Bet365: [] } }) } as Response;
+      return { ok: true, json: async () => ({ bookmakers: { Bwin: [] } }) } as Response;
     });
     const n = await collectOddsTick({
       apiKey: 'k', store: s as never, fetchImpl: fetchImpl as never,
@@ -267,7 +267,7 @@ describe('collectOddsTick — không được làm chết worker', () => {
       }
       const m = u.match(/eventId=(\d+)/);
       if (m) daGoi.push(Number(m[1]));
-      return { ok: true, json: async () => ({ bookmakers: { Bet365: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }) } as Response;
+      return { ok: true, json: async () => ({ bookmakers: { Bwin: [{ name: 'ML', odds: [{ home: '2.0', draw: '3.0', away: '4.0' }] }] } }) } as Response;
     });
     await collectOddsTick({
       apiKey: 'k', store: s as never, fetchImpl: fetchImpl as never,

@@ -7,6 +7,7 @@
 import { sideOf } from './settle';
 import type { PickRow, Store } from './store';
 import { log } from './log';
+import { oddsBookmaker } from './bookmaker';
 
 /** Capture window: [kickoff - 15 min, kickoff + 45 min]. */
 const WINDOW_BEFORE_MS = 15 * 60_000;
@@ -27,10 +28,10 @@ interface OddsMarket {
 
 export type OddsPayload = { bookmakers?: Record<string, OddsMarket[]> };
 
-/** Fetches the Bet365 odds payload for an event. Throws on HTTP errors. */
+/** Fetches the configured-bookmaker odds payload for an event. Throws on HTTP errors. */
 export async function fetchOddsPayload(eventId: number, apiKey: string): Promise<OddsPayload> {
   const res = await fetch(
-    `https://api.odds-api.io/v3/odds?eventId=${eventId}&bookmakers=Bet365&apiKey=${apiKey}`,
+    `https://api.odds-api.io/v3/odds?eventId=${eventId}&bookmakers=${oddsBookmaker()}&apiKey=${apiKey}`,
   );
   if (!res.ok) throw new Error(`odds-api returned ${res.status} for event ${eventId} odds`);
   return (await res.json()) as OddsPayload;
@@ -43,7 +44,7 @@ const OU_MARKETS = ['Goals Over/Under', 'Totals'];
  * selection and line, or null when not found / market unsupported.
  */
 export function extractClosingOdds(pick: PickRow, payload: OddsPayload): number | null {
-  const markets = payload.bookmakers?.Bet365;
+  const markets = payload.bookmakers?.[oddsBookmaker()];
   if (!markets) return null;
 
   switch (pick.market) {

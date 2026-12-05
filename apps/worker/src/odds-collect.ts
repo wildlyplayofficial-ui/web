@@ -1,5 +1,5 @@
 /**
- * Thu thập kèo Bet365 cho các trận sắp đá → bảng odds_snapshots.
+ * Thu thập kèo (nhà cái: xem bookmaker.ts) cho các trận sắp đá → bảng odds_snapshots.
  *
  * Vì sao lưu snapshot: nhà cung cấp XOÁ kèo ngay khi trận đá xong (Nick 23/8),
  * nên kèo quá khứ không mua lại được. Mỗi nhịp ghi thêm một lớp, để trang kèo
@@ -9,6 +9,7 @@
  * thẻ, kèo cầu thủ) bỏ qua để bảng không phình vô ích.
  */
 import { log } from './log';
+import { oddsBookmaker } from './bookmaker';
 
 export const ODDS_LEAGUES: ReadonlyArray<readonly [slug: string, competitionId: string]> = [
   ['england-premier-league', 'epl-2026'],
@@ -122,7 +123,7 @@ export function buildOddsRows(
         away_id: event.awayId ?? null,
         away_team: event.away,
         kickoff_utc: event.date,
-        bookmaker: 'Bet365',
+        bookmaker: oddsBookmaker(),
         market: m.name,
         hdp: num(o.hdp),
         home_odds: num(o.home),
@@ -269,9 +270,9 @@ export async function collectOddsTick(deps: Deps): Promise<number> {
       if (luotGoi >= CAP_MOI_NHIP) { hoanLai = true; break; }
       daChup.add(ev.id);
       try {
-        const data = (await api(`odds?eventId=${ev.id}&bookmakers=Bet365`)) as
+        const data = (await api(`odds?eventId=${ev.id}&bookmakers=${oddsBookmaker()}`)) as
           { bookmakers?: Record<string, OddsMarket[]> };
-        const markets = data?.bookmakers?.Bet365 ?? [];
+        const markets = data?.bookmakers?.[oddsBookmaker()] ?? [];
         rows.push(...buildOddsRows(ev, compId, markets));
       } catch (err) {
         log.warn(`odds-collect: bỏ trận ${ev.home} vs ${ev.away} — ${err instanceof Error ? err.message : err}`);
@@ -316,6 +317,6 @@ export function startOddsCollector(deps: Deps): () => void {
   const tick = () => void collectOddsTick(deps).catch((err) => log.warn('odds-collect tick:', err));
   const timer = setInterval(tick, ODDS_INTERVAL_MS);
   tick(); // nhịp đầu chạy ngay — mỗi giờ chậm là mất một lát cắt kèo
-  log.info('odds-collect: cron started (mỗi 3 tiếng, Bet365)');
+  log.info(`odds-collect: cron started (mỗi 3 tiếng, ${oddsBookmaker()})`);
   return () => clearInterval(timer);
 }
