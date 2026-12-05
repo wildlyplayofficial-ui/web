@@ -113,11 +113,6 @@ export function HubGiai(p: Props) {
         <p className="mt-2 text-sm text-muted">
           {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
         </p>
-        {/* Peter 15/11: đoạn giới thiệu cho SEO/GEO kiểu PredictZ, chỉ ghi điều mình làm thật. */}
-        {tomTat && <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink">{tomTat}</p>}
-        <p className="mt-3 text-[15px] leading-relaxed text-ink">
-          {gt.mo(mua, data.vongToi ?? null, tran.length)}
-        </p>
         {/* Peter 15/11 "cái này để lên trên / kiểu 2 option khác cho user chọn". */}
         <nav aria-label={`Dự đoán khác ${compName}`} className="mt-4 flex flex-wrap items-center gap-2">
           <span className="w-full text-sm text-muted sm:w-auto">Dự đoán khác:</span>
@@ -132,7 +127,6 @@ export function HubGiai(p: Props) {
 
       {/* Peter 15/11: 1 cột, BXH → thống kê cầu thủ → kết quả vòng. */}
       <div className="space-y-10">
-        <PhanTichRieng slug={giai.bxh ?? ""} />
         {theoNgay.length > 0 && (
           <Khoi id="lich-tom-tat" tieuDe={`Lịch ${compName} sắp tới theo ngày`}>
             <div className="overflow-x-auto">
@@ -195,6 +189,18 @@ export function HubGiai(p: Props) {
             <BaiMoi bai={bai} trangTru={trangTru} lang={lang} />
           </Khoi>
         )}
+      </div>
+
+      {/* Peter 5/12 "nhiều chữ quá, để dưới": giới thiệu + phân tích viết tay xuống cuối, dữ liệu lên trước. */}
+      <div className="mt-10 space-y-10">
+        <section aria-label={`Giới thiệu ${compName}`}>
+          {/* Peter 15/11: đoạn giới thiệu cho SEO/GEO kiểu PredictZ, chỉ ghi điều mình làm thật. */}
+          {tomTat && <p className="text-[15px] font-medium leading-relaxed text-ink">{tomTat}</p>}
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">
+            {gt.mo(mua, data.vongToi ?? null, tran.length)}
+          </p>
+        </section>
+        <PhanTichRieng slug={giai.bxh ?? ""} />
       </div>
 
       {hoiDap.length > 0 && (
