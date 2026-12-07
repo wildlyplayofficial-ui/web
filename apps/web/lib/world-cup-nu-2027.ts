@@ -1,19 +1,20 @@
 /**
- * Dữ kiện trang /world-cup-nu-2027 (29/11/2026). Mọi dòng có nguồn ở NGUON.
- * Danh sách đội có vé theo ESPN, thêm 4 đội thắng tứ kết Concacaf (27 và 28/11 giờ Mỹ); còn đội sẽ thêm vào.
+ * Dữ kiện trang /world-cup-nu-2027 (7/12/2026). Mọi dòng có nguồn ở NGUON.
+ * Danh sách đội có vé theo ESPN, thêm 4 đội thắng tứ kết Concacaf (27 và 28/11 giờ Mỹ) và 7 đội thắng
+ * play-off châu Âu (UEFA 5/12). Còn 3 suất play-off liên lục địa tháng 2/2027.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
 import type { DuLieuTrang } from "@/lib/lich-2027-kieu";
 
-export const CAP_NHAT = "3/12/2026";
-export const CAP_NHAT_ISO = "2026-12-03";
+export const CAP_NHAT = "7/12/2026";
+export const CAP_NHAT_ISO = "2026-12-07";
 const CHUA_CONG_BO = "Chưa công bố";
 
 export const DU_LIEU: DuLieuTrang = {
   duong: "/world-cup-nu-2027",
   h1: "World Cup nữ 2027: lịch thi đấu, đội có vé, Việt Nam có dự không",
   tua: "World Cup nữ 2027: lịch thi đấu, đội có vé",
-  moTa: "World Cup nữ 2027 đá từ 24/6 đến 25/7/2027 tại Brazil, 32 đội. Việt Nam không có vé. 22 đội đã có vé tính đến 29/11/2026. Lịch từng trận: chưa công bố.",
+  moTa: "World Cup nữ 2027 đá từ 24/6 đến 25/7/2027 tại Brazil, 32 đội. Việt Nam không có vé. 29 đội đã có vé tính đến 5/12/2026. Lịch từng trận: chưa công bố.",
   ogPhu: "24/6 – 25/7/2027 · Brazil · 32 đội",
   capNhat: CAP_NHAT,
   moDau:
@@ -43,15 +44,15 @@ export const DU_LIEU: DuLieuTrang = {
     },
     {
       id: "doi-co-ve",
-      tieuDe: "22 đội đã có vé dự World Cup nữ 2027",
+      tieuDe: "29 đội đã có vé dự World Cup nữ 2027",
       doan: [
-        "Tính đến ngày 29/11/2026 đã có 22 đội: 18 đội trong danh sách của ESPN, cộng thêm Mỹ, Jamaica, Canada và Mexico sau tứ kết Concacaf W Championship ngày 27 và 28/11 (giờ Mỹ). Danh sách dưới đây sẽ đổi.",
-        "Các mốc vòng loại còn lại: play-off châu Âu (8 cặp, 26/11 – 5/12/2026); play-off liên lục địa.",
+        "Tính đến ngày 5/12/2026 đã có 29 đội: 18 đội trong danh sách của ESPN, Mỹ, Jamaica, Canada và Mexico sau tứ kết Concacaf W Championship ngày 27 và 28/11 (giờ Mỹ), cùng 7 đội châu Âu thắng play-off. Còn 3 suất, chia ở play-off liên lục địa tháng 2/2027.",
+        "Play-off châu Âu xong ngày 5/12/2026. Theo UEFA, 7 đội giành vé là Anh, Iceland, Italy, Hà Lan, Na Uy, CH Ireland và Thụy Điển. Áo thắng cặp play-off nhưng đi play-off liên lục địa vào tháng 2/2027. Châu Âu có tổng cộng 11 đội ở vòng chung kết.",
         "Play-in Concacaf ngày 2/12 (giờ Mỹ) đã xong: Haiti thắng Panama 6-0; El Salvador hòa Costa Rica 1-1 rồi thắng luân lưu 3-1. Haiti và El Salvador giành quyền dự play-off liên lục địa, chưa phải vé vòng chung kết.",
       ],
       danhSach: [
         "Chủ nhà: Brazil",
-        "Châu Âu (4): Đan Mạch, Pháp, Đức, Tây Ban Nha",
+        "Châu Âu (11): Đan Mạch, Pháp, Đức, Tây Ban Nha, Anh, Iceland, Italy, Hà Lan, Na Uy, CH Ireland, Thụy Điển",
         "Nam Mỹ (2): Argentina, Colombia",
         "Châu Á (6): Australia, Trung Quốc, Nhật Bản, CHDCND Triều Tiên, Hàn Quốc, Philippines",
         "Châu Phi (4): Algeria, Morocco, Cameroon, Malawi",
@@ -86,7 +87,7 @@ export const DU_LIEU: DuLieuTrang = {
     { hoi: "World Cup nữ 2027 đá khi nào?", dap: "Từ 24/6 đến 25/7/2027. Trận khai mạc ngày 24/6, chung kết ngày 25/7." },
     { hoi: "World Cup nữ 2027 tổ chức ở đâu?", dap: "Tại Brazil, 8 thành phố. Đây là lần đầu tiên World Cup nữ tổ chức ở Nam Mỹ." },
     { hoi: "Việt Nam có tham dự World Cup nữ 2027 không?", dap: "Không. Việt Nam không nằm trong 6 đội châu Á đã giành vé và không dự play-off liên lục địa." },
-    { hoi: "Đội nào đã có vé dự World Cup nữ 2027?", dap: "Tính đến 29/11/2026 có 22 đội: Brazil, Đan Mạch, Pháp, Đức, Tây Ban Nha, Argentina, Colombia, Australia, Trung Quốc, Nhật Bản, CHDCND Triều Tiên, Hàn Quốc, Philippines, Algeria, Morocco, Cameroon, Malawi, New Zealand, Mỹ, Jamaica, Canada và Mexico." },
+    { hoi: "Đội nào đã có vé dự World Cup nữ 2027?", dap: "Tính đến 5/12/2026 có 29 đội: Brazil, Đan Mạch, Pháp, Đức, Tây Ban Nha, Anh, Iceland, Italy, Hà Lan, Na Uy, CH Ireland, Thụy Điển, Argentina, Colombia, Australia, Trung Quốc, Nhật Bản, CHDCND Triều Tiên, Hàn Quốc, Philippines, Algeria, Morocco, Cameroon, Malawi, New Zealand, Mỹ, Jamaica, Canada và Mexico." },
     { hoi: "World Cup nữ 2027 có bao nhiêu đội?", dap: "32 đội, chia 8 bảng. Hai đội đầu mỗi bảng đi tiếp." },
     { hoi: "Bao giờ bốc thăm chia bảng World Cup nữ 2027?", dap: "Chưa công bố. Lịch bốc thăm chưa được FIFA ấn định tại thời điểm cập nhật." },
   ],
@@ -102,6 +103,7 @@ export const DU_LIEU: DuLieuTrang = {
     { ten: "FIFA: kết quả play-in Concacaf (2/12/2026)", url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/el-salvador-costa-rica-panama-haiti-play-ins-roundup" },
     { ten: "Concacaf: Haiti thắng Panama ở play-in", url: "https://www.concacaf.com/competitions/w-championship/news/haiti-secures-win-against-panama-in-w-championship-play-in" },
     { ten: "Wikipedia: 2026 Concacaf W Championship, nhánh đấu và play-in", url: "https://en.wikipedia.org/wiki/2026_CONCACAF_W_Championship" },
+    { ten: "UEFA: 11 đội châu Âu có vé World Cup nữ 2027, Áo đi play-off liên lục địa (5/12/2026)", url: "https://www.uefa.com/womenseuropeanqualifiers/news/02a4-2075203edbda-e958927830c9-1000--women-s-european-qualifiers-for-2027-fifa-women-s-world-c/" },
   ],
   lienKetDuDoan: [
     { href: "/du-doan", ten: "Dự đoán bóng đá hôm nay" },
