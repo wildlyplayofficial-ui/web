@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPost } from "@/lib/data";
+import { blogDuocIndex, NOINDEX_FOLLOW } from "@/lib/chi-muc";
 import { trichCauHoiNhanh } from "@/lib/faq-from-markdown";
 import { locales } from "@/lib/format";
 import { buildFAQPage } from "@/lib/jsonld";
@@ -63,6 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical, languages },
+    // 7/12: bài gắn ngày trận / tháng đã qua → noindex,follow (luật ở blogDuocIndex).
+    ...(blogDuocIndex(slug) ? {} : { robots: NOINDEX_FOLLOW }),
     openGraph: {
       locale: "vi_VN",
       title,

@@ -9,7 +9,6 @@ import { giaiBxhDuocIndex, laBlogLichCaMua, laTrangLichCaMua, analysisDuocIndex,
 import { taiDuDoan } from "@/lib/du-doan-tai";
 import { capNhatDuDoan } from "@/lib/du-doan-cap-nhat";
 import { lechNgay } from "@/lib/du-doan-loc";
-import { HUB_GIAI } from "@/lib/duong-hub-giai";
 import { ngayVN } from "@/lib/du-doan-hang";
 import { timTran } from "@/lib/du-doan-tran";
 import { duDoanCua } from "@/lib/du-doan-nguon";
@@ -17,7 +16,6 @@ import { getStandingsCompetitions } from "@/lib/standings-extra";
 import { hubCuaGiai } from "@/lib/giai-hub";
 import { phanTichRieng } from "@/lib/phan-tich-rieng";
 import { fetchCompetitionTable } from "@/lib/standings";
-import { tepXgDoi } from "@/lib/xg-doi";
 import { TRANG_LICH_2027 } from "@/lib/lich-2027-ds";
 
 /** SEO: mọi kèo đã chốt + bài đã đăng, chỉ bản tiếng Việt (site bỏ en/th/es từ 23/8).
@@ -196,7 +194,6 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
     { url: BASE, changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/du-doan`, changeFrequency: "daily", priority: 0.8 },
     { url: `${BASE}/blog`, changeFrequency: "daily", priority: 0.8 },
-    { url: `${BASE}/competitions`, changeFrequency: "daily", priority: 0.7 },
     { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.8 },
     // Hồ sơ tác giả (Peter chốt 15/9) — byline mọi bài trỏ về đây.
     { url: `${BASE}/tac-gia/pete-nguyen`, changeFrequency: "weekly", priority: 0.6 },
@@ -205,16 +202,8 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
     return lm ? { ...r, lastModified: lm } : r;
   });
 
-  // /thong-so + /form (15/11): trang số liệu theo đội từ data/xg-doi.json — lastmod = ngày máy kéo FotMob.
-  const xgDoi = tepXgDoi();
-  // 16/11 gộp trang giải: /form/{giai} 301 hết (về hub hoặc /thong-so/{giai}); /thong-so/{giai} của
-  // giải có hub /competitions cũng 301. Chỉ còn hai trang mục lục + /thong-so/{giai} của giải chưa có hub.
-  const soLieuRoutes: MetadataRoute.Sitemap = ["/thong-so", "/form", ...xgDoi.giai.filter((g) => !HUB_GIAI[g.slug]).map((g) => `/thong-so/${g.slug}`)].map((u) => ({
-    url: `${BASE}${u}`,
-    lastModified: safeLastMod(xgDoi.capNhat),
-    changeFrequency: "daily" as const,
-    priority: u.split("/").length === 2 ? 0.8 : 0.7,
-  }));
+  // /thong-so, /form, /thong-so/{giai} (15/11): 7/12 rút khỏi sitemap + noindex,follow ở trang —
+  // bảng xG cùng khuôn, Google chưa lập chỉ mục. /competitions (mục lục ~380 chữ) rút cùng lúc.
 
   // Hub /xem-bong-da-o-dau (16/11): gom mọi bài lịch cả mùa / xem ở đâu / đá mấy giờ — lastmod = bài mới sửa nhất trong nhóm.
   const hubXemRoute: MetadataRoute.Sitemap = [{
@@ -279,7 +268,7 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-  return [...staticRoutes, ...soLieuRoutes, ...hubXemRoute, ...lich2027Routes, ...hubRoutes, ...guideRoutes, ...standingsRoutes];
+  return [...staticRoutes, ...hubXemRoute, ...lich2027Routes, ...hubRoutes, ...guideRoutes, ...standingsRoutes];
 }
 
 function ngayMoiHon(a: string, b?: string): string {

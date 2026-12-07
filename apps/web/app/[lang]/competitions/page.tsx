@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OG_VERSION } from "@/lib/brand";
+import { NOINDEX_FOLLOW } from "@/lib/chi-muc";
 import Link from "next/link";
 import { duongHubGiai } from "@/lib/duong-hub-giai";
 import { buildAlternates, getDict, resolveLang, withLang } from "@/lib/i18n";
@@ -28,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: `/api/og/editorial?title=Competitions&subtitle=Standings%2C%20fixtures%2C%20and%20predictions%20by%20league&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
     alternates: buildAlternates("/competitions", lang),
+    // 7/12: mục lục ~380 chữ chỉ trích BXH từng giải → noindex,follow + rút khỏi sitemap (hub /competitions/{slug} vẫn index).
+    robots: NOINDEX_FOLLOW,
   };
 }
 
