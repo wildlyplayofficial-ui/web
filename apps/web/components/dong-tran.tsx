@@ -36,7 +36,7 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
       // 15/11: trang trận được index (5 giải lớn + C1, đủ số liệu — lib/chi-muc.ts) → link thường.
       // Trang noindex thì nofollow để Google khỏi tốn công bò; người đọc vẫn bấm được.
       rel={tranDuocIndex(h) ? undefined : "nofollow"}
-      className={`grid min-h-[68px] grid-cols-[44px_minmax(0,1fr)_auto_12px] items-center gap-x-2.5 border-b border-line/60 px-0.5 py-2.5 transition-colors hover:bg-card-hover active:bg-card-hover active:duration-0 lg:min-h-[60px] lg:gap-x-3 lg:px-1.5 ${
+      className={`bb-dong lg:px-1.5 hover:bg-card-hover active:bg-card-hover active:duration-0 ${
         hienGiai ? "lg:grid-cols-[150px_minmax(0,1fr)_150px_minmax(0,1fr)_176px_78px_16px]" : "lg:grid-cols-[58px_minmax(0,1fr)_150px_minmax(0,1fr)_176px_78px_16px]"
       } ${h.coBai ? "bg-brand/[.06] pl-2 shadow-[inset_3px_0_var(--color-brand)]" : ""}`}
     >
@@ -76,7 +76,7 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
         {/* Peter 14/11 "sợ ng ta nhìn lộn": ghi rõ đây là dự đoán, viền đứt để khác ô kết quả. */}
         {h.du && <p className="mb-0.5 text-[10px] font-semibold uppercase leading-none tracking-wide text-muted">{t.predicted}</p>}
         <span
-          className={`inline-block min-w-[50px] rounded-md px-2 py-px font-display text-base font-bold tabular-nums lg:min-w-[58px] lg:px-3 lg:text-lg ${
+          className={`bb-o-ty ${
             h.du ? "bg-brand/15 text-brand" : "bg-line/40 text-muted"
           }`}
         >
@@ -103,7 +103,7 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
               <span className="mx-auto whitespace-nowrap rounded-full border border-brand/50 px-2.5 py-0.5 text-xs text-brand">{t.hasArticle}</span>
             )}
       </div>
-      <span className="hidden whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-center text-xs lg:col-start-6 lg:row-start-1 lg:block">
+      <span className="bb-o-ou">
         {h.taiXiu ?? "—"}
       </span>
       <span aria-hidden className={`col-start-4 row-start-1 text-right text-lg text-muted lg:col-start-7 ${DOC}`}>

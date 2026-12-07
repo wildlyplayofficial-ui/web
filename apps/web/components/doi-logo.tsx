@@ -42,7 +42,7 @@ export function DoiLogo({ src, ten, size = 28, lop }: { src: string | null; ten:
     <span
       role="img"
       aria-label={ten}
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-card-hover font-display text-xs font-bold leading-none tracking-tighter text-muted ${lop ?? ""}`}
+      className={`bb-logo-chu bg-card-hover ${lop ?? ""}`}
       style={co}
     >
       {chu}
