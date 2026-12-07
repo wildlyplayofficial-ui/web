@@ -29,6 +29,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // banhbong.net (không www) đang trả 200 song song với www → Google thấy 2 bản.
+      // Gom hết về www (canonical đã là www).
+      { source: "/:path*", has: [{ type: "host", value: "banhbong.net" }], destination: "https://www.banhbong.net/:path*", permanent: true },
       // Bỏ hẳn ba bản ngoại ngữ (Nick + Peter chốt 23/8) — site chỉ còn tiếng Việt.
       // 301 để gom hết tín hiệu về bản VI thay vì để 3.264 URL bốn thứ tiếng chia
       // nhau ngân sách bò của một domain mới. Hai luật bắt-tất-cả đã dời xuống CUỐI
