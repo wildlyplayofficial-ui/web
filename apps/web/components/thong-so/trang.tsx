@@ -49,7 +49,7 @@ function NhomChiSo({ nhom, ten, g }: { nhom: Nhom; ten: string; g: GiaiXg }) {
 }
 
 export const metaThongSo = (lang: Lang) =>
-  meta("/thong-so", "Thông số các đội bóng châu Âu mùa này: xG, bàn thắng, sạch lưới", `xG, xGA, chênh lệch xG, bàn thắng, giữ sạch lưới, tỷ lệ Over 2.5 và cả 2 đội ghi bàn của từng đội ở ${tepXgDoi().giai.length} giải vô địch: Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1 và hơn nữa.`, lang);
+  meta("/thong-so", "Thông số xG các đội bóng châu Âu mùa này", `Đội dẫn đầu về xG và xGA ở ${tepXgDoi().giai.length} giải vô địch. Chọn một giải để xem bàn thắng, sạch lưới, Over 2.5 và cả 2 đội ghi bàn của từng đội.`, lang);
 
 export function TrangThongSo({ lang }: { lang: Lang }) {
   const tep = tepXgDoi();
@@ -119,7 +119,7 @@ export function KhoiThongSoGiai({ g }: { g: GiaiXg }) {
 
 // 16/11 gộp trang giải: /form/{giai} 301 về đây nên trang mang luôn bảng phong độ.
 export const metaThongSoGiai = (g: GiaiXg, lang: Lang) =>
-  meta(`/thong-so/${g.slug}`, `Thông số & phong độ ${g.ten}: xG, form 5 trận từng đội`, `Thông số ${g.doi.length} đội ${g.ten} chia nhóm: chênh lệch xG, xG và xGA mỗi trận, bàn thắng so với xG, giữ sạch lưới, tỷ lệ Over 2.5, cả 2 đội ghi bàn. Kèm bảng phong độ 5 trận gần nhất, sân nhà và sân khách. Cập nhật hằng ngày.`, lang);
+  meta(`/thong-so/${g.slug}`, `Thông số & phong độ ${g.ten}: xG`, `xG, xGA, bàn thắng, sạch lưới, Over 2.5 và phong độ 5 trận của ${g.doi.length} đội ${g.ten}, có cả bảng sân nhà và sân khách.`, lang);
 
 export function TrangThongSoGiai({ g, lang }: { g: GiaiXg; lang: Lang }) {
   const tep = tepXgDoi();
