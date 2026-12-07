@@ -110,7 +110,9 @@ export const DOI_VIET_NAM = /vi[eệ]t nam|vietnam/i;
 export function tranDuocIndex(h: { slug: string; giai: string; nha?: string; khach?: string; mong?: boolean }): boolean {
   const vietNam = DOI_VIET_NAM.test(h.nha ?? "") || DOI_VIET_NAM.test(h.khach ?? "");
   if (!vietNam && !GIAI_INDEX_TRAN.test(h.giai.trim())) return false;
-  return h.slug.startsWith("tuan-") ? h.mong === false : true;
+  // 7/12: trang tệp tuần `tuan-…` KHÔNG index nữa. Đo 7/12: 21 trang ~1.200 chữ, độ giống nhau 25–34%
+  // (cùng khuôn), Google "Crawled – not indexed" hết; qua ngày đá là hết giá trị. Bài tay `nhan-dinh-…` giữ.
+  return !h.slug.startsWith("tuan-");
 }
 
 /**
@@ -133,6 +135,22 @@ export const guideDuocIndex = (slug: string): boolean => GUIDE_GIU_INDEX.has(slu
 const DOI_GIU_INDEX = new Set(["vietnam"]);
 export const doiDuocIndex = (slug: string): boolean => DOI_GIU_INDEX.has(slug);
 
+/**
+ * Blog quá hạn (7/12): bài gắn ngày trận / tháng cụ thể, qua ngày là hết giá trị → noindex,follow + rút
+ * khỏi sitemap. Khớp theo mẫu nên bài mới cùng loại tự áp. Bài trụ không gắn ngày không bị đụng.
+ * - `…-{d}-{m}-{yyyy}` (nhan-dinh-…-17-11-2026): hết hạn sau ngày đó.
+ * - `lich-thi-dau-…-thang-{m}-{yyyy}`: hết hạn khi sang tháng sau.
+ * Giờ VN (UTC+7) cho ngày trận.
+ */
+export function blogDuocIndex(slug: string, now: number = Date.now()): boolean {
+  const homNay = new Date(now + 7 * 3_600_000).toISOString().slice(0, 10);
+  const ngay = slug.match(/^nhan-dinh-.*-(\d{1,2})-(\d{1,2})-(\d{4})$/);
+  if (ngay) return `${ngay[3]}-${ngay[2].padStart(2, "0")}-${ngay[1].padStart(2, "0")}` >= homNay;
+  const thang = slug.match(/^lich-thi-dau-.*-thang-(\d{1,2})-(\d{4})$/);
+  if (thang) return `${thang[2]}-${thang[1].padStart(2, "0")}` >= homNay.slice(0, 7);
+  return true;
+}
+
 /** Trang giải (/competitions/{slug}) vào sitemap: giải lớn + World Cup. */
 export const GIAI_BXH_SITEMAP = new Set(["premier-league", "la-liga", "serie-a", "bundesliga", "ligue-1", "champions-league", "world-cup-2026"]);
 
@@ -149,8 +167,8 @@ export const giaiBxhDuocIndex = (slug: string, soDongBang: number): boolean =>
 /** Trang trận /du-doan/{slug} chỉ vào sitemap khi đá trong N ngày tới (giờ VN, tính cả hôm nay). */
 export const SO_NGAY_TRAN_SITEMAP = 3;
 
-/** Bài blog vào sitemap: bỏ lịch "cuối tuần" (qua tuần là cũ) và ASEAN Cup 2026 (đá xong 5/10). Bài vẫn index. */
-export const blogVaoSitemap = (slug: string): boolean => !slug.includes("cuoi-tuan") && !slug.includes("asean-cup-2026");
+/** Bài blog vào sitemap: bỏ lịch "cuối tuần" (qua tuần là cũ) và ASEAN Cup 2026 (đá xong 5/10) — bài vẫn index; bài quá hạn (blogDuocIndex) thì noindex luôn. */
+export const blogVaoSitemap = (slug: string): boolean => !slug.includes("cuoi-tuan") && !slug.includes("asean-cup-2026") && blogDuocIndex(slug);
 
 /** Bài /analysis vào sitemap: chỉ nhóm "xem … ở đâu". Bài lịch/mấy giờ vẫn index theo analysisDuocIndex. */
 export const analysisVaoSitemap = (slug: string): boolean => /^xem-.*-o-dau/.test(slug);

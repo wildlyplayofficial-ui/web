@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { metaThongSoGiai, TrangThongSoGiai } from "@/components/thong-so/trang";
+import { NOINDEX_FOLLOW } from "@/lib/chi-muc";
 import { resolveLang } from "@/lib/i18n";
 import { HUB_GIAI } from "@/lib/duong-hub-giai";
 import { giaiXgTuSlug, tepXgDoi } from "@/lib/xg-doi";
@@ -19,7 +20,8 @@ type Props = { params: Promise<{ lang: string; giai: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, giai } = await params;
   const g = giaiXgTuSlug(giai);
-  return g ? metaThongSoGiai(g, resolveLang(lang)) : {};
+  // 7/12: cùng khuôn với /thong-so → noindex,follow + rút khỏi sitemap.
+  return g ? { ...metaThongSoGiai(g, resolveLang(lang)), robots: NOINDEX_FOLLOW } : {};
 }
 
 export default async function Trang({ params }: Props) {
