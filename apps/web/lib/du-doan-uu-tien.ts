@@ -32,6 +32,10 @@ export function xepGiai(giais: readonly string[], dem: (g: string) => number): s
   return [...giais].sort((a, b) => hangGiai(a) - hangGiai(b) || dem(b) - dem(a) || a.localeCompare(b));
 }
 
+/** Đội sức hút lớn: trận có đội này lên trước trong khối nổi bật (hội đồng 8/12: Barca–Man City phải trước Villarreal–Sabah). */
+const DOI_LON = /\b(real madrid|barcelona|atl[eé]tico|man(chester)? city|man(chester)? (united|utd)|liverpool|arsenal|chelsea|tottenham|bayern|dortmund|psg|paris saint|inter|milan|juventus|napoli)\b/i;
+const soDoiLon = (h: HangDuDoan) => Number(DOI_LON.test(h.nha)) + Number(DOI_LON.test(h.khach));
+
 /**
  * Trận nổi bật của một ngày: chỉ giải trong danh sách ưu tiên (C1, 5 giải lớn, Europa, Conference),
  * đã có tỷ số dự đoán; giải cao trước, cùng giải thì có bài nhận định rồi giờ đá sớm trước. Tối đa `toiDa`.
@@ -42,6 +46,7 @@ export function tranNoiBat(trongNgay: readonly HangDuDoan[], toiDa = 4): HangDuD
     .sort(
       (a, b) =>
         hangGiai(a.giai) - hangGiai(b.giai) ||
+        soDoiLon(b) - soDoiLon(a) ||
         Number(b.coBai) - Number(a.coBai) ||
         Number(!!b.logoNha && !!b.logoKhach) - Number(!!a.logoNha && !!a.logoKhach) ||
         a.kickoffUtc.localeCompare(b.kickoffUtc),

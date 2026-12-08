@@ -75,7 +75,7 @@ export function ChuThichPhongDo() {
           <PhongDoNho kq={[k]} doi="" /> {TEN[k]}
         </span>
       ))}
-      <span className="hidden sm:inline">· Ô tỷ lệ sáng hơn = cửa dự đoán chọn</span>
+      <span className="hidden sm:inline">· Ô sáng hơn = kết quả trang dự đoán</span>
     </p>
   );
 }

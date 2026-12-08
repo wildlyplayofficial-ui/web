@@ -76,9 +76,9 @@ export function DuDoanPZ({
       <p className="mt-1 text-xs text-muted sm:mt-1.5 sm:text-[15px]">
         {trongNgay.length} {t.matchesUnit} · {cacGiai.length} giải · giờ Việt Nam<span className="hidden sm:inline"> · tỷ số chốt trước giờ bóng lăn</span>{dongCapNhat}
       </p>
-      <div className="mt-2.5 flex items-center gap-2 sm:mt-3.5 sm:gap-2.5">
-        {/* 1 hàng cuộn ngang thay nút xếp dọc (ăn nửa màn điện thoại) — góp ý Jane 10/11. */}
-        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-3.5 sm:flex-nowrap sm:gap-2.5">
+        {/* 1 hàng cuộn ngang; điện thoại: hàng ngày riêng, ô giải xuống dưới (hội đồng 8/12: nút ngày bị cắt mép). */}
+        <div className="flex min-w-0 basis-full gap-2 sm:basis-auto sm:flex-1 overflow-x-auto [scrollbar-width:none]">
           {ngays.map((n) => (
             <Link
               key={n}
@@ -94,7 +94,7 @@ export function DuDoanPZ({
           aria-label="Chọn giải đấu"
           value={giai}
           onChange={(e) => setGiai(e.target.value)}
-          className="h-11 w-[128px] shrink-0 rounded-md border border-line bg-card px-2 text-[13px] text-ink sm:w-auto sm:text-sm sm:px-3 lg:ml-auto"
+          className="h-11 w-full shrink-0 rounded-md border border-line bg-card px-2 text-[13px] text-ink sm:w-auto sm:text-sm sm:px-3 lg:ml-auto"
         >
           <option value="">Tất cả giải ({cacGiai.length})</option>
           {cacGiai.map((g) => (
