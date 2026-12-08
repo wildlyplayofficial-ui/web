@@ -5,11 +5,10 @@ import { getAllGuideSlugs, getSettledPicks, isFeatureEnabled, getAllBlogSlugs } 
 import { getAllAnalysisArticleSlugs, getAnalysisByTeam } from "@/lib/analysis-articles";
 import { getAllNewsItemSlugs, getNewsByTeam } from "@/lib/news";
 import { TEAM_HUBS } from "@/lib/teams";
-import { giaiBxhDuocIndex, laBlogLichCaMua, laTrangLichCaMua, analysisDuocIndex, analysisVaoSitemap, blogVaoSitemap, doiDuocIndex, guideDuocIndex, tranDuocIndex, GIAI_BXH_SITEMAP, SO_NGAY_TRAN_SITEMAP, NHOM_SITEMAP, type NhomSitemap } from "@/lib/chi-muc";
+import { giaiBxhDuocIndex, laBlogLichCaMua, laTrangLichCaMua, analysisDuocIndex, analysisVaoSitemap, blogVaoSitemap, doiDuocIndex, guideDuocIndex, GIAI_BXH_SITEMAP, NHOM_SITEMAP, type NhomSitemap } from "@/lib/chi-muc";
+import { tranDuDoanSitemap } from "@/lib/sitemap-du-doan";
 import { taiDuDoan } from "@/lib/du-doan-tai";
 import { capNhatDuDoan } from "@/lib/du-doan-cap-nhat";
-import { lechNgay } from "@/lib/du-doan-loc";
-import { ngayVN } from "@/lib/du-doan-hang";
 import { timTran } from "@/lib/du-doan-tran";
 import { duDoanCua } from "@/lib/du-doan-nguon";
 import { getStandingsCompetitions } from "@/lib/standings-extra";
@@ -119,29 +118,8 @@ async function nhomNews(): Promise<MetadataRoute.Sitemap> {
 }
 
 async function nhomDuDoan(): Promise<MetadataRoute.Sitemap> {
-  // Trang riêng từng trận /du-doan/{slug} (10/11): CHỈ nộp trận được mời index — khớp
-  // robots ở trang trận (tranDuocIndex: chỉ 5 giải lớn + C1, trang `tuan-…` phải đủ số liệu — 15/11).
-  // 14/11 gọn sitemap (Peter chốt): chỉ trận đá trong SO_NGAY_TRAN_SITEMAP ngày tới (giờ VN,
-  // tính cả hôm nay); trận đã qua hoặc còn xa vẫn sống, vẫn theo robots cũ, chỉ thôi mời.
-  const { hang } = await taiDuDoan().catch(() => ({ hang: [] }));
-  const homNay = ngayVN(Date.now());
-  const hanCuoi = lechNgay(homNay, SO_NGAY_TRAN_SITEMAP);
-  const lmHub = capNhatDuDoan(hang, Date.now());
-  const tranRoutes: MetadataRoute.Sitemap = hang
-    .filter((h) => tranDuocIndex(h) && h.ngay >= homNay && h.ngay <= hanCuoi)
-    .map((h) => ({
-      url: `${BASE}/du-doan/${h.slug}`,
-      // 18/11: trận chưa đá trước đây KHÔNG khai lastmod. Giờ dùng mốc 00:00 giờ VN hôm nay (cùng mốc
-      // dateModified của hub /du-doan: danh sách trận đổi theo ngày), không dùng lúc dựng trang.
-      lastModified: h.sapDa && lmHub ? new Date(lmHub) : safeLastMod(Date.parse(h.kickoffUtc) + 2 * 3_600_000),
-      changeFrequency: "daily" as const,
-      priority: 0.6,
-    }));
-
-  // 16/11 gộp trang giải: /du-doan/{giai} (5 giải lớn + Cúp C1) 301 về hub /competitions/{slug},
-  // nên rút khỏi sitemap — hub đã nằm ở nhóm static. Trang khuôn (kèo xiên, tip theo ngày/loại
-  // kèo/giải, /du-doan/{ngày}…) rút từ 14/11 và tự noindex,follow như cũ.
-  return tranRoutes;
+  // Logic ở lib/sitemap-du-doan.ts (dùng chung với mục lục /sitemap.xml để mục lục bỏ nhóm rỗng).
+  return tranDuDoanSitemap();
 }
 
 async function nhomStatic(): Promise<MetadataRoute.Sitemap> {

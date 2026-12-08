@@ -28,6 +28,7 @@ import { getMucDuDoan } from "@/lib/du-doan";
 import { doiCanPhongDo, dungHang } from "@/lib/du-doan-hang";
 import { getTranDaDa } from "@/lib/phong-do-db";
 import { doiThieuPhongDo, dongTuan, gopTuan, hangTuan } from "@/lib/du-doan-tuan";
+import { DieuHuongTrangChu } from "@/components/dieu-huong-trang-chu";
 import { KhoiDuDoanHomNay } from "@/components/khoi-du-doan-hom-nay";
 
 export const revalidate = 300;
@@ -345,6 +346,8 @@ export default async function Home({ params }: Props) {
           </div>
         </section>
       )}
+
+      <DieuHuongTrangChu lang={lang} />
 
       {/* Link cho Google bò vẫn nằm trong HTML, chỉ gập lại cho người đọc đỡ rối. */}
       <details className="group mb-14 rounded-card border border-line bg-card/40">
