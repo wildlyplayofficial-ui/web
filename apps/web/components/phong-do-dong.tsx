@@ -54,8 +54,8 @@ export function Keo1X2({ mot, chieu }: { mot: readonly [number, number, number];
       {mot.map((x, i) => (
         <span
           key={i}
-          className={`flex-1 rounded border py-0.5 text-center text-[13px] tabular-nums ${
-            i === chieu ? "border-brand font-bold text-brand" : "border-line bg-card"
+          className={`flex-1 rounded py-0.5 text-center text-xs tabular-nums ${
+            i === chieu ? "bg-line/70 font-semibold text-ink" : "bg-line/25 text-muted"
           }`}
         >
           <Ty v={x} />
@@ -68,14 +68,14 @@ export function Keo1X2({ mot, chieu }: { mot: readonly [number, number, number];
 /** Một dòng chú thích màu ô phong độ, đặt một lần mỗi trang. */
 export function ChuThichPhongDo() {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
-      <span>Phong độ 5 trận, mới nhất bên phải:</span>
+    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted sm:gap-x-3 sm:text-xs">
+      <span>Phong độ 5 trận (mới nhất bên phải):</span>
       {(["T", "H", "B"] as const).map((k) => (
         <span key={k} className="inline-flex items-center gap-1">
           <PhongDoNho kq={[k]} doi="" /> {TEN[k]}
         </span>
       ))}
-      <span>· Ô viền xanh = cửa dự đoán chọn</span>
+      <span className="hidden sm:inline">· Ô sáng hơn = kết quả trang dự đoán</span>
     </p>
   );
 }

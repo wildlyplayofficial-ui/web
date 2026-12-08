@@ -17,6 +17,7 @@ import { Ty } from "@/components/ty-le";
  */
 
 const LOGO = "h-6 w-6 lg:h-[26px] lg:w-[26px]";
+const LOGO_LON = "h-8 w-8 lg:h-[34px] lg:w-[34px]";
 const O_KEO = "flex-1 rounded border py-1 text-center text-[13px] tabular-nums";
 const DOC = "row-span-3 lg:row-span-1";
 
@@ -47,22 +48,22 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
       {giaiDong && <p className="col-start-2 row-start-1 mb-1 truncate text-xs text-muted lg:hidden">{giaiDong}</p>}
       <div className="col-start-2 row-start-2 min-w-0 lg:row-start-1">
         <div className="flex min-w-0 items-center gap-2.5 lg:flex-row-reverse lg:text-right">
-          <DoiLogo src={h.logoNha} ten={h.nha} lop={LOGO} />
+          <DoiLogo src={h.logoNha} ten={h.nha} lop={phongDo ? LOGO_LON : LOGO} />
           <span className="truncate text-[15px] font-semibold">{h.nha}</span>
         </div>
         {coPhongDo && h.formNha && (
-          <div className="mt-1 flex pl-[34px] lg:justify-end lg:pl-0 lg:pr-9">
+          <div className="mt-1 flex pl-[42px] lg:justify-end lg:pl-0 lg:pr-[44px]">
             <PhongDoNho kq={h.formNha} doi={h.nha} />
           </div>
         )}
       </div>
       <div className="col-start-2 row-start-3 mt-1 min-w-0 lg:col-start-4 lg:row-start-1 lg:mt-0">
         <div className="flex min-w-0 items-center gap-2.5">
-          <DoiLogo src={h.logoKhach} ten={h.khach} lop={LOGO} />
+          <DoiLogo src={h.logoKhach} ten={h.khach} lop={phongDo ? LOGO_LON : LOGO} />
           <span className="truncate text-[15px] font-semibold">{h.khach}</span>
         </div>
         {coPhongDo && h.formKhach && (
-          <div className="mt-1 flex pl-[34px] lg:pl-9">
+          <div className="mt-1 flex pl-[42px] lg:pl-[44px]">
             <PhongDoNho kq={h.formKhach} doi={h.khach} />
           </div>
         )}
@@ -76,9 +77,11 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
         {/* Peter 14/11 "sợ ng ta nhìn lộn": ghi rõ đây là dự đoán, viền đứt để khác ô kết quả. */}
         {h.du && <p className="mb-0.5 text-[10px] font-semibold uppercase leading-none tracking-wide text-muted">{t.predicted}</p>}
         <span
-          className={`inline-block min-w-[50px] rounded-md px-2 py-px font-display text-base font-bold tabular-nums lg:min-w-[58px] lg:px-3 lg:text-lg ${
-            h.du ? "bg-brand/15 text-brand" : "bg-line/40 text-muted"
-          }`}
+          className={`inline-block rounded-md font-display tabular-nums ${
+            phongDo
+              ? "min-w-[60px] px-2.5 py-0.5 text-xl font-extrabold lg:min-w-[72px] lg:px-3.5 lg:text-[26px]"
+              : "min-w-[50px] px-2 py-px text-base font-bold lg:min-w-[58px] lg:px-3 lg:text-lg"
+          } ${h.du ? (phongDo ? "bg-brand text-[#04120a]" : "bg-brand/15 text-brand") : "bg-line/40 text-muted"}`}
         >
           {h.du ? `${h.du[0]}-${h.du[1]}` : "?"}
         </span>
