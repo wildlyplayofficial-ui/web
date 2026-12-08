@@ -18,6 +18,12 @@ import { conDaDuoc, kenhTheoMaHoacTen } from "@/lib/kenh-phat-song";
 import { buildAlternates, getDict, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import type { MatchData } from "@/lib/types";
 
+// ISR: không có generateStaticParams/force-static thì Next 16 coi route [slug] là động (ƒ):
+// đo 8/12 trả `private, no-cache, no-store` + MISS mọi lượt. Cùng khuôn blog/analysis (#384).
+export const dynamic = "force-static";
+export async function generateStaticParams() {
+  return [];
+}
 export const revalidate = 300;
 
 const BASE = "https://www.banhbong.net";
