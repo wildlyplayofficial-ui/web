@@ -1,4 +1,4 @@
-// Tỷ lệ thập phân: HTML máy chủ luôn là thập phân (SEO); DoiDinhDang ở chân trang đổi chữ sau khi tải nếu khách chọn kiểu khác.
+// Tỷ lệ thập phân (8/12 bỏ nút "Kiểu tỷ lệ" ở chân trang, chỉ còn thập phân).
 export function Ty({ v }: { v: number }) {
   const s = v.toFixed(2);
   return <span data-ty={s}>{s}</span>;

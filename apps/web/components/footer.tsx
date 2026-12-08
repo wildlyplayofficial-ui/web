@@ -6,7 +6,6 @@ import { getDict, resolveLang, withLang } from "@/lib/i18n";
 import { trackTgFollowClick } from "@/lib/analytics";
 import { WORDMARK_A, WORDMARK_B } from "@/lib/brand";
 import { BrandMark } from "./brand-mark";
-import { DoiDinhDang } from "./doi-dinh-dang";
 
 type FooterLink = { href: string; label: string };
 
@@ -21,23 +20,27 @@ export function Footer() {
   // (đo 30/8: /blog chỉ được thấy khi có ở chân trang). Peter 11/11 đã bỏ Bảng Dự Đoán,
   // Thành Tích, Minh Bạch, Học Hỏi khỏi chân trang — giữ nguyên. Hub đội ghi tay (khớp
   // TEAM_HUBS trong lib/teams.ts) để không kéo bảng logo vào bundle client.
-  const groups: ReadonlyArray<{ title: string; links: ReadonlyArray<FooterLink> }> = [
+  const groups: ReadonlyArray<{ title: string; links: ReadonlyArray<FooterLink>; them?: ReadonlyArray<FooterLink> }> = [
     {
       title: "Dự đoán",
+      // 8/12 hội đồng: 13 link rối mắt → 4 link hiện, còn lại gập trong <details>.
+      // Vẫn nằm sẵn trong HTML nên Google bò được (Peter 14/11: không gỡ, gom lại).
       links: [
         { href: "/du-doan", label: dict.nav.predictions },
-        { href: "/keo-xien", label: dict.nav.parlay },
-        { href: "/over-under-hom-nay", label: "Over/Under hôm nay" },
-        { href: "/ca-2-doi-ghi-ban-hom-nay", label: "Cả 2 đội ghi bàn" },
-        { href: "/ca-2-doi-ghi-ban-thang-hom-nay", label: "Cả 2 đội ghi bàn + thắng" },
         { href: "/ty-so-hom-nay", label: "Tỷ số hôm nay" },
-        { href: "/over-under-ngay-mai", label: "Over/Under ngày mai" },
-        { href: "/ca-2-doi-ghi-ban-ngay-mai", label: "Cả 2 đội ghi bàn ngày mai" },
-        { href: "/ty-so-ngay-mai", label: "Tỷ số ngày mai" },
-        { href: "/chuoi-dang-chu-y", label: "Chuỗi đáng chú ý" },
-        { href: "/doi-phong-do-tot-nhat", label: "Đội phong độ tốt nhất" },
         { href: "/ket-qua", label: dict.nav.results },
         { href: "/matches", label: dict.nav.matches },
+      ],
+      them: [
+        { href: "/ty-so-ngay-mai", label: "Tỷ số ngày mai" },
+        { href: "/keo-xien", label: dict.nav.parlay },
+        { href: "/over-under-hom-nay", label: "Over/Under hôm nay" },
+        { href: "/over-under-ngay-mai", label: "Over/Under ngày mai" },
+        { href: "/ca-2-doi-ghi-ban-hom-nay", label: "Cả 2 đội ghi bàn" },
+        { href: "/ca-2-doi-ghi-ban-ngay-mai", label: "Cả 2 đội ghi bàn ngày mai" },
+        { href: "/ca-2-doi-ghi-ban-thang-hom-nay", label: "Cả 2 đội ghi bàn + thắng" },
+        { href: "/chuoi-dang-chu-y", label: "Chuỗi đáng chú ý" },
+        { href: "/doi-phong-do-tot-nhat", label: "Đội phong độ tốt nhất" },
       ],
     },
     {
@@ -94,9 +97,6 @@ export function Footer() {
           </span>
           <p className="mt-2 text-sm text-muted">{dict.footerDisclaimer}</p>
         </div>
-        <div className="flex justify-center">
-          <DoiDinhDang />
-        </div>
         <nav className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
           {groups.map((g) => (
             <div key={g.title}>
@@ -109,6 +109,24 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+                {g.them && (
+                  <li>
+                    <details className="group">
+                      <summary className={`${linkClass} cursor-pointer list-none text-brand [&::-webkit-details-marker]:hidden`}>
+                        Thêm {g.them.length} mục <span className="inline-block transition-transform group-open:rotate-180">▾</span>
+                      </summary>
+                      <ul className="mt-2 flex flex-col gap-2">
+                        {g.them.map((link) => (
+                          <li key={link.href}>
+                            <Link href={withLang(link.href, lang)} className={linkClass}>
+                              {link.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </li>
+                )}
                 {g.title === "Về banhbong" && (
                   <li>
                     <a
