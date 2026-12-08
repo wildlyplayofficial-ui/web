@@ -12,13 +12,13 @@ import { withLang, type Lang } from "@/lib/i18n";
 function chuKetQua(h: HangDuDoan): string {
   if (!h.du) return "";
   const [a, b] = h.du;
-  return a === b ? "Hòa" : `${a > b ? h.nha : h.khach} thắng`;
+  return a === b ? "Hòa" : a > b ? "Chủ nhà thắng" : "Khách thắng";  // tên đội đã ở hai bên; ghi tên thì bị cắt "Bayern Munich th..."
 }
 
 /** Số cột (trên 6) mỗi thẻ phụ chiếm ở máy tính: 1 thẻ = 6, 2 thẻ = 3, 3 thẻ = 2. */
 const CHIEM = ["lg:col-span-6", "lg:col-span-6", "lg:col-span-3", "lg:col-span-2"];
 
-function The({ h, lang, dau, phu }: { h: HangDuDoan; lang: Lang; dau: boolean; phu: number }) {
+function The({ h, lang, dau, phu, tyLe, doc }: { h: HangDuDoan; lang: Lang; dau: boolean; phu: number; tyLe: boolean; doc: boolean }) {
   const chieu = h.du ? (h.du[0] > h.du[1] ? 0 : h.du[0] === h.du[1] ? 1 : 2) : null;
   const co = dau ? "h-9 w-9 sm:h-16 sm:w-16 lg:h-20 lg:w-20" : "h-9 w-9 sm:h-12 sm:w-12 lg:h-14 lg:w-14";
   const doi = (ten: string, logo: string | null) => (
@@ -33,7 +33,7 @@ function The({ h, lang, dau, phu }: { h: HangDuDoan; lang: Lang; dau: boolean; p
     <Link
       href={withLang(`/du-doan/${h.slug}`, lang)}
       rel={h.coBai ? undefined : "nofollow"}
-      className={`group relative block w-[78%] shrink-0 snap-start rounded-card border border-white/10 bg-[#0b1d33]/70 p-2.5 sm:p-4 backdrop-blur-sm transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#22c55e]/60 active:scale-[0.985] sm:w-[60%] lg:w-auto ${dau ? "lg:col-span-6 lg:px-8 lg:py-5" : CHIEM[phu]}`}
+      className={`group relative block ${doc ? "w-full" : "w-[78%] shrink-0 snap-start sm:w-[60%]"} rounded-card border border-white/10 bg-[#0b1d33]/70 p-2.5 sm:p-4 backdrop-blur-sm transition-[transform,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#22c55e]/60 active:scale-[0.985] lg:w-auto ${dau ? "lg:col-span-6 lg:px-8 lg:py-5" : CHIEM[phu]}`}
     >
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="truncate font-semibold uppercase tracking-wide text-[#4ade80]">{h.giai}</span>
@@ -50,7 +50,7 @@ function The({ h, lang, dau, phu }: { h: HangDuDoan; lang: Lang; dau: boolean; p
         </div>
         {doi(h.khach, h.logoKhach)}
       </div>
-      {h.mot && (
+      {tyLe && h.mot && (
         <div className={`mt-4 hidden grid-cols-3 gap-1.5 text-center text-xs sm:grid tabular-nums ${dau ? "lg:mx-auto lg:max-w-[420px]" : ""}`} aria-label={`Tỷ lệ 1·X·2: ${h.mot.join(" · ")}`}>
           {h.mot.map((x, i) => (
             <span key={i} className={`rounded-md border py-1 ${i === chieu ? "border-white/20 bg-white/10 font-semibold text-white" : "border-transparent bg-white/[.04] text-slate-400"}`}>
@@ -63,7 +63,8 @@ function The({ h, lang, dau, phu }: { h: HangDuDoan; lang: Lang; dau: boolean; p
   );
 }
 
-export function DuDoanNoiBat({ ds, lang }: { ds: HangDuDoan[]; lang: Lang }) {
+/** tyLe=false: không hiện ô 1·X·2. doc=true: điện thoại xếp dọc thay vì cuộn ngang (trang chủ, hội đồng 8/12). */
+export function DuDoanNoiBat({ ds, lang, tyLe = true, doc = false }: { ds: HangDuDoan[]; lang: Lang; tyLe?: boolean; doc?: boolean }) {
   if (ds.length === 0) return null;
   return (
     <section
@@ -75,9 +76,9 @@ export function DuDoanNoiBat({ ds, lang }: { ds: HangDuDoan[]; lang: Lang }) {
         <h2 id="tran-noi-bat" className="font-display text-lg font-bold text-white sm:text-2xl">Trận nổi bật</h2>
         <span className="hidden text-xs text-slate-300 sm:inline">Giải lớn trong ngày</span>
       </div>
-      <div className="relative -mx-3.5 mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] sm:-mx-5 sm:px-5 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+      <div className={doc ? "relative mt-2 flex flex-col gap-2.5 lg:grid lg:grid-cols-6 lg:gap-3" : "relative -mx-3.5 mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] sm:-mx-5 sm:px-5 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0"}>
         {ds.map((h, i) => (
-          <The key={h.slug} h={h} lang={lang} dau={i === 0} phu={ds.length - 1} />
+          <The key={h.slug} h={h} lang={lang} dau={i === 0} phu={ds.length - 1} tyLe={tyLe} doc={doc} />
         ))}
       </div>
     </section>

@@ -52,7 +52,7 @@ export function KhoiDuDoanHomNay({
     <section aria-label={t.title} className="pb-8 pt-4 sm:pt-6">
       <h1 className="font-display text-[21px] font-bold leading-tight sm:text-[28px]">{t.homeTitle}</h1>
       <p className="mt-1 text-sm text-muted sm:text-base">Tỷ số dự đoán mỗi ngày · giờ Việt Nam</p>
-      <DuDoanNoiBat ds={noiBat} lang={lang} />
+      <DuDoanNoiBat ds={noiBat} lang={lang} tyLe={false} doc />
       <h2 className="mt-4 font-display text-lg font-bold sm:mt-5 sm:text-xl">{t.upcoming}</h2>
       {sapDa.length === 0 && <p className="border-b border-line py-6 text-sm text-muted">{t.empty}</p>}
       {ngays.map((n) => (
@@ -64,7 +64,7 @@ export function KhoiDuDoanHomNay({
           <ul>
             {sapDa.filter((r) => r.ngay === n).map((h) => (
               <li key={h.slug}>
-                <DongTran h={h} lang={lang} hienGiai />
+                <DongTran h={h} lang={lang} hienGiai tyLe={false} />
               </li>
             ))}
           </ul>
