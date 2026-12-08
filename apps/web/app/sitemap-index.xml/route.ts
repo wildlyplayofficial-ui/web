@@ -1,5 +1,6 @@
 import { SITE_URL } from "@/lib/brand";
 import { NHOM_SITEMAP } from "@/lib/chi-muc";
+import { tranDuDoanSitemap } from "@/lib/sitemap-du-doan";
 
 /**
  * MỤC LỤC sitemap (12/11/2026), khách gọi bằng /sitemap.xml (rewrite trong next.config).
@@ -11,12 +12,15 @@ import { NHOM_SITEMAP } from "@/lib/chi-muc";
  * urlset rỗng thì Search Console báo lỗi. Tệp /sitemap/news.xml vẫn sống để URL đã nộp không thành 404.
  */
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
-export function GET(): Response {
+export async function GET(): Promise<Response> {
+  // 8/12: nhóm du-doan rỗng (trang tuần không index từ 7/12) → GSC báo lỗi; chỉ liệt kê khi có URL.
+  const coTran = (await tranDuDoanSitemap().catch(() => [])).length > 0;
+  const nhom = NHOM_SITEMAP.filter((id) => id !== "news" && (id !== "du-doan" || coTran));
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${NHOM_SITEMAP.filter((id) => id !== "news").map((id) => `  <sitemap><loc>${SITE_URL}/sitemap/${id}.xml</loc></sitemap>`).join("\n")}
+${nhom.map((id) => `  <sitemap><loc>${SITE_URL}/sitemap/${id}.xml</loc></sitemap>`).join("\n")}
 </sitemapindex>`;
   return new Response(xml, { headers: { "Content-Type": "application/xml" } });
 }
