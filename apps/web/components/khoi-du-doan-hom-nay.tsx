@@ -2,11 +2,16 @@ import Link from "next/link";
 import { DongTran } from "@/components/dong-tran";
 import type { HangDuDoan } from "@/lib/du-doan-hang";
 import { tranDuocIndex } from "@/lib/chi-muc";
+import { hangGiai, soDoiLon } from "@/lib/du-doan-uu-tien";
 import { ngayThang, thuVN } from "@/lib/du-doan-tran";
 import { getDict, withLang, type Lang } from "@/lib/i18n";
 
 /** Số trận sắp đá hiện ở trang chủ; muốn xem hết thì sang /du-doan. */
 const SO_TRAN = 8;
+
+/** 8/12 (cùng luật /du-doan): giải lớn trước, trận có đội lớn trước, rồi trận được index, rồi giờ đá. */
+const uuTien = (a: HangDuDoan, b: HangDuDoan) =>
+  hangGiai(a.giai) - hangGiai(b.giai) || soDoiLon(b) - soDoiLon(a) || Number(tranDuocIndex(b)) - Number(tranDuocIndex(a)) || a.kickoffUtc.localeCompare(b.kickoffUtc);
 
 /**
  * Khối đầu trang chủ (mẫu Peter duyệt 10/11): h1, dòng Chú Tám chọn, 8 trận sắp đá
@@ -28,14 +33,15 @@ export function KhoiDuDoanHomNay({
   // chọn xong mới xếp lại theo ngày giờ để hiển thị.
   const sapDa = rows
     .filter((r) => r.sapDa)
-    .sort((a, b) => Number(tranDuocIndex(b)) - Number(tranDuocIndex(a)) || a.kickoffUtc.localeCompare(b.kickoffUtc))
+    .sort(uuTien)
     .slice(0, SO_TRAN)
-    .sort((a, b) => a.ngay.localeCompare(b.ngay) || Number(a.gio === "--:--") - Number(b.gio === "--:--") || a.kickoffUtc.localeCompare(b.kickoffUtc));
+    // 8/12: trong mỗi ngày giải lớn đứng trước (C1 trước Hạng 2 Ấn Độ), cùng giải thì theo giờ.
+    .sort((a, b) => a.ngay.localeCompare(b.ngay) || hangGiai(a.giai) - hangGiai(b.giai) || Number(a.gio === "--:--") - Number(b.gio === "--:--") || a.kickoffUtc.localeCompare(b.kickoffUtc));
   const ngays = [...new Set(sapDa.map((r) => r.ngay))];
   // Số thật cho đoạn giới thiệu (Peter 13/11: câu giới thiệu phải đủ cho SEO và GEO).
   const tatCa = rows.filter((r) => r.sapDa);
   // 19/11: câu giới thiệu kể giải có trận được index trước (giải lớn), không kể VĐQG Brazil/Ấn Độ lên đầu.
-  const giai = [...new Set([...tatCa].sort((a, b) => Number(tranDuocIndex(b)) - Number(tranDuocIndex(a))).map((r) => r.giai))];
+  const giai = [...new Set([...tatCa].sort(uuTien).map((r) => r.giai))];
   return (
     <section aria-label={t.title} className="pb-8 pt-4 sm:pt-6">
       <h1 className="font-display text-[21px] font-bold leading-tight sm:text-[28px]">{t.homeTitle}</h1>
