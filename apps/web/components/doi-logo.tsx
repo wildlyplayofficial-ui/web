@@ -32,20 +32,18 @@ export function DoiLogo({ src, ten, size = 28, lop }: { src: string | null; ten:
       />
     );
   }
-  const chu = ten
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("");
+  // Thiếu logo: khiên trung tính, màu theo tên đội (hai đội trùng chữ đầu vẫn khác màu), không chữ cái.
+  const hue = ([...ten].reduce((a, c) => (a * 131 + c.charCodeAt(0)) % 9973, 7) * 137) % 360;
   return (
-    <span
+    <svg
       role="img"
       aria-label={ten}
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-card-hover font-display text-xs font-bold leading-none tracking-tighter text-muted ${lop ?? ""}`}
+      viewBox="0 0 24 28"
+      className={`shrink-0 ${lop ?? ""}`}
       style={co}
     >
-      {chu}
-    </span>
+      <path d="M12 1.5 21.5 4.5v8.2c0 6.2-4 10.6-9.5 13.3C6.5 23.3 2.5 18.9 2.5 12.7V4.5Z" fill={`hsl(${hue} 45% 38%)`} stroke={`hsl(${hue} 55% 62%)`} strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M12 7.5 14 11.7l4.6.5-3.4 3.1 1 4.5L12 17.5l-4.200 2.3 1-4.5-3.4-3.1 4.6-.5Z" fill="rgba(255,255,255,.78)" />
+    </svg>
   );
 }

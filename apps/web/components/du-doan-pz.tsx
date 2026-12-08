@@ -11,6 +11,8 @@ import { ngayTabDuDoan, ngayThang, thuVN, tieuDeH1 } from "@/lib/du-doan-tran";
 import { duongDanNgay, GIAI_TRANG } from "@/lib/du-doan-loc";
 import { getDict, withLang, type Lang } from "@/lib/i18n";
 import { coGiaiGoc } from "@/lib/ten-viet";
+import { DuDoanNoiBat } from "@/components/du-doan-noi-bat";
+import { laGiaiLon, tranNoiBat, xepGiai } from "@/lib/du-doan-uu-tien";
 
 /**
  * Bảng dự đoán theo ngày và theo giải (mẫu Peter duyệt 10/11): h1 theo ngày đang chọn,
@@ -40,6 +42,7 @@ export function DuDoanPZ({
   ngayChon,
   lang,
   sauMoDau,
+  dongCapNhat,
 }: {
   rows: HangDuDoan[];
   /** Khoá ngày hôm nay giờ VN, dựng ở server. */
@@ -47,8 +50,10 @@ export function DuDoanPZ({
   /** Ngày trang này hiện (trang ngày /du-doan/ngay-mai, /du-doan/thu-bay…); bỏ trống = ngày đầu có trận. */
   ngayChon?: string;
   lang: Lang;
-  /** Khối chèn ngay dưới H1 + dòng mở đầu, trên bảng trận (trang hub: dòng cập nhật + nhận định). */
+  /** Khối đặt dưới bảng trận (trang hub: danh sách nhận định chi tiết). */
   sauMoDau?: ReactNode;
+  /** Dòng "Cập nhật: …" đặt cạnh dòng đếm trận dưới H1. */
+  dongCapNhat?: ReactNode;
 }) {
   const t = getDict(lang).duDoan;
   // Hôm nay → 5 ngày tới, CHỈ ngày có trận; hôm qua không hiện (Peter 11/11, xem /ket-qua).
@@ -59,33 +64,27 @@ export function DuDoanPZ({
   const [giai, setGiai] = useState("");
 
   const trongNgay = rows.filter((r) => r.ngay === ngay).sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
-  const cacGiai = [...new Set(trongNgay.map((r) => r.giai))];
+  // Giải lớn (C1 + 5 giải) lên đầu, rồi cúp châu Âu, còn lại nhiều trận trước.
+  const cacGiai = xepGiai([...new Set(trongNgay.map((r) => r.giai))], (g) => trongNgay.filter((r) => r.giai === g).length);
+  const noiBat = tranNoiBat(trongNgay);
   const nhom = cacGiai.filter((g) => !giai || g === giai).map((g) => [g, trongNgay.filter((r) => r.giai === g)] as const);
   const nhan = (n: string) => `${n === homNay ? t.today : thuVN(n)} ${ngayThang(n)}`;
 
   return (
     <div className="px-3.5 sm:px-2.5">
-      <h1 className="font-display text-[21px] font-bold leading-tight sm:text-[28px]">{ngayChon && duongDanNgay(ngayChon, homNay).endsWith("ngay-mai") ? `Dự đoán bóng đá ngày mai, ${thuVN(ngayChon)} ${ngayThang(ngayChon)}` : tieuDeH1(ngay)}</h1>
-      <p className="mt-1.5 text-[13px] text-muted sm:text-[15px]">
-        {trongNgay.length} {t.matchesUnit} · {cacGiai.length} giải · giờ Việt Nam · tỷ số chốt trước giờ bóng lăn
+      <h1 className="font-display text-xl font-bold leading-tight tracking-tight sm:text-[32px]">{ngayChon && duongDanNgay(ngayChon, homNay).endsWith("ngay-mai") ? `Dự đoán bóng đá ngày mai, ${thuVN(ngayChon)} ${ngayThang(ngayChon)}` : tieuDeH1(ngay)}</h1>
+      <p className="mt-1 text-xs text-muted sm:mt-1.5 sm:text-[15px]">
+        {trongNgay.length} {t.matchesUnit} · {cacGiai.length} giải · giờ Việt Nam<span className="hidden sm:inline"> · tỷ số chốt trước giờ bóng lăn</span>{dongCapNhat}
       </p>
-      {sauMoDau}
-      <nav aria-label="Dự đoán theo giải" className="mt-2.5 flex gap-x-4 overflow-x-auto whitespace-nowrap text-sm [scrollbar-width:none]">
-        {GIAI_TRANG.map((g) => (
-          <Link key={g.slug} href={withLang(duongHubGiai(g.slug, `/du-doan/${g.slug}`), lang)} className="inline-flex min-h-9 items-center text-brand hover:underline">
-            {g.ten}
-          </Link>
-        ))}
-      </nav>
-      <div className="mt-1 flex flex-col gap-2.5 border-b border-line pb-2.5 lg:flex-row lg:items-center">
+      <div className="mt-2.5 flex items-center gap-2 sm:mt-3.5 sm:gap-2.5">
         {/* 1 hàng cuộn ngang thay nút xếp dọc (ăn nửa màn điện thoại) — góp ý Jane 10/11. */}
-        <div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none]">
+        <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]">
           {ngays.map((n) => (
             <Link
               key={n}
               href={withLang(duongDanNgay(n, homNay), lang)}
               aria-current={n === ngay ? "page" : undefined}
-              className={`${NUT} ${n === ngay ? "border-ink font-semibold text-ink" : "border-line text-muted hover:text-ink"}`}
+              className={`${NUT} ${n === ngay ? "border-brand bg-brand font-semibold text-[#04120a]" : "border-line bg-card text-muted hover:text-ink"}`}
             >
               {nhan(n)}
             </Link>
@@ -95,7 +94,7 @@ export function DuDoanPZ({
           aria-label="Chọn giải đấu"
           value={giai}
           onChange={(e) => setGiai(e.target.value)}
-          className="h-11 w-full shrink-0 rounded-md border border-line bg-card px-3 text-sm text-ink lg:ml-auto lg:w-auto"
+          className="h-11 w-[128px] shrink-0 rounded-md border border-line bg-card px-2 text-[13px] text-ink sm:w-auto sm:text-sm sm:px-3 lg:ml-auto"
         >
           <option value="">Tất cả giải ({cacGiai.length})</option>
           {cacGiai.map((g) => (
@@ -104,8 +103,10 @@ export function DuDoanPZ({
         </select>
       </div>
 
+      <DuDoanNoiBat ds={noiBat} lang={lang} />
+
       {nhom.length > 0 && (
-        <div className="pt-2.5">
+        <div className="pt-2 sm:pt-2.5">
           <ChuThichPhongDo />
         </div>
       )}
@@ -113,25 +114,35 @@ export function DuDoanPZ({
         <p className="border-b border-line py-6 text-sm text-muted">{t.empty}</p>
       ) : (
         nhom.map(([g, ds]) => (
-          <section key={g}>
-            <div className="flex items-center gap-2.5 border-b border-line px-0.5 pb-2 pt-[18px] lg:px-1.5">
-              <span className="inline-block h-5 w-5 shrink-0 overflow-hidden rounded-full [&_img]:object-cover">
-                <DoiLogo src={coGiai(g, ds[0])} ten={g} size={20} />
+          <section key={g} className="mt-3 overflow-hidden rounded-card border border-line bg-card/40">
+            <div className={`flex items-center gap-2.5 border-b border-line px-3 py-2.5 ${laGiaiLon(g) ? "bg-brand/[.08] shadow-[inset_3px_0_var(--color-brand)]" : "bg-card"}`}>
+              <span className="inline-block h-6 w-6 shrink-0 overflow-hidden rounded-full [&_img]:object-cover">
+                <DoiLogo src={coGiai(g, ds[0])} ten={g} size={24} />
               </span>
               <h2 className="min-w-0 font-display text-[17px] font-bold leading-snug">Dự đoán {g}</h2>
-              <span className="shrink-0 text-[13px] text-muted">{ds.length} {t.matchesUnit}</span>
+              <span className="ml-auto shrink-0 rounded-full bg-line/50 px-2 py-0.5 text-xs text-muted">{ds.length} {t.matchesUnit}</span>
             </div>
-            <DauCotKeo />
-            <ul>
-              {ds.map((h) => (
-                <li key={h.slug}>
-                  <DongTran h={h} lang={lang} phongDo />
-                </li>
-              ))}
-            </ul>
+            <div className="px-2 lg:px-3">
+              <DauCotKeo />
+              <ul>
+                {ds.map((h) => (
+                  <li key={h.slug}>
+                    <DongTran h={h} lang={lang} phongDo />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         ))
       )}
+      {sauMoDau}
+      <nav aria-label="Dự đoán theo giải" className="mt-6 flex gap-2 overflow-x-auto whitespace-nowrap text-sm [scrollbar-width:none]">
+        {GIAI_TRANG.map((g) => (
+          <Link key={g.slug} href={withLang(duongHubGiai(g.slug, `/du-doan/${g.slug}`), lang)} className="inline-flex min-h-9 items-center rounded-full bg-brand/10 px-3.5 font-medium text-brand transition-colors hover:bg-brand/20">
+            {g.ten}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

@@ -185,16 +185,14 @@ export default async function DuDoanHub({ params }: Props) {
         rows={hang}
         homNay={ngayVN(Date.now())}
         lang={lang}
-        sauMoDau={
-          <>
-            {capNhat && (
-              <p className="mt-1 text-[13px] text-muted">
-                Cập nhật: <time dateTime={new Date(capNhat).toISOString()}>{chuCapNhat(capNhat)}</time>
-              </p>
-            )}
-            <NhanDinhChiTiet hang={hang} lang={lang} />
-          </>
+        dongCapNhat={
+          capNhat ? (
+            <>
+              {" · "}Cập nhật: <time dateTime={new Date(capNhat).toISOString()}>{chuCapNhat(capNhat)}</time>
+            </>
+          ) : undefined
         }
+        sauMoDau={<NhanDinhChiTiet hang={hang} lang={lang} />}
       />
       <nav aria-label="Dự đoán theo loại kèo" className="mt-6 flex flex-wrap gap-2 px-3.5 sm:px-2.5">
         {LOAI_TIP.map((l) => (
