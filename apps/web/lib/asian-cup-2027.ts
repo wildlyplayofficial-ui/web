@@ -37,6 +37,16 @@ export const TRAN_VIET_NAM: TranVietNam[] = [
   { tran: "Việt Nam – Yemen", lichMoi: CHUA_CONG_BO, lichCu: "20h30 ngày 20/1/2027" },
 ];
 
+/** Các kỳ Asian Cup Việt Nam đã dự (Wikipedia: Vietnam at the AFC Asian Cup). 1956, 1960 là đội miền Nam Việt Nam. */
+export const LICH_SU_VIET_NAM: { nam: string; doi: string; noi: string; ketQua: string }[] = [
+  { nam: "1956", doi: "Miền Nam Việt Nam", noi: "Hồng Kông", ketQua: "Hạng 4" },
+  { nam: "1960", doi: "Miền Nam Việt Nam", noi: "Hàn Quốc", ketQua: "Hạng 4" },
+  { nam: "2007", doi: "Việt Nam", noi: "Việt Nam, Thái Lan, Malaysia, Indonesia đồng đăng cai", ketQua: "Tứ kết" },
+  { nam: "2019", doi: "Việt Nam", noi: "UAE", ketQua: "Tứ kết" },
+  { nam: "2023", doi: "Việt Nam", noi: "Qatar", ketQua: "Vòng bảng" },
+  { nam: "2027", doi: "Việt Nam", noi: "Saudi Arabia", ketQua: "Bảng E, chưa đá" },
+];
+
 export const BANG_DAU: { bang: string; doi: string[] }[] = [
   { bang: "A", doi: ["Saudi Arabia (chủ nhà)", "Kuwait", "Oman", "Palestine"] },
   { bang: "B", doi: ["Uzbekistan", "Bahrain", "CHDCND Triều Tiên", "Jordan"] },
@@ -75,6 +85,10 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
     dap: "Bảng E, cùng Hàn Quốc, UAE và Yemen, theo kết quả bốc thăm ngày 9/5/2026.",
   },
   {
+    hoi: "Việt Nam dự Asian Cup mấy lần?",
+    dap: "Asian Cup 2027 là lần thứ 4 của đội tuyển Việt Nam sau 2007, 2019 và 2023. Tính cả đội miền Nam Việt Nam dự 1956 và 1960 thì là lần thứ 6. Thành tích tốt nhất của đội tuyển Việt Nam là tứ kết (2007, 2019).",
+  },
+  {
     hoi: "Việt Nam đá trận đầu tiên ngày nào?",
     dap: "Chưa công bố. Lịch cũ xếp trận UAE – Việt Nam vào 20h30 ngày 11/1/2027 (giờ Việt Nam), nhưng lịch này đã bị bỏ khi giải dời sang tháng 12/2027.",
   },
@@ -103,5 +117,6 @@ export const NGUON: { ten: string; url: string }[] = [
   { ten: "Báo Quốc tế, 3/11/2026: lịch mới sẽ được trình FIFA phê duyệt", url: "https://baoquocte.vn/vong-chung-ket-asian-cup-2027-doi-sang-to-chuc-tu-thang-12-2027-den-1-2028-464089.html" },
   { ten: "Thanh Niên, 2/12/2026: FIFA điều chỉnh mọi vấn đề liên quan đến Asian Cup 2027", url: "https://thanhnien.vn/fifa-dieu-chinh-dac-biet-moi-van-de-lien-quan-den-asian-cup-2027-doi-tuyen-viet-nam-phai-thich-ung-185261202104404102.htm" },
   { ten: "Bóng Đá+, 3/11/2026: Các giải đấu của Việt Nam sẽ được điều chỉnh theo lịch Asian Cup 2027", url: "https://bongdaplus.vn/bong-da-viet-nam/cac-giai-dau-cua-viet-nam-se-duoc-dieu-chinh-theo-lich-asian-cup-2027-5280092611.html" },
+  { ten: "Wikipedia: Vietnam at the AFC Asian Cup (các kỳ Việt Nam đã dự)", url: "https://en.wikipedia.org/wiki/Vietnam_at_the_AFC_Asian_Cup" },
   { ten: "AFC: trang chính thức Asian Cup Saudi Arabia 2027", url: "https://www.the-afc.com/en/national/afc_asian_cup.html" },
 ];
