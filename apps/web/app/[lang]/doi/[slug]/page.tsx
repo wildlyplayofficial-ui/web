@@ -6,7 +6,8 @@ import { buildAlternates, PUBLIC_LANGS, resolveLang, withLang, type Lang } from 
 import { getNewsByTeam, getHeadline, type NewsItem } from "@/lib/news";
 import { getAnalysisByTeam } from "@/lib/analysis-articles";
 import type { AnalysisArticle } from "@/lib/types";
-import { getTeamHub, TEAM_HUBS } from "@/lib/teams";
+import { baiDungDoi, getTeamHub, TEAM_HUBS } from "@/lib/teams";
+import { BaiTuyenVietNam, SO_BAI_TUYEN_VIET_NAM } from "@/components/bai-tuyen-viet-nam";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { locales } from "@/lib/format";
 import { doiDuocIndex } from "@/lib/chi-muc";
@@ -84,8 +85,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!team) return {};
   const L = LABELS[lang];
   // Noindex khi chưa đủ bài (tránh trang mỏng dìm site) — tự bật index khi đủ.
-  const [news, analysis] = await Promise.all([getNewsByTeam(slug, MIN_INDEX), getAnalysisByTeam(slug, MIN_INDEX)]);
-  const dense = news.length + analysis.length >= MIN_INDEX;
+  // Lấy 40 như trang để đếm đúng số bài còn lại sau khi lọc nhãn gắn nhầm của hub đội tuyển.
+  const [news, analysis] = await Promise.all([getNewsByTeam(slug, 40), getAnalysisByTeam(slug, 40)]);
+  const dungDoi =
+    news.filter((n) => baiDungDoi(team, getHeadline(n, lang))).length +
+    analysis.filter((a) => baiDungDoi(team, a.title)).length;
+  const dense = dungDoi + (slug === "vietnam" ? SO_BAI_TUYEN_VIET_NAM : 0) >= MIN_INDEX;
   return {
     title: L.about(team.name),
     description: L.sub(team.name),
@@ -130,7 +135,9 @@ export default async function TeamHub({ params }: Props) {
         img: a.hero_image ?? `/api/og/analysis/${a.slug}?locale=${lang}&v=${OG_VERSION}`,
       }),
     ),
-  ].sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""));
+  ]
+    .filter((r) => baiDungDoi(team, r.title))
+    .sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""));
 
   return (
     <>
@@ -152,6 +159,7 @@ export default async function TeamHub({ params }: Props) {
         </header>
 
         {slug === "vietnam" && <DuDoanVietNam lang={lang} />}
+        {slug === "vietnam" && <BaiTuyenVietNam lang={lang} />}
 
         {rows.length === 0 ? (
           <p className="py-10 text-muted">{L.empty}</p>
