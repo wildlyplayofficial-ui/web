@@ -14,5 +14,8 @@
 {"ngay":"2026-12-06","gioUtc":"2026-12-06T19:45:00Z","giai":"Italy Serie A","nha":"AC Milan","khach":"Parma","kq":[1,0]},
 {"ngay":"2026-12-06","gioUtc":"2026-12-06T14:00:00Z","giai":"France Ligue 1","nha":"Troyes","khach":"Lyon","kq":[1,2]},
 {"ngay":"2026-12-06","gioUtc":"2026-12-06T16:15:00Z","giai":"France Ligue 1","nha":"Rennes","khach":"Brestois","kq":[4,3]},
-{"ngay":"2026-12-06","gioUtc":"2026-12-06T19:45:00Z","giai":"France Ligue 1","nha":"Marseille","khach":"Nice","kq":[1,0]}
+{"ngay":"2026-12-06","gioUtc":"2026-12-06T19:45:00Z","giai":"France Ligue 1","nha":"Marseille","khach":"Nice","kq":[1,0]},
+{"ngay":"2026-12-07","gioUtc":"2026-12-07T17:30:00Z","giai":"Italy Serie A","nha":"Venezia","khach":"Sassuolo","kq":[2,1]},
+{"ngay":"2026-12-07","gioUtc":"2026-12-07T19:45:00Z","giai":"Italy Serie A","nha":"Fiorentina","khach":"Cagliari","kq":[3,1]},
+{"ngay":"2026-12-07","gioUtc":"2026-12-07T20:00:00Z","giai":"Spain La Liga","nha":"Sevilla","khach":"Malaga","kq":[6,1]}
 ]
