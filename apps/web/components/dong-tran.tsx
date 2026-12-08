@@ -21,7 +21,8 @@ const LOGO_LON = "h-8 w-8 lg:h-[34px] lg:w-[34px]";
 const O_KEO = "flex-1 rounded border py-1 text-center text-[13px] tabular-nums";
 const DOC = "row-span-3 lg:row-span-1";
 
-export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: HangDuDoan; lang: Lang; hienGiai?: boolean; phongDo?: boolean }) {
+// tyLe=false (trang chủ, hội đồng 8/12): bỏ cột 1·X·2 và Over/Under ở máy tính.
+export function DongTran({ h, lang, hienGiai = false, phongDo = false, tyLe = true }: { h: HangDuDoan; lang: Lang; hienGiai?: boolean; phongDo?: boolean; tyLe?: boolean }) {
   const t = getDict(lang).duDoan;
   // 0 = chủ nhà thắng, 1 = hòa, 2 = khách thắng (trùng thứ tự ô 1·X·2).
   const chieu = h.du ? (h.du[0] > h.du[1] ? 0 : h.du[0] === h.du[1] ? 1 : 2) : null;
@@ -38,7 +39,8 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
       // Trang noindex thì nofollow để Google khỏi tốn công bò; người đọc vẫn bấm được.
       rel={tranDuocIndex(h) ? undefined : "nofollow"}
       className={`grid min-h-[68px] grid-cols-[44px_minmax(0,1fr)_auto_12px] items-center gap-x-2.5 border-b border-line/60 px-0.5 py-2.5 transition-colors hover:bg-card-hover active:bg-card-hover active:duration-0 lg:min-h-[60px] lg:gap-x-3 lg:px-1.5 ${
-        hienGiai ? "lg:grid-cols-[150px_minmax(0,1fr)_150px_minmax(0,1fr)_176px_78px_16px]" : "lg:grid-cols-[58px_minmax(0,1fr)_150px_minmax(0,1fr)_176px_78px_16px]"
+        !tyLe ? (hienGiai ? "lg:grid-cols-[150px_minmax(0,1fr)_150px_minmax(0,1fr)_16px]" : "lg:grid-cols-[58px_minmax(0,1fr)_150px_minmax(0,1fr)_16px]")
+          : hienGiai ? "lg:grid-cols-[150px_minmax(0,1fr)_150px_minmax(0,1fr)_176px_78px_16px]" : "lg:grid-cols-[58px_minmax(0,1fr)_150px_minmax(0,1fr)_176px_78px_16px]"
       } ${h.coBai ? "bg-brand/[.06] pl-2 shadow-[inset_3px_0_var(--color-brand)]" : ""}`}
     >
       <div className={`col-start-1 row-start-1 min-w-0 ${DOC}`}>
@@ -93,7 +95,7 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
           </p>
         )}
       </div>
-      <div className="hidden lg:col-start-5 lg:row-start-1 lg:flex lg:gap-1" aria-label={h.mot ? "1·X·2" : undefined}>
+      {tyLe && <div className="hidden lg:col-start-5 lg:row-start-1 lg:flex lg:gap-1" aria-label={h.mot ? "1·X·2" : undefined}>
         {h.mot && phongDo ? (
           <Keo1X2 mot={h.mot} chieu={chieu} />
         ) : h.mot
@@ -105,11 +107,11 @@ export function DongTran({ h, lang, hienGiai = false, phongDo = false }: { h: Ha
           : h.coBai && (
               <span className="mx-auto whitespace-nowrap rounded-full border border-brand/50 px-2.5 py-0.5 text-xs text-brand">{t.hasArticle}</span>
             )}
-      </div>
-      <span className="hidden whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-center text-xs lg:col-start-6 lg:row-start-1 lg:block">
+      </div>}
+      {tyLe && <span className="hidden whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-center text-xs lg:col-start-6 lg:row-start-1 lg:block">
         {h.taiXiu ?? "—"}
-      </span>
-      <span aria-hidden className={`col-start-4 row-start-1 text-right text-lg text-muted lg:col-start-7 ${DOC}`}>
+      </span>}
+      <span aria-hidden className={`col-start-4 row-start-1 text-right text-lg text-muted ${tyLe ? "lg:col-start-7" : "lg:col-start-5"} ${DOC}`}>
         ›
       </span>
     </Link>

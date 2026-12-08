@@ -23,7 +23,7 @@ export function Footer() {
   // TEAM_HUBS trong lib/teams.ts) để không kéo bảng logo vào bundle client.
   const groups: ReadonlyArray<{ title: string; links: ReadonlyArray<FooterLink> }> = [
     {
-      title: "Dự đoán & kèo",
+      title: "Dự đoán",
       links: [
         { href: "/du-doan", label: dict.nav.predictions },
         { href: "/keo-xien", label: dict.nav.parlay },

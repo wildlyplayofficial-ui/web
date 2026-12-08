@@ -2,7 +2,8 @@ import Link from "next/link";
 import { DongTran } from "@/components/dong-tran";
 import type { HangDuDoan } from "@/lib/du-doan-hang";
 import { tranDuocIndex } from "@/lib/chi-muc";
-import { hangGiai, soDoiLon } from "@/lib/du-doan-uu-tien";
+import { hangGiai, soDoiLon, tranNoiBat } from "@/lib/du-doan-uu-tien";
+import { DuDoanNoiBat } from "@/components/du-doan-noi-bat";
 import { ngayThang, thuVN } from "@/lib/du-doan-tran";
 import { getDict, withLang, type Lang } from "@/lib/i18n";
 
@@ -31,8 +32,13 @@ export function KhoiDuDoanHomNay({
   // Xếp theo ngày rồi giờ; trận chưa ghép được giờ ("--:--") đứng cuối ngày của nó.
   // 19/11: chọn 8 trận Google được index trước (giải lớn, Việt Nam), thiếu mới lấy trận giải nhỏ;
   // chọn xong mới xếp lại theo ngày giờ để hiển thị.
+  // 8/12 Peter "nhiều chữ qá, k có trận nổi bật": khối Trận nổi bật lên đầu, bảng dưới không lặp lại trận đó.
+  // Chỉ lấy MỘT ngày (ngày gần nhất có trận giải lớn): thẻ nổi bật chỉ ghi giờ, trộn 2 ngày là đọc nhầm.
+  const ngayNoiBat = [...new Set(rows.filter((r) => r.sapDa).map((r) => r.ngay))].sort()
+    .find((n) => tranNoiBat(rows.filter((r) => r.sapDa && r.ngay === n)).length > 0);
+  const noiBat = tranNoiBat(rows.filter((r) => r.sapDa && r.ngay === ngayNoiBat));
   const sapDa = rows
-    .filter((r) => r.sapDa)
+    .filter((r) => r.sapDa && !noiBat.includes(r))
     .sort(uuTien)
     .slice(0, SO_TRAN)
     // 8/12: trong mỗi ngày giải lớn đứng trước (C1 trước Hạng 2 Ấn Độ), cùng giải thì theo giờ.
@@ -45,15 +51,8 @@ export function KhoiDuDoanHomNay({
   return (
     <section aria-label={t.title} className="pb-8 pt-4 sm:pt-6">
       <h1 className="font-display text-[21px] font-bold leading-tight sm:text-[28px]">{t.homeTitle}</h1>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted sm:text-base">
-        banhbong.net{" "}
-        <Link href={withLang("/du-doan", lang)} className="text-brand hover:underline">dự đoán tỷ số bóng đá</Link> mỗi ngày theo giờ Việt Nam.
-        {tatCa.length > 0 && ` Hiện có ${tatCa.length} trận sắp đá ở ${giai.length} giải, gồm ${giai.slice(0, 3).join(", ")}.`} Mỗi trận có tỷ số dự đoán,
-        kèm phong độ gần nhất khi có dữ liệu; tỷ số chốt trước giờ bóng lăn. Ngoài ra có{" "}
-        <Link href={withLang("/keo-xien", lang)} className="text-brand hover:underline">kèo xiên hôm nay</Link>,{" "}
-        <Link href={withLang("/matches", lang)} className="text-brand hover:underline">lịch thi đấu</Link> và{" "}
-        <Link href={withLang("/competitions", lang)} className="text-brand hover:underline">bảng xếp hạng</Link> từng giải.
-      </p>
+      <p className="mt-1 text-sm text-muted sm:text-base">Tỷ số dự đoán mỗi ngày · giờ Việt Nam</p>
+      <DuDoanNoiBat ds={noiBat} lang={lang} tyLe={false} doc />
       <h2 className="mt-4 font-display text-lg font-bold sm:mt-5 sm:text-xl">{t.upcoming}</h2>
       {sapDa.length === 0 && <p className="border-b border-line py-6 text-sm text-muted">{t.empty}</p>}
       {ngays.map((n) => (
@@ -65,7 +64,7 @@ export function KhoiDuDoanHomNay({
           <ul>
             {sapDa.filter((r) => r.ngay === n).map((h) => (
               <li key={h.slug}>
-                <DongTran h={h} lang={lang} hienGiai />
+                <DongTran h={h} lang={lang} hienGiai tyLe={false} />
               </li>
             ))}
           </ul>
@@ -78,6 +77,15 @@ export function KhoiDuDoanHomNay({
         <span className="sm:hidden">{t.seeAllShort} →</span>
         <span className="hidden sm:inline">{t.seeAll} →</span>
       </Link>
+      <p className="mt-6 text-[13px] leading-relaxed text-muted sm:text-sm">
+        banhbong.net{" "}
+        <Link href={withLang("/du-doan", lang)} className="text-brand hover:underline">dự đoán tỷ số bóng đá</Link> mỗi ngày theo giờ Việt Nam.
+        {tatCa.length > 0 && ` Hiện có ${tatCa.length} trận sắp đá ở ${giai.length} giải, gồm ${giai.slice(0, 3).join(", ")}.`} Mỗi trận có tỷ số dự đoán,
+        kèm phong độ gần nhất khi có dữ liệu; tỷ số chốt trước giờ bóng lăn. Ngoài ra có{" "}
+        <Link href={withLang("/keo-xien", lang)} className="text-brand hover:underline">kèo xiên hôm nay</Link>,{" "}
+        <Link href={withLang("/matches", lang)} className="text-brand hover:underline">lịch thi đấu</Link> và{" "}
+        <Link href={withLang("/competitions", lang)} className="text-brand hover:underline">bảng xếp hạng</Link> từng giải.
+      </p>
     </section>
   );
 }
