@@ -161,12 +161,14 @@ function KhoiKenh({ kickoffUtc, maGiai, league, lang }: {
         Kênh: <span className="font-semibold">{kenh.kenh}</span>
       </p>
       <p className="mt-1 text-sm text-muted">{formatKickoff(kickoffUtc as string, lang)}</p>
-      <Link
-        href={withLang(`/analysis/${kenh.bai}`, lang)}
-        className="mt-3 inline-block text-sm font-semibold text-brand transition-colors hover:text-ink"
-      >
-        {kenh.linkChu}{" "}&rarr;
-      </Link>
+      {kenh.bai && (
+        <Link
+          href={withLang(`/analysis/${kenh.bai}`, lang)}
+          className="mt-3 inline-block text-sm font-semibold text-brand transition-colors hover:text-ink"
+        >
+          {kenh.linkChu}{" "}&rarr;
+        </Link>
+      )}
     </section>
   );
 }
