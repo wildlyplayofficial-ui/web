@@ -18,8 +18,9 @@ export const revalidate = 3600;
 
 const DUONG = "/xem-bong-da-o-dau";
 const TIEU_DE = "Xem bóng đá ở đâu: kênh chiếu & lịch thi đấu các giải 2026-27";
+const TUA = "Xem bóng đá ở đâu, kênh chiếu, lịch 2026-27";
 const MO_TA =
-  "Gom đủ bài xem bóng đá ở đâu, lịch thi đấu cả mùa và giờ đá theo giờ Việt Nam của Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Cúp C1, V-League và các giải khác.";
+  "Xem bóng đá ở đâu: kênh chiếu, lịch cả mùa, giờ Việt Nam của Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Cúp C1 và V-League.";
 
 type Bai = { slug: string; title: string };
 type Muc = { href: string; ten: string; slug: string };
@@ -51,17 +52,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = withLang(DUONG, lang);
   const og = `/api/og/editorial?title=${encodeURIComponent("Xem bóng đá ở đâu")}&subtitle=${encodeURIComponent("Kênh chiếu & lịch thi đấu 2026-27")}&v=${OG_VERSION}`;
   return {
-    title: TIEU_DE,
+    title: TUA,
     description: MO_TA,
     alternates: { canonical },
     openGraph: {
       locale: "vi_VN",
-      title: `${TIEU_DE} | banhbong.net`,
+      title: `${TUA} | banhbong.net`,
       description: MO_TA,
       url: canonical,
       images: [{ url: og, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title: `${TIEU_DE} | banhbong.net`, description: MO_TA },
+    twitter: { card: "summary_large_image", title: `${TUA} | banhbong.net`, description: MO_TA },
   };
 }
 

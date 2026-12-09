@@ -12,6 +12,7 @@ export const revalidate = 3600;
 
 const DUONG = "/lich-thi-dau-asian-cup-2027";
 const TIEU_DE = "Lịch thi đấu Asian Cup 2027: ngày mới sau khi dời, bảng của Việt Nam";
+const TUA = "Lịch thi đấu Asian Cup 2027, bảng Việt Nam";
 const MO_TA =
   "Asian Cup 2027 dời sang 23/12/2027 – 21/1/2028 tại Saudi Arabia. Việt Nam ở bảng E cùng Hàn Quốc, UAE, Yemen. Ngày đá từng trận: chưa công bố.";
 
@@ -22,13 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = hinhLich2027(DUONG);
   const og = `${h.src}?v=${OG_VERSION}`;
   return {
-    title: TIEU_DE,
+    title: TUA,
     description: MO_TA,
     alternates: buildAlternates(DUONG, lang),
     robots: { index: true, follow: true },
     openGraph: {
       locale: "vi_VN",
-      title: `${TIEU_DE} | banhbong.net`,
+      title: `${TUA} | banhbong.net`,
       description: MO_TA,
       images: [{ url: og, width: h.width, height: h.height, alt: h.alt }],
     },
