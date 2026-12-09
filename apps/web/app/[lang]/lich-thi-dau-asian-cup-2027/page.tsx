@@ -96,6 +96,17 @@ export default async function LichAsianCup2027({ params }: Props) {
           AFC giải thích việc dời giải là do tình hình bất ổn trong khu vực khiến đi lại và hậu cần gặp khó. Tên
           giải giữ nguyên là Asian Cup 2027 dù trận chung kết rơi vào tháng 1/2028.
         </p>
+        <p className={DOAN}>
+          Tiến độ phê duyệt: ngày 1/12/2026, Ủy ban Thi đấu cấp đội tuyển quốc gia của FIFA đã họp về lịch quốc
+          tế 2027 – 2028. Theo Thanh Niên (2/12/2026), thời gian tổ chức Asian Cup 2027 và thời điểm câu lạc bộ trả
+          cầu thủ cho đội tuyển dự kiến được trình Hội đồng FIFA xem xét, phê duyệt trong tháng 12/2026. Ngày trả
+          cầu thủ chưa chốt.
+        </p>
+        <p className={DOAN}>
+          Ảnh hưởng tới V-League 2026/27: theo lịch hiện hành, các giải chuyên nghiệp Việt Nam nghỉ từ 26/12/2026
+          đến hết 11/2/2027 để nhường chỗ cho Asian Cup theo lịch cũ. Khi giải dời, VPF đang soạn phương án lịch
+          mới, khoảng 1 vòng mỗi tuần, có thể kết thúc mùa sớm khoảng 2 tuần, trình VFF duyệt rồi mới công bố.
+        </p>
       </section>
 
       <section aria-labelledby="viet-nam" className="mt-10">
