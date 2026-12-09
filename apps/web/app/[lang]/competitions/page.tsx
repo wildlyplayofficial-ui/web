@@ -57,8 +57,11 @@ export default async function CompetitionsHub({ params }: Props) {
     const d = lang === "vi" ? hubCuaGiai(slug)?.data : null;
     const vua = d?.top.ban[0];
     if (!d || !vua || !d.vongXong) return null;
+    const ghiBan = `Sau vòng ${d.vongXong}, ${vua.ten} (${vua.doi}) ghi nhiều bàn nhất với ${vua.gt} bàn`;
+    // Số cũ: danh sách vắng mặt không còn đúng cho vòng tới nên không nhắc.
+    if (d.ngayChot) return `${ghiBan}.`;
     const vang = d.vang.reduce((n, x) => n + x.ds.length, 0);
-    return `Sau vòng ${d.vongXong}, ${vua.ten} (${vua.doi}) ghi nhiều bàn nhất với ${vua.gt} bàn; ${vang} cầu thủ có thể vắng mặt.`;
+    return `${ghiBan}; ${vang} cầu thủ có thể vắng mặt.`;
   };
 
   return (
