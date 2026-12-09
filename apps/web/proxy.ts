@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 import { laBaiMayDe } from "@/lib/bai-may-de";
 import { DOAN_LOC, KHOA_THEO_TRANG, chuanHoaQuery, maHoaQuery } from "@/lib/query-segment";
 
-const LANG_PREFIX_RE = /^\/(en|vi|th|es)(\/|$)/;
 const ANALYSIS_SLUG_RE = /^\/analysis\/([^/]+)$/;
 const DOAN_LOC_RE = new RegExp(`^/(${Object.keys(KHOA_THEO_TRANG).map((p) => p.slice(1)).join("|")})/${DOAN_LOC}(/|$)`);
 
@@ -14,10 +13,9 @@ const DOAN_LOC_RE = new RegExp(`^/(${Object.keys(KHOA_THEO_TRANG).map((p) => p.s
  * 301 về bản VI ngay trong next.config, nên tới đây pathname thực tế chỉ còn /vi
  * hoặc không tiền tố.
  *
- * - /vi/... -> 301 strip the prefix (Vietnamese is the prefix-less canonical)
- * - Unprefixed paths -> rewrite to /vi/... internally (URL stays the same for user)
+ * - /vi/... 301 và đường không tiền tố → /vi/... nay nằm trong next.config.ts (9/12/2026)
  * - ?lang=... on any path -> 301 strip the param (back to the bare canonical)
- * - Admin/API routes pass through unchanged
+ * - Admin: kiểm cookie đăng nhập
  */
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
@@ -29,16 +27,6 @@ export async function proxy(request: NextRequest) {
   if (searchParams.has("lang")) {
     const url = request.nextUrl.clone();
     url.searchParams.delete("lang");
-    return NextResponse.redirect(url, 301);
-  }
-
-  // ── /vi prefix is redundant (Vietnamese is now the prefix-less canonical) ──
-  // Rewrite maps bare paths to /vi internally, but /vi/... stays directly
-  // reachable and duplicates the canonical URL. 301 strip it so Google sees one.
-  // (/en/... is NOT stripped — it's the explicit home of the English version.)
-  if (pathname === "/vi" || pathname.startsWith("/vi/")) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.slice(3) || "/";
     return NextResponse.redirect(url, 301);
   }
 
@@ -69,26 +57,11 @@ export async function proxy(request: NextRequest) {
     // Giữ `_rsc` (khoá cache điều hướng client), bỏ mọi tham số còn lại.
     const rsc = searchParams.get("_rsc");
     url.search = rsc ? `?_rsc=${encodeURIComponent(rsc)}` : "";
-    const response = NextResponse.rewrite(url);
-    response.headers.set("x-pathname", pathname);
-    response.headers.set("x-lang", "vi");
-    return response;
+    return NextResponse.rewrite(url);
   }
 
-  // ── TMA routes: pass through unchanged (no lang rewrite) ──
-  if (pathname.startsWith("/tma")) {
-    const response = NextResponse.next();
-    response.headers.set("x-pathname", pathname);
-    return response;
-  }
-
-  // ── Admin auth check (before lang rewrite) ──
-  if (pathname.startsWith("/admin")) {
-    const response = NextResponse.next();
-    response.headers.set("x-pathname", pathname);
-    response.headers.set("x-lang", "en");
-    if (pathname === "/admin/login") return response;
-
+  // ── Admin auth check ──
+  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
     const hasAuthCookie = request.cookies
       .getAll()
       .some((c) => c.name.startsWith("sb-") && c.name.endsWith("-auth-token"));
@@ -96,31 +69,27 @@ export async function proxy(request: NextRequest) {
     if (!hasAuthCookie) {
       return NextResponse.redirect(new URL("/admin/login", request.url));
     }
-    return response;
   }
 
-  // ── Detect lang from path prefix ──
-  const langMatch = pathname.match(LANG_PREFIX_RE);
-  if (langMatch) {
-    // /vi/... /th/... /es/... — pass through with x-lang header
-    const lang = langMatch[1];
-    const response = NextResponse.next();
-    response.headers.set("x-pathname", pathname);
-    response.headers.set("x-lang", lang);
-    return response;
-  }
-
-  // ── Unprefixed paths: rewrite internally to /vi/... (VI is the default lang) ──
-  const url = request.nextUrl.clone();
-  url.pathname = `/vi${pathname}`;
-  const response = NextResponse.rewrite(url);
-  response.headers.set("x-pathname", pathname);
-  response.headers.set("x-lang", "vi");
-  return response;
+  // Còn lại: để next.config rewrite đường không tiền tố → /vi/... (tầng định tuyến, không chạy hàm).
+  return NextResponse.next();
 }
 
+/**
+ * 9/12/2026: proxy CHỈ chạy ở các đường thật sự cần xử lý (trước đây chạy trên mọi lượt
+ * xem trang → mỗi lượt bot là một lần chạy hàm, Vercel khoá vì fluidCpuDuration).
+ * Next đọc khối này lúc build nên phải viết tay từng dòng (không ghép từ KHOA_THEO_TRANG).
+ */
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|icons|images|brand/|lich-2027/|sw\\.js|manifest\\.webmanifest|manifest|api|robots\\.txt|sitemap\\.xml|sitemap-index\\.xml|sitemap/|news-sitemap\\.xml|og-home\\.png|f29229590981931e9c15bc0efdb0dff0\\.txt|llms\\.txt).*)",
+    { source: "/:path*", has: [{ type: "query", key: "lang" }] },
+    "/analysis/:slug",
+    "/(matches|news|analysis|archive|ket-qua)/loc-q/:path*",
+    { source: "/(matches|news|analysis|archive|ket-qua)", has: [{ type: "query", key: "page" }] },
+    { source: "/(matches|news|archive)", has: [{ type: "query", key: "league" }] },
+    { source: "/archive", has: [{ type: "query", key: "month" }] },
+    { source: "/archive", has: [{ type: "query", key: "result" }] },
+    { source: "/ket-qua", has: [{ type: "query", key: "ngay" }] },
+    "/admin/:path*",
   ],
 };
