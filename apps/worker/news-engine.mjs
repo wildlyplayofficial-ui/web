@@ -49,7 +49,7 @@ const LEAGUE_LABEL = {
 const LEAGUE_GUIDE = {
   'epl-2026': ['xem-ngoai-hang-anh-2026-27-o-dau-fpt-play-thay-k-plus', 'xem Ngoại hạng Anh 2026/27 ở đâu'],
   'laliga-2026': ['xem-la-liga-2026-27-o-dau-sctv', 'xem La Liga 2026/27 ở đâu'],
-  'seriea-2026': ['xem-serie-a-2026-27-o-dau-viet-nam', 'xem Serie A 2026/27 ở đâu'],
+  // 30/11: tạm bỏ Serie A — MyTV đang phát độc quyền, bài cũ chưa sửa kênh. Sửa bài xong thì trả lại.
   'bundesliga-2026': ['xem-bundesliga-2026-27-o-dau-tv360', 'xem Bundesliga 2026/27 ở đâu'],
   'ligue1-2026': ['xem-ligue-1-2026-27-o-dau-viet-nam', 'xem Ligue 1 2026/27 ở đâu'],
   'ucl-2026': ['xem-cup-c1-2026-27-o-dau-vtvcab', 'xem Cúp C1 2026/27 ở đâu'],

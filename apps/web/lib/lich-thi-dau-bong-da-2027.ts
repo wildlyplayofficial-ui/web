@@ -9,12 +9,13 @@ import { DU_LIEU as C1 } from "@/lib/chung-ket-c1-2027";
 import { DU_LIEU as WC_NU } from "@/lib/world-cup-nu-2027";
 import { DU_LIEU as SEA } from "@/lib/sea-games-2027";
 
-export const CAP_NHAT = "19/11/2026";
-export const CAP_NHAT_ISO = "2026-11-19";
+export const CAP_NHAT = "8/12/2026";
+export const CAP_NHAT_ISO = "2026-12-08";
 
 export const DU_LIEU: DuLieuTrang = {
   duong: "/lich-thi-dau-bong-da-2027",
   h1: "Lịch thi đấu bóng đá 2027: các giải lớn theo thứ tự thời gian",
+  tua: "Lịch thi đấu bóng đá 2027: các giải lớn",
   moTa: "Lịch thi đấu bóng đá 2027: chung kết C1 5/6, World Cup nữ 24/6 – 25/7, SEA Games 18 – 29/9 và Asian Cup dời sang 23/12/2027 – 21/1/2028.",
   ogPhu: "C1 · World Cup nữ · SEA Games · Asian Cup",
   capNhat: CAP_NHAT,
@@ -36,11 +37,28 @@ export const DU_LIEU: DuLieuTrang = {
       },
     },
     {
+      id: "c1-knock-out",
+      tieuDe: "Cúp C1 2026/27: các vòng knock-out rơi vào năm 2027",
+      doan: [
+        "Từ tháng 2/2027, C1 chuyển sang knock-out hai lượt, chỉ chung kết đá một trận. 8 đội đầu vòng phân hạng vào thẳng vòng 1/8, đội hạng 9 đến 24 đá play-off. UEFA ghi các ngày này có thể còn đổi.",
+      ],
+      bang: {
+        cot: ["Vòng", "Ngày đá (2027)"],
+        hang: [
+          ["Play-off knock-out", "16 – 17/2 và 23 – 24/2"],
+          ["Vòng 1/8", "9 – 10/3 và 16 – 17/3"],
+          ["Tứ kết", "6 – 7/4 và 13 – 14/4"],
+          ["Bán kết", "27 – 28/4 và 4 – 5/5"],
+          ["Chung kết", "5/6, sân Metropolitano, Madrid"],
+        ],
+      },
+    },
+    {
       id: "viet-nam",
       tieuDe: "Bóng đá Việt Nam năm 2027 đá gì, khi nào",
       danhSach: [
         "Asian Cup 2027: Việt Nam ở bảng E cùng Hàn Quốc, UAE, Yemen. Ngày đá từng trận theo lịch mới: chưa công bố.",
-        "SEA Games 2027: lịch bóng đá và độ tuổi cầu thủ chưa công bố.",
+        "SEA Games 2027: Việt Nam là đương kim vô địch bóng đá nam (thắng Thái Lan 3-2 sau hiệp phụ ở chung kết SEA Games 33 ngày 18/12/2025). Lịch bóng đá và độ tuổi cầu thủ năm 2027 chưa công bố.",
         "World Cup nữ 2027: đội tuyển nữ Việt Nam không có vé dự vòng chung kết.",
       ],
     },
@@ -56,7 +74,7 @@ export const DU_LIEU: DuLieuTrang = {
     { hoi: "Năm 2027 có những giải bóng đá lớn nào?", dap: "Chung kết Cúp C1 (5/6), World Cup nữ (24/6 – 25/7), SEA Games (18 – 29/9) và Asian Cup (23/12/2027 – 21/1/2028, lịch mới chờ FIFA phê duyệt)." },
     { hoi: "Asian Cup 2027 đá khi nào?", dap: "AFC dời giải sang 23/12/2027 – 21/1/2028 ngày 3/11/2026, còn chờ FIFA phê duyệt. Lịch cũ 7/1 – 5/2/2027 đã bỏ." },
     { hoi: "Việt Nam có đá World Cup nữ 2027 không?", dap: "Không, đội tuyển nữ Việt Nam không giành vé dự vòng chung kết." },
-    { hoi: "Bao giờ có lịch thi đấu chi tiết từng trận?", dap: "Mỗi giải có lịch riêng: Asian Cup, World Cup nữ và bóng đá SEA Games đều chưa công bố lịch từng trận. Các trang con sẽ được cập nhật khi có." },
+    { hoi: "Bao giờ có lịch thi đấu chi tiết từng trận?", dap: "Mỗi giải có lịch riêng: trang này chưa ghi lịch từng trận của Asian Cup, World Cup nữ và bóng đá SEA Games. Các trang con sẽ được cập nhật khi có." },
   ],
   nguon: [...NGUON_ASIAN_CUP, ...C1.nguon, ...WC_NU.nguon, ...SEA.nguon],
   lienKetDuDoan: [

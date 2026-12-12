@@ -6,12 +6,13 @@ import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { HinhLich } from "@/components/trang-lich-2027";
 import { hinhLich2027 } from "@/lib/lich-2027-hinh";
 import { TRANG_LICH_2027 } from "@/lib/lich-2027-ds";
-import { BANG_DAU, CAP_NHAT, HOI_DAP, MOC_LICH, NGUON, SAN_DAU, TRAN_VIET_NAM } from "@/lib/asian-cup-2027";
+import { BANG_DAU, CAP_NHAT, HOI_DAP, LICH_SU_VIET_NAM, MOC_LICH, NGUON, SAN_DAU, TRAN_VIET_NAM } from "@/lib/asian-cup-2027";
 
 export const revalidate = 3600;
 
 const DUONG = "/lich-thi-dau-asian-cup-2027";
 const TIEU_DE = "Lịch thi đấu Asian Cup 2027: ngày mới sau khi dời, bảng của Việt Nam";
+const TUA = "Lịch thi đấu Asian Cup 2027, bảng Việt Nam";
 const MO_TA =
   "Asian Cup 2027 dời sang 23/12/2027 – 21/1/2028 tại Saudi Arabia. Việt Nam ở bảng E cùng Hàn Quốc, UAE, Yemen. Ngày đá từng trận: chưa công bố.";
 
@@ -22,13 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = hinhLich2027(DUONG);
   const og = `${h.src}?v=${OG_VERSION}`;
   return {
-    title: TIEU_DE,
+    title: TUA,
     description: MO_TA,
     alternates: buildAlternates(DUONG, lang),
     robots: { index: true, follow: true },
     openGraph: {
       locale: "vi_VN",
-      title: `${TIEU_DE} | banhbong.net`,
+      title: `${TUA} | banhbong.net`,
       description: MO_TA,
       images: [{ url: og, width: h.width, height: h.height, alt: h.alt }],
     },
@@ -96,6 +97,17 @@ export default async function LichAsianCup2027({ params }: Props) {
           AFC giải thích việc dời giải là do tình hình bất ổn trong khu vực khiến đi lại và hậu cần gặp khó. Tên
           giải giữ nguyên là Asian Cup 2027 dù trận chung kết rơi vào tháng 1/2028.
         </p>
+        <p className={DOAN}>
+          Tiến độ phê duyệt: ngày 1/12/2026, Ủy ban Thi đấu cấp đội tuyển quốc gia của FIFA đã họp về lịch quốc
+          tế 2027 – 2028. Theo Thanh Niên (2/12/2026), thời gian tổ chức Asian Cup 2027 và thời điểm câu lạc bộ trả
+          cầu thủ cho đội tuyển dự kiến được trình Hội đồng FIFA xem xét, phê duyệt trong tháng 12/2026. Ngày trả
+          cầu thủ chưa chốt.
+        </p>
+        <p className={DOAN}>
+          Ảnh hưởng tới V-League 2026/27: theo lịch hiện hành, các giải chuyên nghiệp Việt Nam nghỉ từ 26/12/2026
+          đến hết 11/2/2027 để nhường chỗ cho Asian Cup theo lịch cũ. Khi giải dời, VPF đang soạn phương án lịch
+          mới, khoảng 1 vòng mỗi tuần, có thể kết thúc mùa sớm khoảng 2 tuần, trình VFF duyệt rồi mới công bố.
+        </p>
       </section>
 
       <section aria-labelledby="viet-nam" className="mt-10">
@@ -131,6 +143,37 @@ export default async function LichAsianCup2027({ params }: Props) {
           </Link>
           {"."}
         </p>
+      </section>
+
+      <section aria-labelledby="lich-su" className="mt-10">
+        <h2 id="lich-su" className={H2}>Việt Nam dự Asian Cup mấy lần: 2027 là lần thứ 4</h2>
+        <p className={DOAN}>
+          Đội tuyển Việt Nam đã dự 3 kỳ: 2007, 2019 và 2023. Asian Cup 2027 là lần thứ 4. Tính cả đội miền
+          Nam Việt Nam dự 1956 và 1960 (cả hai lần đứng hạng 4) thì là lần thứ 6. Thành tích tốt nhất của đội
+          tuyển Việt Nam là tứ kết, năm 2007 khi đồng đăng cai và năm 2019 tại UAE.
+        </p>
+        <div className={KHUNG_BANG}>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th scope="col" className={O_DAU}>Năm</th>
+                <th scope="col" className={O_DAU}>Đội</th>
+                <th scope="col" className={O_DAU}>Nơi đăng cai</th>
+                <th scope="col" className={O_DAU}>Kết quả</th>
+              </tr>
+            </thead>
+            <tbody>
+              {LICH_SU_VIET_NAM.map((k) => (
+                <tr key={k.nam} className="border-b border-line last:border-0">
+                  <th scope="row" className={`${O} text-left font-semibold`}>{k.nam}</th>
+                  <td className={O}>{k.doi}</td>
+                  <td className={O}>{k.noi}</td>
+                  <td className={`${O} font-semibold`}>{k.ketQua}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section aria-labelledby="bang-dau" className="mt-10">
