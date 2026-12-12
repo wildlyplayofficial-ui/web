@@ -74,7 +74,7 @@ export const DU_LIEU: DuLieuTrang = {
     { hoi: "Năm 2027 có những giải bóng đá lớn nào?", dap: "Chung kết Cúp C1 (5/6), World Cup nữ (24/6 – 25/7), SEA Games (18 – 29/9) và Asian Cup (23/12/2027 – 21/1/2028, lịch mới chờ FIFA phê duyệt)." },
     { hoi: "Asian Cup 2027 đá khi nào?", dap: "AFC dời giải sang 23/12/2027 – 21/1/2028 ngày 3/11/2026, còn chờ FIFA phê duyệt. Lịch cũ 7/1 – 5/2/2027 đã bỏ." },
     { hoi: "Việt Nam có đá World Cup nữ 2027 không?", dap: "Không, đội tuyển nữ Việt Nam không giành vé dự vòng chung kết." },
-    { hoi: "Bao giờ có lịch thi đấu chi tiết từng trận?", dap: "Mỗi giải có lịch riêng: Asian Cup, World Cup nữ và bóng đá SEA Games đều chưa công bố lịch từng trận. Các trang con sẽ được cập nhật khi có." },
+    { hoi: "Bao giờ có lịch thi đấu chi tiết từng trận?", dap: "Mỗi giải có lịch riêng: trang này chưa ghi lịch từng trận của Asian Cup, World Cup nữ và bóng đá SEA Games. Các trang con sẽ được cập nhật khi có." },
   ],
   nguon: [...NGUON_ASIAN_CUP, ...C1.nguon, ...WC_NU.nguon, ...SEA.nguon],
   lienKetDuDoan: [
