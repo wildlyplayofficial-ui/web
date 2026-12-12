@@ -171,7 +171,7 @@ const nextConfig: NextConfig = {
       { source: "/:lang(en|th|es)/:path*", destination: "/:path*", statusCode: 301 },
       // /vi là bản trùng của đường không tiền tố (9/12/2026 dời từ proxy.ts về đây).
       { source: "/vi", destination: "/", statusCode: 301 },
-      { source: "/vi/:path*", destination: "/:path*", statusCode: 301 },
+      { source: "/vi/:path((?!.*loc-q).*)", destination: "/:path", statusCode: 301 },
       // RSS feed redirect — must come before the catch-all /news/:slug* below
       { source: "/news/rss.xml", destination: "/api/analysis/rss", statusCode: 301 },
       // /news mở lại thành mục riêng (Peter 8/8) — bỏ 4 dòng 301 catch-all cũ.
