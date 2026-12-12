@@ -15,6 +15,7 @@ export const CAP_NHAT_ISO = "2026-11-19";
 export const DU_LIEU: DuLieuTrang = {
   duong: "/lich-thi-dau-bong-da-2027",
   h1: "Lịch thi đấu bóng đá 2027: các giải lớn theo thứ tự thời gian",
+  tua: "Lịch thi đấu bóng đá 2027: các giải lớn",
   moTa: "Lịch thi đấu bóng đá 2027: chung kết C1 5/6, World Cup nữ 24/6 – 25/7, SEA Games 18 – 29/9 và Asian Cup dời sang 23/12/2027 – 21/1/2028.",
   ogPhu: "C1 · World Cup nữ · SEA Games · Asian Cup",
   capNhat: CAP_NHAT,

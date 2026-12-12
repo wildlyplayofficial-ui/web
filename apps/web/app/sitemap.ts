@@ -88,7 +88,9 @@ export default async function sitemap({ id }: { id: Promise<string> }): Promise<
 async function nhomBlog(): Promise<MetadataRoute.Sitemap> {
   // 14/11 gọn sitemap: bỏ lịch cuối tuần đã qua + ASEAN Cup 2026 đã xong (bài vẫn index).
   // 15/11: bỏ bài đã dời sang trang trận /du-doan/{slug} (/blog/{slug} 301 sang đó) — sitemap chỉ chứa URL cuối.
-  const [blogs, { hang }] = await Promise.all([getAllBlogSlugs(), taiDuDoan().catch(() => ({ hang: [] }))]);
+  // 27/11: KHÔNG .catch taiDuDoan trong sitemap. Nuốt lỗi thành rỗng thì ISR đệm bản sai cả giờ (mất
+  // URL trận, lọt URL blog/analysis đã 301). Để lỗi nổi lên thì Next giữ bản tốt trước đó.
+  const [blogs, { hang }] = await Promise.all([getAllBlogSlugs(), taiDuDoan()]);
   return blogs.filter((b) => blogVaoSitemap(b.slug) && !timTran(hang, b.slug)).map((b) => ({
     url: `${BASE}/blog/${b.slug}`,
     lastModified: safeLastMod(b.updated),
@@ -101,7 +103,7 @@ async function nhomBlog(): Promise<MetadataRoute.Sitemap> {
 // 14/11 gọn sitemap: chỉ nộp nhóm "xem … ở đâu"; bài lịch/mấy giờ/nhận định vẫn index nhưng thôi mời.
 async function nhomAnalysis(): Promise<MetadataRoute.Sitemap> {
   // 15/11: bỏ bài có trang trận /du-doan/{slug} (/analysis/nhan-dinh-… chuyển hẳn sang đó).
-  const [deskArticles, { hang }] = await Promise.all([getAllAnalysisArticleSlugs(), taiDuDoan().catch(() => ({ hang: [] }))]);
+  const [deskArticles, { hang }] = await Promise.all([getAllAnalysisArticleSlugs(), taiDuDoan()]);
   return deskArticles.filter((a) => analysisDuocIndex(a.slug, a.updated) && analysisVaoSitemap(a.slug) && !timTran(hang, a.slug)).map((a) => ({
     url: `${BASE}/analysis/${a.slug}`,
     lastModified: lastmodBaiDuDoan(a.slug, a.modified),
@@ -124,7 +126,7 @@ async function nhomDuDoan(): Promise<MetadataRoute.Sitemap> {
 
 async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
   // Bài/tin/blog chỉ lấy NGÀY để tính lastmod trang mục lục — URL của chúng nằm ở nhóm riêng.
-  const [guides, blogs, competitions, deskArticles, newsItems, settledPicks] = await Promise.all([getAllGuideSlugs(), getAllBlogSlugs(), getStandingsCompetitions().catch(() => []), getAllAnalysisArticleSlugs(), getAllNewsItemSlugs(), getSettledPicks()]);
+  const [guides, blogs, competitions, deskArticles, newsItems, settledPicks] = await Promise.all([getAllGuideSlugs(), getAllBlogSlugs(), getStandingsCompetitions(), getAllAnalysisArticleSlugs(), getAllNewsItemSlugs(), getSettledPicks()]);
 
   // Hub theo đội: 14/11 chỉ hub Việt Nam (doiDuocIndex) — hub CLB là danh sách link mỏng,
   // trang tự noindex. Vẫn giữ ngưỡng HUB_MIN = MIN_INDEX bên trang hub (khớp robots).
@@ -155,7 +157,7 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
   const lmNews = moiNhat(newsItems.map((n) => n.updated));
   const lmBlog = moiNhat(blogs.map((b) => b.updated));
   const lmHome = moiNhat([lmPick, lmAnalysis, lmNews, lmBlog].map((d) => d?.toISOString()));
-  const { hang: hangDuDoan } = await taiDuDoan().catch(() => ({ hang: [] }));
+  const { hang: hangDuDoan } = await taiDuDoan();
   const lmDuDoan = capNhatDuDoan(hangDuDoan, Date.now());
   const LASTMOD: Record<string, Date | undefined> = {
     "": lmHome,
@@ -168,6 +170,8 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
   // /daily-board, /archive, /stats, /matches, /analysis, /news, /guides, /ket-qua,
   // /calculators/*, /responsible-play. Trước đó đã rút: /keo, /play/*, /daily-line (301),
   // /track-record + /transparency (noindex).
+  // Sau đó chuyển sang noindex,follow vì trang mỏng: /learn, /daily-board (16/11);
+  // /calculators + 4 công cụ, /donate, /admin (29/11).
   const staticRoutes: MetadataRoute.Sitemap = ([
     { url: BASE, changeFrequency: "daily", priority: 1 },
     { url: `${BASE}/du-doan`, changeFrequency: "daily", priority: 0.8 },

@@ -54,7 +54,7 @@ export const DU_LIEU: DuLieuTrang = {
   hoiDap: [
     { hoi: "Chung kết C1 2027 đá ngày nào?", dap: "Thứ Bảy 5/6/2027, theo lịch UEFA mà beIN SPORTS đăng ngày 20/8/2026. Giờ bóng lăn chưa công bố." },
     { hoi: "Chung kết C1 2027 đá ở sân nào?", dap: "Sân Metropolitano (Riyadh Air Metropolitano) của Atlético Madrid ở Madrid, Tây Ban Nha. Sức chứa các nguồn ghi khác nhau, quanh mức 68.000 chỗ, nên trang không khẳng định con số." },
-    { hoi: "Đội nào vào chung kết C1 2027?", dap: "Chưa biết. Mùa 2026/27 còn ở vòng đấu bảng; hai đội vào chung kết chỉ rõ sau bán kết đầu tháng 5/2027." },
+    { hoi: "Đội nào vào chung kết C1 2027?", dap: "Chưa biết. Mùa 2026/27 còn ở vòng phân hạng (league phase); hai đội vào chung kết chỉ rõ sau bán kết đầu tháng 5/2027." },
     { hoi: "Chung kết C1 2027 đá mấy giờ theo giờ Việt Nam?", dap: "Chưa công bố. Madrid chậm hơn Việt Nam 5 tiếng vào tháng 6, nên giờ đá buổi tối ở Madrid sẽ rơi vào rạng sáng hôm sau ở Việt Nam." },
     { hoi: "Chung kết C1 mùa trước đá ở đâu?", dap: "Chung kết mùa 2025/26 đá ngày 30/5/2026 tại sân Puskás Aréna, Budapest, Hungary." },
   ],

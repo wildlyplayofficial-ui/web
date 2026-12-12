@@ -71,10 +71,24 @@ export function muaGiai(bayGio = new Date()): string {
 const HUB = DATA as unknown as Record<string, HubGiaiData>;
 
 /** Giải có hub: slug BXH nằm trong tệp + có trang dự đoán theo giải. */
-export function hubCuaGiai(slugBxh: string): { data: HubGiaiData; giai: GiaiTrang } | null {
+export function hubCuaGiai(slugBxh: string, bayGio: number = Date.now()): { data: HubTheoTuoi; giai: GiaiTrang } | null {
   const data = HUB[slugBxh];
   const giai = GIAI_TRANG.find((g) => g.bxh === slugBxh);
-  return data && giai ? { data, giai } : null;
+  return data && giai ? { data: theoTuoiSoLieu(data, bayGio), giai } : null;
+}
+
+/** Quá hạn này kể từ giờ máy cập nhật thì là số cũ (cùng mốc 14 ngày với phân tích viết tay). */
+const HAN_HUB_CU_MS = 14 * 24 * 60 * 60 * 1000;
+
+/** `ngayChot` (dd/mm/yyyy, giờ VN) chỉ có khi số đã cũ; trang dựa vào đó để ghi rõ ngày. */
+export type HubTheoTuoi = HubGiaiData & { ngayChot?: string };
+
+/** Số cũ thì bỏ phần nói về vòng SẮP đá (số vòng tới, sắp treo giò), giữ số đã xảy ra. */
+export function theoTuoiSoLieu(data: HubGiaiData, bayGio: number): HubTheoTuoi {
+  const luc = Date.parse(data.capNhat);
+  if (bayGio - luc <= HAN_HUB_CU_MS) return data;
+  const [nam, thang, ngay] = new Date(luc + 7 * 60 * 60 * 1000).toISOString().slice(0, 10).split("-");
+  return { ...data, vongToi: null, sapTreo: undefined, ngayChot: `${ngay}/${thang}/${nam}` };
 }
 
 export interface NgayDuDoan {

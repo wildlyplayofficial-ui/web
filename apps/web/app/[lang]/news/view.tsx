@@ -13,6 +13,7 @@ import { getCompetitionFixtures, getStandingsCompetitions } from "@/lib/standing
 import { localizedCompetitionName } from "@/lib/competition-logos";
 import { teamBadge } from "@/lib/team-badges";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 import { HomeNextMatches, type StripMatch } from "@/components/home-next-matches";
 import { ScrollRow } from "@/components/scroll-row";
 import { TeamCrest } from "@/components/team-crest";
@@ -43,7 +44,7 @@ export function metadataTrang(lang: Lang, sp: Sp): Metadata {
       locale: "vi_VN",
       title: `${dict.news.title} | banhbong.net`,
       description: dict.news.subtitle,
-      images: [{ url: `/api/og/editorial?title=News&subtitle=Match%20news%20and%20updates&v=${OG_VERSION}`, width: 1200, height: 630 }],
+      images: [{ url: `/api/og/editorial?title=${encodeURIComponent("Tin Bóng Đá")}&subtitle=${encodeURIComponent("Tin trận đấu và cập nhật mới")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
     ...canonicalTrang("/news", lang, sp),
   };
@@ -656,6 +657,8 @@ export async function NewsView({ lang, sp }: { lang: Lang; sp: Sp }) {
           </div>
         </>
       )}
+
+      <KhoiLinkDuDoan chu="/news" lang={lang} />
     </div>
   );
 }
