@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { HinhLich } from "@/components/trang-lich-2027";
 import { hinhLich2027 } from "@/lib/lich-2027-hinh";
 import { TRANG_LICH_2027 } from "@/lib/lich-2027-ds";
-import { BANG_DAU, CAP_NHAT, HOI_DAP, MOC_LICH, NGUON, SAN_DAU, TRAN_VIET_NAM } from "@/lib/asian-cup-2027";
+import { BANG_DAU, CAP_NHAT, HOI_DAP, LICH_SU_VIET_NAM, MOC_LICH, NGUON, SAN_DAU, TRAN_VIET_NAM } from "@/lib/asian-cup-2027";
 
 export const revalidate = 3600;
 
@@ -143,6 +143,37 @@ export default async function LichAsianCup2027({ params }: Props) {
           </Link>
           {"."}
         </p>
+      </section>
+
+      <section aria-labelledby="lich-su" className="mt-10">
+        <h2 id="lich-su" className={H2}>Việt Nam dự Asian Cup mấy lần: 2027 là lần thứ 4</h2>
+        <p className={DOAN}>
+          Đội tuyển Việt Nam đã dự 3 kỳ: 2007, 2019 và 2023. Asian Cup 2027 là lần thứ 4. Tính cả đội miền
+          Nam Việt Nam dự 1956 và 1960 (cả hai lần đứng hạng 4) thì là lần thứ 6. Thành tích tốt nhất của đội
+          tuyển Việt Nam là tứ kết, năm 2007 khi đồng đăng cai và năm 2019 tại UAE.
+        </p>
+        <div className={KHUNG_BANG}>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th scope="col" className={O_DAU}>Năm</th>
+                <th scope="col" className={O_DAU}>Đội</th>
+                <th scope="col" className={O_DAU}>Nơi đăng cai</th>
+                <th scope="col" className={O_DAU}>Kết quả</th>
+              </tr>
+            </thead>
+            <tbody>
+              {LICH_SU_VIET_NAM.map((k) => (
+                <tr key={k.nam} className="border-b border-line last:border-0">
+                  <th scope="row" className={`${O} text-left font-semibold`}>{k.nam}</th>
+                  <td className={O}>{k.doi}</td>
+                  <td className={O}>{k.noi}</td>
+                  <td className={`${O} font-semibold`}>{k.ketQua}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section aria-labelledby="bang-dau" className="mt-10">
