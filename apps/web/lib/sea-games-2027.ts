@@ -1,12 +1,12 @@
 /**
- * Dữ kiện trang /sea-games-2027 (19/11/2026, thêm kết quả bóng đá SEA Games 33 ngày 8/12/2026). Mọi dòng có nguồn ở NGUON.
+ * Dữ kiện trang /sea-games-2027 (19/11/2026, thêm kết quả bóng đá SEA Games 33 ngày 8/12/2026; 13/12 sửa số trận chung kết thua, tính cả 1967 và 1973). Mọi dòng có nguồn ở NGUON.
  * Lịch từng trận bóng đá và quy định độ tuổi chưa có nguồn chính thức: để CHUA_CONG_BO.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
 import type { DuLieuTrang } from "@/lib/lich-2027-kieu";
 
-export const CAP_NHAT = "8/12/2026";
-export const CAP_NHAT_ISO = "2026-12-08";
+export const CAP_NHAT = "13/12/2026";
+export const CAP_NHAT_ISO = "2026-12-13";
 const CHUA_CONG_BO = "Chưa công bố";
 
 export const DU_LIEU: DuLieuTrang = {
@@ -63,7 +63,7 @@ export const DU_LIEU: DuLieuTrang = {
       tieuDe: "Việt Nam vô địch SEA Games bóng đá nam mấy lần?",
       doan: [
         "Bóng đá Việt Nam có 4 huy chương vàng bóng đá nam SEA Games: 1959 (đội miền Nam Việt Nam, ở SEAP Games đầu tiên), 2019, 2021 và 2025. Nếu chỉ tính đội tuyển từ sau thống nhất đất nước thì là 3 lần, cả 3 đều từ năm 2019 trở lại đây.",
-        "Trước năm 2019, Việt Nam thua 5 trận chung kết: 4 lần trước Thái Lan (1995, 1999, 2003, 2005) và 1 lần trước Malaysia (2009). Thái Lan vẫn là đội vô địch nhiều nhất với 16 lần, sau đó là Malaysia 6, Myanmar 5, Việt Nam 4 và Indonesia 3.",
+        "Trước năm 2019, bóng đá nam Việt Nam thua 7 trận chung kết. Đội miền Nam Việt Nam thua Miến Điện 2 lần (1967, 1973). Đội tuyển sau thống nhất thua 5 lần: 4 lần trước Thái Lan (1995, 1999, 2003, 2005) và 1 lần trước Malaysia (2009). Thái Lan vẫn là đội vô địch nhiều nhất với 16 lần, sau đó là Malaysia 6, Myanmar 5, Việt Nam 4 và Indonesia 3.",
       ],
       bang: {
         cot: ["Năm", "Nơi đăng cai", "Chung kết"],
