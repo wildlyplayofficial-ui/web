@@ -4,8 +4,8 @@
  * KHÔNG suy ra ngày đá từ lịch cũ. AFC ra lịch mới → sửa file này, trang tự đổi theo.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
-export const CAP_NHAT = "8/12/2026";
-export const CAP_NHAT_ISO = "2026-12-08";
+export const CAP_NHAT = "13/12/2026";
+export const CAP_NHAT_ISO = "2026-12-13";
 export const CHUA_CONG_BO = "Chưa công bố";
 
 export interface MocLich {
@@ -98,7 +98,7 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
   },
   {
     hoi: "V-League 2026/27 có đổi lịch vì Asian Cup dời không?",
-    dap: "Có thể. Lịch hiện hành nghỉ từ 26/12/2026 đến 11/2/2027 theo lịch Asian Cup cũ. VPF đang soạn phương án mới, trình VFF duyệt rồi mới công bố.",
+    dap: "Có. Theo Báo Gia Lai ngày 21/11/2026, VPF đã thông báo điều chỉnh và ban hành lịch giai đoạn 2: V.League 1 kết thúc ngày 9/5/2027 thay vì 22/5/2027, Cúp Quốc gia kết thúc ngày 16/5/2027.",
   },
   {
     hoi: "Giải đá vào năm 2028 thì có đổi tên không?",
@@ -117,6 +117,7 @@ export const NGUON: { ten: string; url: string }[] = [
   { ten: "Báo Quốc tế, 3/11/2026: lịch mới sẽ được trình FIFA phê duyệt", url: "https://baoquocte.vn/vong-chung-ket-asian-cup-2027-doi-sang-to-chuc-tu-thang-12-2027-den-1-2028-464089.html" },
   { ten: "Thanh Niên, 2/12/2026: FIFA điều chỉnh mọi vấn đề liên quan đến Asian Cup 2027", url: "https://thanhnien.vn/fifa-dieu-chinh-dac-biet-moi-van-de-lien-quan-den-asian-cup-2027-doi-tuyen-viet-nam-phai-thich-ung-185261202104404102.htm" },
   { ten: "Bóng Đá+, 3/11/2026: Các giải đấu của Việt Nam sẽ được điều chỉnh theo lịch Asian Cup 2027", url: "https://bongdaplus.vn/bong-da-viet-nam/cac-giai-dau-cua-viet-nam-se-duoc-dieu-chinh-theo-lich-asian-cup-2027-5280092611.html" },
+  { ten: "Báo Gia Lai, 21/11/2026: VPF điều chỉnh lịch thi đấu các giải chuyên nghiệp mùa 2026/27", url: "https://baogialai.com.vn/vpf-dieu-chinh-lich-thi-dau-cac-giai-bong-da-chuyen-nghiep-quoc-gia-mua-giai-202627-post605606.html" },
   { ten: "Wikipedia: Vietnam at the AFC Asian Cup (các kỳ Việt Nam đã dự)", url: "https://en.wikipedia.org/wiki/Vietnam_at_the_AFC_Asian_Cup" },
   { ten: "AFC: trang chính thức Asian Cup Saudi Arabia 2027", url: "https://www.the-afc.com/en/national/afc_asian_cup.html" },
 ];

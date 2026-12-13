@@ -104,9 +104,10 @@ export default async function LichAsianCup2027({ params }: Props) {
           cầu thủ chưa chốt.
         </p>
         <p className={DOAN}>
-          Ảnh hưởng tới V-League 2026/27: theo lịch hiện hành, các giải chuyên nghiệp Việt Nam nghỉ từ 26/12/2026
-          đến hết 11/2/2027 để nhường chỗ cho Asian Cup theo lịch cũ. Khi giải dời, VPF đang soạn phương án lịch
-          mới, khoảng 1 vòng mỗi tuần, có thể kết thúc mùa sớm khoảng 2 tuần, trình VFF duyệt rồi mới công bố.
+          Ảnh hưởng tới V-League 2026/27: lịch cũ cho các giải chuyên nghiệp nghỉ từ 26/12/2026 đến hết 11/2/2027
+          để nhường chỗ cho Asian Cup. Giải dời nên VPF đã đổi lịch. Theo Báo Gia Lai (21/11/2026), lịch giai
+          đoạn 2 đã được ban hành: V.League 1 kết thúc ngày 9/5/2027 thay vì 22/5/2027, Cúp Quốc gia kết thúc
+          ngày 16/5/2027.
         </p>
       </section>
 
