@@ -10,6 +10,14 @@ import { getDict, withLang, type Lang } from "@/lib/i18n";
 /** Số trận sắp đá hiện ở trang chủ; muốn xem hết thì sang /du-doan. */
 const SO_TRAN = 8;
 
+const LICH_2027 = [
+  { duong: "/lich-thi-dau-bong-da-2027", ten: "Các giải bóng đá lớn năm 2027" },
+  { duong: "/lich-thi-dau-asian-cup-2027", ten: "Lịch thi đấu Asian Cup 2027" },
+  { duong: "/world-cup-nu-2027", ten: "World Cup nữ 2027" },
+  { duong: "/sea-games-2027", ten: "SEA Games 2027" },
+  { duong: "/chung-ket-c1-2027", ten: "Chung kết C1 2027" },
+];
+
 /** 8/12 (cùng luật /du-doan): giải lớn trước, trận có đội lớn trước, rồi trận được index, rồi giờ đá. */
 const uuTien = (a: HangDuDoan, b: HangDuDoan) =>
   hangGiai(a.giai) - hangGiai(b.giai) || soDoiLon(b) - soDoiLon(a) || Number(tranDuocIndex(b)) - Number(tranDuocIndex(a)) || a.kickoffUtc.localeCompare(b.kickoffUtc);
@@ -53,8 +61,17 @@ export function KhoiDuDoanHomNay({
       <h1 className="font-display text-[21px] font-bold leading-tight sm:text-[28px]">{t.homeTitle}</h1>
       <p className="mt-1 text-sm text-muted sm:text-base">Tỷ số dự đoán mỗi ngày · giờ Việt Nam</p>
       <DuDoanNoiBat ds={noiBat} lang={lang} tyLe={false} doc />
-      <h2 className="mt-4 font-display text-lg font-bold sm:mt-5 sm:text-xl">{t.upcoming}</h2>
-      {sapDa.length === 0 && <p className="border-b border-line py-6 text-sm text-muted">{t.empty}</p>}
+      {/* 13/12: hết trận sắp đá (dữ liệu ngừng, đợt nghỉ) thì dẫn sang lịch 2027 thay vì khối trống. */}
+      <h2 className="mt-4 font-display text-lg font-bold sm:mt-5 sm:text-xl">{tatCa.length > 0 ? t.upcoming : "Lịch thi đấu 2027"}</h2>
+      {tatCa.length === 0 && (
+        <ul className="mt-1 border-b border-line pb-3">
+          {LICH_2027.map((l) => (
+            <li key={l.duong}>
+              <Link href={withLang(l.duong, lang)} className="inline-flex min-h-11 items-center text-brand hover:underline">{l.ten}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
       {ngays.map((n) => (
         <div key={n}>
           <h3 className="border-b border-line px-0.5 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-wide text-muted sm:pt-4 sm:text-[13px] lg:px-1.5">
