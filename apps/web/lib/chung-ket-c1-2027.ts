@@ -5,8 +5,8 @@
  */
 import type { DuLieuTrang } from "@/lib/lich-2027-kieu";
 
-export const CAP_NHAT = "8/12/2026";
-export const CAP_NHAT_ISO = "2026-12-08";
+export const CAP_NHAT = "13/12/2026";
+export const CAP_NHAT_ISO = "2026-12-13";
 const CHUA_CONG_BO = "Chưa công bố";
 
 export const DU_LIEU: DuLieuTrang = {
@@ -84,19 +84,21 @@ export const DU_LIEU: DuLieuTrang = {
       id: "chung-ket-nu",
       tieuDe: "Chung kết C1 nữ 2027 đá ở Warsaw",
       doan: [
-        "Trận chung kết Champions League nữ 2027 được UEFA giao cho sân vận động Quốc gia Warsaw, Ba Lan. Ngày đá: chưa công bố.",
+        "Trận chung kết Champions League nữ 2027 được UEFA giao cho sân vận động Quốc gia Warsaw, Ba Lan. Trận đá thứ Bảy 29/5/2027 lúc 18h00 giờ Trung Âu, tức 23h00 cùng ngày theo giờ Việt Nam (UEFA đăng ngày 3/12/2026).",
       ],
     },
   ],
   hoiDap: [
     { hoi: "Chung kết C1 2027 đá ngày nào?", dap: "Thứ Bảy 5/6/2027, theo lịch UEFA mà beIN SPORTS đăng ngày 20/8/2026. Giờ bóng lăn chưa công bố." },
-    { hoi: "Chung kết C1 2027 đá ở sân nào?", dap: "Sân Metropolitano (Riyadh Air Metropolitano) của Atlético Madrid ở Madrid, Tây Ban Nha. Sức chứa các nguồn ghi khác nhau, quanh mức 68.000 chỗ, nên trang không khẳng định con số." },
+    { hoi: "Chung kết C1 2027 đá ở sân nào?", dap: "Sân Metropolitano (Riyadh Air Metropolitano) của Atlético Madrid ở Madrid, Tây Ban Nha. Sức chứa khoảng 70.000 chỗ." },
     { hoi: "Đội nào vào chung kết C1 2027?", dap: "Chưa biết. Mùa 2026/27 còn ở vòng phân hạng (league phase); hai đội vào chung kết chỉ rõ sau bán kết đầu tháng 5/2027." },
     { hoi: "Chung kết C1 2027 đá mấy giờ theo giờ Việt Nam?", dap: "UEFA chưa công bố. Từ năm 2026 chung kết đá 18h00 giờ Trung Âu; nếu giữ giờ này thì là 23h00 thứ Bảy 5/6/2027 theo giờ Việt Nam." },
     { hoi: "Chung kết C1 mùa trước đá ở đâu?", dap: "Ngày 30/5/2026 tại sân Puskás Aréna, Budapest. PSG hòa Arsenal 1-1 rồi thắng 4-3 trên chấm luân lưu, vô địch 2 mùa liền." },
     { hoi: "Vòng 1/8 C1 2026/27 đá khi nào?", dap: "Lượt đi 9-10/3/2027, lượt về 16-17/3/2027. Trước đó là play-off knock-out 16-17/2 và 23-24/2/2027." },
   ],
   nguon: [
+    { ten: "UEFA, 3/12/2026: chung kết Champions League nữ 2027 ở Warsaw", url: "https://www.uefa.com/womenschampionsleague/news/02a6-20e1e4d6f37e-6ef742ba5fa3-1000--2027-women-s-champions-league-final-national-stadium-warsaw/" },
+    { ten: "Wikipedia: Metropolitano Stadium (sức chứa)", url: "https://en.wikipedia.org/wiki/Metropolitano_Stadium" },
     { ten: "beIN SPORTS, 20/8/2026: When and where will the 2026-27 UEFA Champions League final be played", url: "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/when-and-where-will-the-2026-27-uefa-champions-league-final-be-played-2026-08-20" },
     { ten: "ESPN: Metropolitano to host 2027 Champions League final, Warsaw gets women's event", url: "https://global.espn.com/football/story/_/id/46222719/madrid-metropolitano-stadium-host-27-champions-league-final" },
     { ten: "beIN SPORTS, 12/9/2025: Where will be the 2027 Champions League final", url: "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/where-will-be-the-2027-champions-league-final-2025-09-12?country=ma" },
