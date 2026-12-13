@@ -1,5 +1,5 @@
 /**
- * Dữ kiện trang /lich-thi-dau-asian-cup-2027 (kiểm lại 8/12/2026: FIFA chưa duyệt lịch mới).
+ * Dữ kiện trang /lich-thi-dau-asian-cup-2027 (kiểm lại 13/12/2026: chưa thấy tin FIFA duyệt lịch mới).
  * Mọi dòng đều có nguồn ở NGUON bên dưới. Mục nào AFC chưa công bố thì ghi CHUA_CONG_BO,
  * KHÔNG suy ra ngày đá từ lịch cũ. AFC ra lịch mới → sửa file này, trang tự đổi theo.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
@@ -94,7 +94,7 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
   },
   {
     hoi: "FIFA đã duyệt lịch Asian Cup 2027 mới chưa?",
-    dap: "Chưa, tính đến 8/12/2026. Theo Thanh Niên ngày 2/12/2026, lịch 23/12/2027 – 21/1/2028 và thời điểm trả cầu thủ dự kiến được trình Hội đồng FIFA xem xét trong tháng 12/2026.",
+    dap: "Chưa thấy công bố nào, tính đến 13/12/2026. Theo Thanh Niên ngày 2/12/2026, lịch 23/12/2027 – 21/1/2028 và thời điểm trả cầu thủ dự kiến được trình Hội đồng FIFA xem xét trong tháng 12/2026.",
   },
   {
     hoi: "V-League 2026/27 có đổi lịch vì Asian Cup dời không?",
