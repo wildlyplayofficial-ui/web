@@ -3,12 +3,14 @@
  * Danh sách đội có vé theo ESPN, thêm 4 đội thắng tứ kết Concacaf (27 và 28/11 giờ Mỹ) và 7 đội thắng
  * play-off châu Âu (UEFA 5/12). Còn 3 suất play-off liên lục địa tháng 2–3/2027.
  * 8 bảng theo bốc thăm 11/12: US Soccer, beIN Sports và Netflix Tudum xếp giống nhau.
+ * Giờ từng trận (13/12): ESPN ghi giờ ET (tháng 6–7 là UTC-4), giờ Việt Nam = ET + 11. 3 trận có Mỹ khớp
+ * US Soccer; phần còn lại mới có một nguồn (ESPN), trang FIFA không đọc được. Kiểm lại khi gần giải.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
 import type { DuLieuTrang } from "@/lib/lich-2027-kieu";
 
-export const CAP_NHAT = "12/12/2026";
-export const CAP_NHAT_ISO = "2026-12-12";
+export const CAP_NHAT = "13/12/2026";
+export const CAP_NHAT_ISO = "2026-12-13";
 
 export const DU_LIEU: DuLieuTrang = {
   duong: "/world-cup-nu-2027",
@@ -23,7 +25,7 @@ export const DU_LIEU: DuLieuTrang = {
     {
       id: "lich",
       tieuDe: "24/6 – 25/7/2027: các mốc World Cup nữ 2027",
-      doan: ["Ngày khai mạc và chung kết do Hội đồng FIFA chốt từ tháng 12/2024. Trang này chưa ghi ngày giờ từng trận, chờ đối chiếu nguồn chính thức."],
+      doan: ["Ngày khai mạc và chung kết do Hội đồng FIFA chốt từ tháng 12/2024, tính theo giờ Brazil. Theo giờ Việt Nam thì lệch sang rạng sáng hôm sau: trận khai mạc Brazil – New Zealand lúc 02:00 thứ Sáu 25/6, chung kết lúc 02:00 thứ Hai 26/7 (theo lịch ESPN đăng ngày 12/12/2026)."],
       bang: {
         cot: ["Mốc", "Thời gian"],
         hang: [
@@ -31,7 +33,7 @@ export const DU_LIEU: DuLieuTrang = {
           ["Chung kết", "Chủ nhật 25/7/2027"],
           ["Play-off liên lục địa (3 suất)", "Tháng 2–3/2027"],
           ["Bốc thăm chia bảng", "Đã xong 11/12/2026"],
-          ["Ngày giờ từng trận", "Chưa ghi trên trang này"],
+          ["Chung kết, giờ VN", "02:00 thứ Hai 26/7"],
         ],
       },
     },
@@ -52,6 +54,39 @@ export const DU_LIEU: DuLieuTrang = {
           ["F", "Pháp, Iceland, Cameroon, Jamaica"],
           ["G", "Nhật Bản, Mexico, Hà Lan, Algeria"],
           ["H", "Mỹ, Philippines, CH Ireland, Thụy Điển"],
+        ],
+      },
+    },
+    {
+      id: "bang-h",
+      tieuDe: "Lịch bảng H: Philippines, Mỹ, CH Ireland, Thụy Điển (giờ Việt Nam)",
+      doan: [
+        "Giờ dưới đây đã đổi sang giờ Việt Nam. Ba trận có đội Mỹ khớp với lịch US Soccer công bố ngày 11/12/2026; ba trận còn lại theo ESPN. Lịch còn xa, nên xem lại gần ngày đá.",
+      ],
+      bang: {
+        cot: ["Giờ Việt Nam", "Trận", "Thành phố"],
+        hang: [
+          ["07:00 thứ Ba 29/6", "Mỹ – Philippines", "Porto Alegre"],
+          ["02:00 thứ Tư 30/6", "Thụy Điển – CH Ireland", "Salvador"],
+          ["23:00 Chủ nhật 4/7", "Thụy Điển – Philippines", "Fortaleza"],
+          ["02:00 thứ Hai 5/7", "CH Ireland – Mỹ", "Sao Paulo"],
+          ["07:00 thứ Sáu 9/7", "Mỹ – Thụy Điển", "Brasilia"],
+          ["07:00 thứ Sáu 9/7", "CH Ireland – Philippines", "Porto Alegre"],
+        ],
+      },
+    },
+    {
+      id: "vong-loai",
+      tieuDe: "Lịch vòng loại trực tiếp World Cup nữ 2027 (giờ Việt Nam)",
+      doan: ["Đổi từ giờ ET trong lịch ESPN đăng ngày 12/12/2026."],
+      bang: {
+        cot: ["Vòng", "Giờ Việt Nam"],
+        hang: [
+          ["Vòng 1/8", "Rạng sáng từ 11/7 đến 14/7"],
+          ["Tứ kết", "Rạng sáng 17/7 và 18/7"],
+          ["Bán kết", "02:00 ngày 21/7 và 22/7"],
+          ["Tranh hạng ba", "02:00 ngày 25/7"],
+          ["Chung kết", "02:00 ngày 26/7"],
         ],
       },
     },
@@ -90,7 +125,7 @@ export const DU_LIEU: DuLieuTrang = {
     {
       id: "san",
       tieuDe: "8 sân ở 8 thành phố của Brazil",
-      doan: ["Mỗi thành phố một sân. Trang này chưa ghi sân nào đá trận nào."],
+      doan: ["Mỗi thành phố một sân. Trận khai mạc và chung kết đá ở sân Maracana, Rio de Janeiro."],
       danhSach: [
         "Belo Horizonte: Estadio Mineirao",
         "Brasilia: Estadio Nacional",
@@ -104,15 +139,18 @@ export const DU_LIEU: DuLieuTrang = {
     },
   ],
   hoiDap: [
-    { hoi: "World Cup nữ 2027 đá khi nào?", dap: "Từ 24/6 đến 25/7/2027. Trận khai mạc ngày 24/6, chung kết ngày 25/7." },
+    { hoi: "World Cup nữ 2027 đá khi nào?", dap: "Từ 24/6 đến 25/7/2027 theo giờ Brazil. Theo giờ Việt Nam, trận khai mạc lúc 02:00 ngày 25/6 và chung kết lúc 02:00 ngày 26/7." },
     { hoi: "World Cup nữ 2027 tổ chức ở đâu?", dap: "Tại Brazil, 8 thành phố. Đây là lần đầu tiên World Cup nữ tổ chức ở Nam Mỹ." },
     { hoi: "Việt Nam có tham dự World Cup nữ 2027 không?", dap: "Không. Việt Nam không nằm trong 6 đội châu Á đã giành vé và không dự play-off liên lục địa." },
     { hoi: "Đội nào đã có vé dự World Cup nữ 2027?", dap: "Tính đến 5/12/2026 có 29 đội: Brazil, Đan Mạch, Pháp, Đức, Tây Ban Nha, Anh, Iceland, Italy, Hà Lan, Na Uy, CH Ireland, Thụy Điển, Argentina, Colombia, Australia, Trung Quốc, Nhật Bản, CHDCND Triều Tiên, Hàn Quốc, Philippines, Algeria, Morocco, Cameroon, Malawi, New Zealand, Mỹ, Jamaica, Canada và Mexico." },
     { hoi: "World Cup nữ 2027 có bao nhiêu đội?", dap: "32 đội, chia 8 bảng. Hai đội đầu mỗi bảng đi tiếp." },
     { hoi: "Bốc thăm chia bảng World Cup nữ 2027 khi nào?", dap: "Đã bốc thăm ngày 11/12/2026 tại Rio de Janeiro, chia 8 bảng từ A đến H." },
     { hoi: "Philippines nằm ở bảng nào World Cup nữ 2027?", dap: "Bảng H, cùng Mỹ, CH Ireland và Thụy Điển." },
+    { hoi: "Philippines đá mấy giờ Việt Nam ở World Cup nữ 2027?", dap: "Gặp Mỹ lúc 07:00 ngày 29/6, gặp Thụy Điển lúc 23:00 ngày 4/7 và gặp CH Ireland lúc 07:00 ngày 9/7/2027." },
   ],
   nguon: [
+    { ten: "US Soccer: lịch bảng H của đội Mỹ (11/12/2026)", url: "https://www.ussoccer.com/stories/2026/12/uswnt/us-womens-national-team-learns-group-h-matches-fifa-womens-world-cup-2027-brazil" },
+    { ten: "ESPN: lịch từng trận World Cup nữ 2027, giờ ET (12/12/2026)", url: "https://www.espn.com/soccer/story/_/id/50752317/2027-fifa-women-world-cup-fixtures-schedule-match" },
     { ten: "US Soccer: 8 bảng World Cup nữ 2027 sau bốc thăm (11/12/2026)", url: "https://www.ussoccer.com/stories/2026/12/uswnt/all-the-groups-teams-fifa-world-cup-draw-2027-brazil" },
     { ten: "beIN Sports: kết quả bốc thăm và cặp play-off (11/12/2026)", url: "https://www.beinsports.com/en-us/soccer/womens-world-cup/articles/women-s-world-cup-2027-groups-and-must-watch-matches-from-the-draw-2026-12-11" },
     { ten: "FIFA: ngày khai mạc và chung kết World Cup nữ Brazil 2027 (Hội đồng FIFA, 10/12/2024)", url: "https://inside.fifa.com/news/fifa-womens-world-cup-brazil-2027-dates-confirmed" },
