@@ -66,10 +66,11 @@ export function cauHoiDuDoan(hang: readonly HangDuDoan[]): CauHoi[] {
   // Peter 11/11: /du-doan bỏ phần chấm đúng/sai → FAQ không nói chuyện chấm.
   const coDu = hang.filter((h) => h.du);
   if (coDu.length === 0) return [];
+  const soSapDa = coDu.filter((h) => h.sapDa).length;
   const ds: CauHoi[] = [
     {
       hoi: "banhbong.net đã dự đoán bao nhiêu trận?",
-      dap: `${coDu.length} trận có tỷ số chốt trước giờ bóng lăn, ${coDu.filter((h) => h.sapDa).length} trận sắp đá.`,
+      dap: `${coDu.length} trận có tỷ số chốt trước giờ bóng lăn${soSapDa > 0 ? `, ${soSapDa} trận sắp đá` : ""}.`,
     },
   ];
   const ke = hang.filter((h) => h.sapDa && h.du).sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc))[0];
