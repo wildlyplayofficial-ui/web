@@ -78,7 +78,7 @@ export function DuDoanPZ({
     <div className="px-3.5 sm:px-2.5">
       <h1 className="font-display text-xl font-bold leading-tight tracking-tight sm:text-[32px]">{ngayChon && duongDanNgay(ngayChon, homNay).endsWith("ngay-mai") ? `Dự đoán bóng đá ngày mai, ${thuVN(ngayChon)} ${ngayThang(ngayChon)}` : tieuDeH1(ngay)}</h1>
       <p className="mt-1 text-xs text-muted sm:mt-1.5 sm:text-[15px]">
-        {trongNgay.length} {t.matchesUnit} · {cacGiai.length} giải · giờ Việt Nam<span className="hidden sm:inline"> · tỷ số chốt trước giờ bóng lăn</span>{dongCapNhat}
+        {trongNgay.length > 0 && `${trongNgay.length} ${t.matchesUnit} · ${cacGiai.length} giải · `}giờ Việt Nam<span className="hidden sm:inline"> · tỷ số chốt trước giờ bóng lăn</span>{dongCapNhat}
       </p>
       <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-3.5 sm:flex-nowrap sm:gap-2.5">
         {/* 1 hàng cuộn ngang; điện thoại: hàng ngày riêng, ô giải xuống dưới (hội đồng 8/12: nút ngày bị cắt mép). */}
@@ -94,17 +94,19 @@ export function DuDoanPZ({
             </Link>
           ))}
         </div>
-        <select
-          aria-label="Chọn giải đấu"
-          value={giai}
-          onChange={(e) => setGiai(e.target.value)}
-          className="h-11 w-full shrink-0 rounded-md border border-line bg-card px-2 text-[13px] text-ink sm:w-auto sm:text-sm sm:px-3 lg:ml-auto"
-        >
-          <option value="">Tất cả giải ({cacGiai.length})</option>
-          {cacGiai.map((g) => (
-            <option key={g} value={g}>{g}</option>
-          ))}
-        </select>
+        {cacGiai.length > 0 && (
+          <select
+            aria-label="Chọn giải đấu"
+            value={giai}
+            onChange={(e) => setGiai(e.target.value)}
+            className="h-11 w-full shrink-0 rounded-md border border-line bg-card px-2 text-[13px] text-ink sm:w-auto sm:text-sm sm:px-3 lg:ml-auto"
+          >
+            <option value="">Tất cả giải ({cacGiai.length})</option>
+            {cacGiai.map((g) => (
+              <option key={g} value={g}>{g}</option>
+            ))}
+          </select>
+        )}
       </div>
 
       <DuDoanNoiBat ds={noiBat} lang={lang} />
@@ -115,7 +117,13 @@ export function DuDoanPZ({
         </div>
       )}
       {nhom.length === 0 ? (
-        <p className="border-b border-line py-6 text-sm text-muted">{t.empty}</p>
+        <div className="border-b border-line py-6 text-sm text-muted">
+          <p>{t.empty}</p>
+          <p className="mt-1 flex flex-wrap gap-x-4">
+            <Link href={withLang("/ket-qua", lang)} className="inline-flex min-h-11 items-center text-brand hover:underline">Kết quả các trận đã đá</Link>
+            <Link href={withLang("/lich-thi-dau-bong-da-2027", lang)} className="inline-flex min-h-11 items-center text-brand hover:underline">Lịch thi đấu bóng đá 2027</Link>
+          </p>
+        </div>
       ) : (
         nhom.map(([g, ds]) => (
           <section key={g} className="mt-3 overflow-hidden rounded-card border border-line bg-card/40">
