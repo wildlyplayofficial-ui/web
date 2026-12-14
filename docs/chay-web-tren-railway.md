@@ -40,8 +40,10 @@ Workers; cái được là chạy nguyên trạng.
 - `next start`: 12 địa chỉ chính trả 200; `/vi/...` và `?lang=` chuyển 301; `banhbong.net`
   chuyển 308 sang `www`; trang trả `s-maxage` đúng theo `revalidate`.
 - RAM khoảng 200 MB lúc bật, 270-370 MB sau 600 lượt. CPU khoảng 1-2 ms mỗi lượt trúng đệm.
-- Chưa thử: build Docker (máy này không có Docker), trang trận và bài viết có dữ liệu,
-  ảnh chia sẻ, đăng nhập admin.
+- Chưa thử: build Docker (máy này không có Docker), chạy khi đã xoá `.next/cache` như image,
+  trang trận và bài viết có dữ liệu, ảnh chia sẻ, đăng nhập admin.
+- Dockerfile build hai tầng để khoá không nằm lại trong image chạy thật. Tầng build và đệm
+  build của Railway vẫn thấy giá trị ARG, nên chỉ để người có quyền dự án truy cập.
 
 ## Lưu ý
 
