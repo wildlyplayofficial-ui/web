@@ -33,7 +33,7 @@ export const BAI_TUYEN_VIET_NAM: { nhom: string; bai: Bai[] }[] = [
   {
     nhom: "Asian Cup 2027",
     bai: [
-      { slug: "xem-asian-cup-2027-o-dau-tv360", ten: "Xem Asian Cup 2027 ở đâu?", tom: "TV360 giữ bản quyền. Việt Nam chung bảng E với Hàn Quốc, UAE, Yemen." },
+      { slug: "xem-asian-cup-2027-o-dau-tv360", ten: "Xem Asian Cup 2027 ở đâu?", tom: "VTV và TV360 phát trực tiếp. Việt Nam chung bảng E với Hàn Quốc, UAE, Yemen." },
     ],
   },
 ];

@@ -1,11 +1,11 @@
 /**
- * Dữ kiện trang /lich-thi-dau-asian-cup-2027 (kiểm lại 13/12/2026: chưa thấy tin FIFA duyệt lịch mới).
+ * Dữ kiện trang /lich-thi-dau-asian-cup-2027 (kiểm lại 14/12/2026: chưa thấy tin FIFA duyệt lịch mới; Hội đồng FIFA họp 16/12, kiểm lại sau đó).
  * Mọi dòng đều có nguồn ở NGUON bên dưới. Mục nào AFC chưa công bố thì ghi CHUA_CONG_BO,
  * KHÔNG suy ra ngày đá từ lịch cũ. AFC ra lịch mới → sửa file này, trang tự đổi theo.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
-export const CAP_NHAT = "13/12/2026";
-export const CAP_NHAT_ISO = "2026-12-13";
+export const CAP_NHAT = "14/12/2026";
+export const CAP_NHAT_ISO = "2026-12-14";
 export const CHUA_CONG_BO = "Chưa công bố";
 
 export interface MocLich {
@@ -85,6 +85,10 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
     dap: "Bảng E, cùng Hàn Quốc, UAE và Yemen, theo kết quả bốc thăm ngày 9/5/2026.",
   },
   {
+    hoi: "Xem Asian Cup 2027 trên kênh nào ở Việt Nam?",
+    dap: "Theo Thanh Niên ngày 27/10/2026, Đài Truyền hình Việt Nam (VTV) sở hữu bản quyền phát sóng giải, còn TV360 công bố phát trọn vẹn các trận đấu. Kênh và giờ phát từng trận theo lịch mới: chưa công bố.",
+  },
+  {
     hoi: "Việt Nam dự Asian Cup mấy lần?",
     dap: "Asian Cup 2027 là lần thứ 4 của đội tuyển Việt Nam sau 2007, 2019 và 2023. Tính cả đội miền Nam Việt Nam dự 1956 và 1960 thì là lần thứ 6. Thành tích tốt nhất của đội tuyển Việt Nam là tứ kết (2007, 2019).",
   },
@@ -94,7 +98,7 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
   },
   {
     hoi: "FIFA đã duyệt lịch Asian Cup 2027 mới chưa?",
-    dap: "Chưa thấy công bố nào, tính đến 13/12/2026. Theo Thanh Niên ngày 2/12/2026, lịch 23/12/2027 – 21/1/2028 và thời điểm trả cầu thủ dự kiến được trình Hội đồng FIFA xem xét trong tháng 12/2026.",
+    dap: "Chưa thấy công bố nào, tính đến 14/12/2026. Theo Thanh Niên ngày 2/12/2026, lịch 23/12/2027 – 21/1/2028 và thời điểm trả cầu thủ dự kiến được trình Hội đồng FIFA xem xét trong tháng 12/2026.",
   },
   {
     hoi: "V-League 2026/27 có đổi lịch vì Asian Cup dời không?",
@@ -118,6 +122,7 @@ export const NGUON: { ten: string; url: string }[] = [
   { ten: "Thanh Niên, 2/12/2026: FIFA điều chỉnh mọi vấn đề liên quan đến Asian Cup 2027", url: "https://thanhnien.vn/fifa-dieu-chinh-dac-biet-moi-van-de-lien-quan-den-asian-cup-2027-doi-tuyen-viet-nam-phai-thich-ung-185261202104404102.htm" },
   { ten: "Bóng Đá+, 3/11/2026: Các giải đấu của Việt Nam sẽ được điều chỉnh theo lịch Asian Cup 2027", url: "https://bongdaplus.vn/bong-da-viet-nam/cac-giai-dau-cua-viet-nam-se-duoc-dieu-chinh-theo-lich-asian-cup-2027-5280092611.html" },
   { ten: "Báo Gia Lai, 21/11/2026: VPF điều chỉnh lịch thi đấu các giải chuyên nghiệp mùa 2026/27", url: "https://baogialai.com.vn/vpf-dieu-chinh-lich-thi-dau-cac-giai-bong-da-chuyen-nghiep-quoc-gia-mua-giai-202627-post605606.html" },
+  { ten: "Thanh Niên, 27/10/2026: VTV và TV360 phát trực tiếp Asian Cup 2027", url: "https://thanhnien.vn/them-kenh-phat-truc-tiep-asian-cup-2027-co-doi-tuyen-viet-nam-vtv-nhap-cuoc-song-hanh-cung-tv360-185261027191302414.htm" },
   { ten: "Wikipedia: Vietnam at the AFC Asian Cup (các kỳ Việt Nam đã dự)", url: "https://en.wikipedia.org/wiki/Vietnam_at_the_AFC_Asian_Cup" },
   { ten: "AFC: trang chính thức Asian Cup Saudi Arabia 2027", url: "https://www.the-afc.com/en/national/afc_asian_cup.html" },
 ];
