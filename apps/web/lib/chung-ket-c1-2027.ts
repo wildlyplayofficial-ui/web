@@ -5,8 +5,8 @@
  */
 import type { DuLieuTrang } from "@/lib/lich-2027-kieu";
 
-export const CAP_NHAT = "13/12/2026";
-export const CAP_NHAT_ISO = "2026-12-13";
+export const CAP_NHAT = "14/12/2026";
+export const CAP_NHAT_ISO = "2026-12-14";
 const CHUA_CONG_BO = "Chưa công bố";
 
 export const DU_LIEU: DuLieuTrang = {
@@ -84,7 +84,7 @@ export const DU_LIEU: DuLieuTrang = {
       id: "chung-ket-nu",
       tieuDe: "Chung kết C1 nữ 2027 đá ở Warsaw",
       doan: [
-        "Trận chung kết Champions League nữ 2027 được UEFA giao cho sân vận động Quốc gia Warsaw, Ba Lan. Trận đá thứ Bảy 29/5/2027 lúc 18h00 giờ Trung Âu, tức 23h00 cùng ngày theo giờ Việt Nam (UEFA đăng ngày 3/12/2026).",
+        "Trận chung kết Champions League nữ 2027 được UEFA giao cho sân vận động Quốc gia Warsaw, Ba Lan. Trận đá thứ Bảy 29/5/2027 lúc 18h00 giờ Ba Lan, tức 23h00 cùng ngày theo giờ Việt Nam (theo thông báo ngày 30/10/2026 của Liên đoàn Bóng đá Ba Lan).",
       ],
     },
   ],
@@ -97,7 +97,8 @@ export const DU_LIEU: DuLieuTrang = {
     { hoi: "Vòng 1/8 C1 2026/27 đá khi nào?", dap: "Lượt đi 9-10/3/2027, lượt về 16-17/3/2027. Trước đó là play-off knock-out 16-17/2 và 23-24/2/2027." },
   ],
   nguon: [
-    { ten: "UEFA, 3/12/2026: chung kết Champions League nữ 2027 ở Warsaw", url: "https://www.uefa.com/womenschampionsleague/news/02a6-20e1e4d6f37e-6ef742ba5fa3-1000--2027-women-s-champions-league-final-national-stadium-warsaw/" },
+    { ten: "PZPN (Liên đoàn Bóng đá Ba Lan), 30/10/2026: UEFA duyệt ngày giờ chung kết Champions League nữ 2027", url: "https://pzpn.pl/federacja/aktualnosci/2026-10-30/uefa-zatwierdzila-termin-finalu-ligi-mistrzyn-kobiet-na-pge-narodowym" },
+    { ten: "UEFA: chung kết Champions League nữ 2027 ở Warsaw",url: "https://www.uefa.com/womenschampionsleague/news/02a6-20e1e4d6f37e-6ef742ba5fa3-1000--2027-women-s-champions-league-final-national-stadium-warsaw/" },
     { ten: "Wikipedia: Metropolitano Stadium (sức chứa)", url: "https://en.wikipedia.org/wiki/Metropolitano_Stadium" },
     { ten: "beIN SPORTS, 20/8/2026: When and where will the 2026-27 UEFA Champions League final be played", url: "https://www.beinsports.com/en-us/soccer/uefa-champions-league/articles/when-and-where-will-the-2026-27-uefa-champions-league-final-be-played-2026-08-20" },
     { ten: "ESPN: Metropolitano to host 2027 Champions League final, Warsaw gets women's event", url: "https://global.espn.com/football/story/_/id/46222719/madrid-metropolitano-stadium-host-27-champions-league-final" },
