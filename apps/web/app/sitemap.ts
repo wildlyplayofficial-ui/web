@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/brand";
 import { VI_BLOCKED_GUIDE_SLUGS } from "@/lib/vi-blocked-guides";
 import { getAllGuideSlugs, getSettledPicks, isFeatureEnabled, getAllBlogSlugs } from "@/lib/data";
-import { getAllAnalysisArticleSlugs, getAnalysisByTeam } from "@/lib/analysis-articles";
-import { getAllNewsItemSlugs, getNewsByTeam } from "@/lib/news";
+import { getAllAnalysisArticleSlugs } from "@/lib/analysis-articles";
+import { getAllNewsItemSlugs } from "@/lib/news";
 import { TEAM_HUBS } from "@/lib/teams";
+import { demBaiHub } from "@/lib/hub-doi";
 import { giaiBxhDuocIndex, laBlogLichCaMua, laTrangLichCaMua, analysisDuocIndex, analysisVaoSitemap, blogVaoSitemap, doiDuocIndex, guideDuocIndex, GIAI_BXH_SITEMAP, NHOM_SITEMAP, type NhomSitemap } from "@/lib/chi-muc";
 import { tranDuDoanSitemap } from "@/lib/sitemap-du-doan";
 import { taiDuDoan } from "@/lib/du-doan-tai";
@@ -129,21 +130,15 @@ async function nhomStatic(): Promise<MetadataRoute.Sitemap> {
   const [guides, blogs, competitions, deskArticles, newsItems, settledPicks] = await Promise.all([getAllGuideSlugs(), getAllBlogSlugs(), getStandingsCompetitions(), getAllAnalysisArticleSlugs(), getAllNewsItemSlugs(), getSettledPicks()]);
 
   // Hub theo đội: 14/11 chỉ hub Việt Nam (doiDuocIndex) — hub CLB là danh sách link mỏng,
-  // trang tự noindex. Vẫn giữ ngưỡng HUB_MIN = MIN_INDEX bên trang hub (khớp robots).
-  const HUB_MIN = 12;
+  // trang tự noindex. Đếm bài bằng cùng hàm với trang hub (khớp robots).
   const hubRoutes: MetadataRoute.Sitemap = (
     await Promise.all(
       TEAM_HUBS.filter((t) => doiDuocIndex(t.slug)).map(async (t) => {
-        const [n, a] = await Promise.all([getNewsByTeam(t.slug, HUB_MIN), getAnalysisByTeam(t.slug, HUB_MIN)]);
-        if (n.length + a.length < HUB_MIN) return null;
-        // Lấy bài mới nhất của hub làm mốc — hai mảng đã xếp published_at giảm dần.
-        const newest = [n[0]?.published_at, a[0]?.updated_at ?? a[0]?.published_at]
-          .filter((d): d is string => Boolean(d))
-          .sort()
-          .pop();
+        const { du, moiNhat: newest } = await demBaiHub(t, "vi");
+        if (!du) return null;
         return {
           url: `${BASE}/doi/${t.slug}`,
-          lastModified: safeLastMod(newest),
+          lastModified: moiNhat([newest]),
           changeFrequency: "daily" as const,
           priority: 0.7,
         };

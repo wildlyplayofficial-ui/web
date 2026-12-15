@@ -7,7 +7,8 @@ import { getNewsByTeam, getHeadline, type NewsItem } from "@/lib/news";
 import { getAnalysisByTeam } from "@/lib/analysis-articles";
 import type { AnalysisArticle } from "@/lib/types";
 import { baiDungDoi, getTeamHub, TEAM_HUBS } from "@/lib/teams";
-import { BaiTuyenVietNam, SO_BAI_TUYEN_VIET_NAM } from "@/components/bai-tuyen-viet-nam";
+import { BaiTuyenVietNam } from "@/components/bai-tuyen-viet-nam";
+import { demBaiHub } from "@/lib/hub-doi";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { locales } from "@/lib/format";
 import { doiDuocIndex } from "@/lib/chi-muc";
@@ -16,10 +17,6 @@ import { DuDoanVietNam } from "@/components/du-doan-viet-nam";
 /* eslint-disable @next/next/no-img-element */
 
 export const revalidate = 3600;
-
-/** Đủ bài mới cho Google index — dưới ngưỡng thì noindex để tránh "trang mỏng" dìm
- *  cả site (Jane 21/8). Tự bật index khi 1 đội tích đủ bài, không cần sửa tay. */
-const MIN_INDEX = 12;
 
 export function generateStaticParams() {
   // Chỉ dựng bản tiếng Việt. /en /th /es đã 301 về VI từ 23/8 nên 3 bản kia là
@@ -85,12 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!team) return {};
   const L = LABELS[lang];
   // Noindex khi chưa đủ bài (tránh trang mỏng dìm site) — tự bật index khi đủ.
-  // Lấy 40 như trang để đếm đúng số bài còn lại sau khi lọc nhãn gắn nhầm của hub đội tuyển.
-  const [news, analysis] = await Promise.all([getNewsByTeam(slug, 40), getAnalysisByTeam(slug, 40)]);
-  const dungDoi =
-    news.filter((n) => baiDungDoi(team, getHeadline(n, lang))).length +
-    analysis.filter((a) => baiDungDoi(team, a.title)).length;
-  const dense = dungDoi + (slug === "vietnam" ? SO_BAI_TUYEN_VIET_NAM : 0) >= MIN_INDEX;
+  const { du: dense } = await demBaiHub(team, lang);
   return {
     title: L.about(team.name),
     description: L.sub(team.name),
