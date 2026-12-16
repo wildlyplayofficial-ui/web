@@ -3,6 +3,18 @@
 Viết 14/12/2026. Chưa deploy. Web không dùng gì riêng của Vercel nên chạy được bằng
 `next start`, không phải chuyển mã sang nền khác và không vướng giới hạn gói hay CPU mỗi lượt.
 
+## Kiểm Supabase TRƯỚC (bước 0)
+
+Trang dựng sẵn đọc Supabase ngay lúc build. Ghi chú 25/11 nói Supabase cũng bị khoá vì vượt
+băng thông (`exceed_egress_quota`). Ngày 16/12 chưa kiểm lại được.
+
+- Mở Supabase Dashboard, xem dự án còn báo vượt hạn mức không.
+- Nếu còn khoá: đừng deploy. Đổi nơi chạy web không giải quyết được. Cần chờ chu kỳ mới hoặc
+  nâng gói Supabase (tốn tiền, Peter quyết).
+- Ngày 26/11 đã thử dựng bản gộp #466 với máy chủ giả trả 402: build hỏng, 34 đường dẫn
+  không dựng được, có trang chủ và `/du-doan`. Chưa thử lại trên #517; đọc mã thì `lib/data.ts`
+  vẫn ném lỗi khi Supabase báo lỗi.
+
 ## Các bước (cần Peter hoặc Nick, vì đụng tài khoản và DNS)
 
 1. Gộp PR #517 vào main (sửa luôn lỗi tsc đang làm main không build được).
