@@ -100,8 +100,9 @@ export default async function LichAsianCup2027({ params }: Props) {
         <p className={DOAN}>
           Tiến độ phê duyệt: ngày 1/12/2026, Ủy ban Thi đấu cấp đội tuyển quốc gia của FIFA đã họp về lịch quốc
           tế 2027 – 2028. Theo Thanh Niên (2/12/2026), thời gian tổ chức Asian Cup 2027 và thời điểm câu lạc bộ trả
-          cầu thủ cho đội tuyển dự kiến được trình Hội đồng FIFA xem xét, phê duyệt trong tháng 12/2026. Ngày trả
-          cầu thủ chưa chốt.
+          cầu thủ cho đội tuyển dự kiến được trình Hội đồng FIFA xem xét, phê duyệt trong tháng 12/2026. Hội đồng
+          FIFA đã họp tại Doha ngày 16/12/2026, nhưng thông cáo chính thức sau cuộc họp không nhắc đến Asian Cup
+          2027. Chưa thấy công bố ngày trả cầu thủ.
         </p>
         <p className={DOAN}>
           Ảnh hưởng tới V-League 2026/27: lịch cũ cho các giải chuyên nghiệp nghỉ từ 26/12/2026 đến hết 11/2/2027

@@ -1,11 +1,11 @@
 /**
- * Dữ kiện trang /lich-thi-dau-asian-cup-2027 (kiểm lại 14/12/2026: chưa thấy tin FIFA duyệt lịch mới; Hội đồng FIFA họp 16/12, kiểm lại sau đó).
+ * Dữ kiện trang /lich-thi-dau-asian-cup-2027 (kiểm lại 17/12/2026: thông cáo Hội đồng FIFA 16/12 không nhắc Asian Cup; chưa thấy tin duyệt lịch mới).
  * Mọi dòng đều có nguồn ở NGUON bên dưới. Mục nào AFC chưa công bố thì ghi CHUA_CONG_BO,
  * KHÔNG suy ra ngày đá từ lịch cũ. AFC ra lịch mới → sửa file này, trang tự đổi theo.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
-export const CAP_NHAT = "14/12/2026";
-export const CAP_NHAT_ISO = "2026-12-14";
+export const CAP_NHAT = "17/12/2026";
+export const CAP_NHAT_ISO = "2026-12-17";
 export const CHUA_CONG_BO = "Chưa công bố";
 
 export interface MocLich {
@@ -98,7 +98,7 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
   },
   {
     hoi: "FIFA đã duyệt lịch Asian Cup 2027 mới chưa?",
-    dap: "Chưa thấy công bố nào, tính đến 14/12/2026. Theo Thanh Niên ngày 2/12/2026, lịch 23/12/2027 – 21/1/2028 và thời điểm trả cầu thủ dự kiến được trình Hội đồng FIFA xem xét trong tháng 12/2026.",
+    dap: "Chưa thấy công bố nào, tính đến 17/12/2026. Hội đồng FIFA đã họp tại Doha ngày 16/12/2026, nhưng thông cáo chính thức sau cuộc họp không nhắc đến Asian Cup 2027.",
   },
   {
     hoi: "V-League 2026/27 có đổi lịch vì Asian Cup dời không?",
@@ -115,6 +115,7 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
 ];
 
 export const NGUON: { ten: string; url: string }[] = [
+  { ten: "FIFA, 16/12/2026: thông cáo sau cuộc họp Hội đồng FIFA tại Doha", url: "https://inside.fifa.com/organisation/fifa-council/media-releases/council-important-updates-competitions-major-boost-football-development" },
   { ten: "VnExpress, 3/11/2026: Asian Cup 2027 bị hoãn gần một năm", url: "https://vnexpress.net/asian-cup-2027-bi-hoan-gan-mot-nam-5140191.html" },
   { ten: "Tuổi Trẻ, 3/11/2026: AFC dời lịch Asian Cup 2027 đến tháng 12/2027", url: "https://tuoitre.vn/nong-afc-doi-lich-asian-cup-2027-den-tan-thang-12-2027-100261103132425968.htm" },
   { ten: "VOV, 26/10/2026: lịch thi đấu của đội tuyển Việt Nam (lịch cũ)", url: "https://vov.vn/the-thao/lich-thi-dau-chinh-thuc-cua-dt-viet-nam-tai-asian-cup-2027-post1344743.vov" },
