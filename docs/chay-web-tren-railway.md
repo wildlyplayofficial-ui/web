@@ -35,7 +35,12 @@ băng thông (`exceed_egress_quota`). Ngày 16/12 chưa kiểm lại được.
 8. Việc kéo theo: bỏ bước `vercel deploy` trong máy nạp dữ liệu PredictZ
    (`nap_repo.sh`).
 
-Sau khi web mở lại (Railway hay Vercel), chạy `node apps/web/scripts/kiem-sau-khi-mo.mjs`:
+**Nạp lại dữ liệu ngày ngay khi web sống.** Từ khi web trả 402, máy nạp `keo.py` (07:30) lỗi ở
+bước đọc `/du-doan` nên tệp `data/du-doan-tuan.json` đứng ở trận ngày 12/12. Mở web mà chưa nạp
+thì `/du-doan` không có trận sắp đá. Chạy tay `launchctl kickstart gui/$(id -u)/com.gwen.banhbong-predictz`
+(việc này tự mở PR và tự gộp vào `main`, cần Peter gật) hoặc chờ lượt 07:30 kế tiếp.
+
+Sau khi web mở lại (Railway hay Vercel) và đã nạp dữ liệu, chạy `node apps/web/scripts/kiem-sau-khi-mo.mjs`:
 kiểm mọi URL trong sitemap (mã 200, noindex, canonical, link về `/du-doan`) rồi mới nộp lại
 sitemap trong Search Console.
 

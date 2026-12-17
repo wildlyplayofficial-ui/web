@@ -8,6 +8,8 @@ const GOC = (process.argv[2] ?? "https://www.banhbong.net").replace(/\/$/, "");
 const TEN_MIEN_THAT = "https://www.banhbong.net";
 const IT_CHU = 250;
 const SONG_SONG = 4;
+// Chỉ slug trận (tuan-ngày-… hoặc nhan-dinh-…), không tính trang ngày và trang giải.
+const LINK_TRAN = /href=["']\/du-doan\/(tuan-\d{4}-\d{2}-\d{2}-|nhan-dinh-)[^"']*["']/;
 const UA = "Mozilla/5.0 (compatible; banhbong-kiem-seo/1.0)";
 
 const in_ = (dong) => process.stdout.write(`${dong}\n`);
@@ -80,7 +82,7 @@ async function chay() {
   }
   const hub = ketQua.find((k) => boGach(k.url) === `${GOC}/du-doan`);
   if (!hub) loiChung.push("/du-doan không có trong sitemap");
-  else if (hub.than && !/href=["']\/du-doan\/[^"']+["']/.test(hub.than)) loiChung.push("/du-doan không có link trận nào");
+  else if (hub.than && !LINK_TRAN.test(hub.than)) loiChung.push("/du-doan không có link trận nào");
 
   for (const k of ketQua) {
     for (const l of k.loi) loiChung.push(`${k.url}: ${l}`);
