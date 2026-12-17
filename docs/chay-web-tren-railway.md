@@ -35,6 +35,10 @@ băng thông (`exceed_egress_quota`). Ngày 16/12 chưa kiểm lại được.
 8. Việc kéo theo: bỏ bước `vercel deploy` trong máy nạp dữ liệu PredictZ
    (`nap_repo.sh`).
 
+Sau khi web mở lại (Railway hay Vercel), chạy `node apps/web/scripts/kiem-sau-khi-mo.mjs`:
+kiểm mọi URL trong sitemap (mã 200, noindex, canonical, link về `/du-doan`) rồi mới nộp lại
+sitemap trong Search Console.
+
 Đặt giới hạn chi tiêu (usage limit) trong Railway trước khi trỏ tên miền.
 
 ## Chi phí ước tính (chưa đo bằng dữ liệu thật)
