@@ -11,9 +11,9 @@ băng thông (`exceed_egress_quota`). Ngày 16/12 chưa kiểm lại được.
 - Mở Supabase Dashboard, xem dự án còn báo vượt hạn mức không.
 - Nếu còn khoá: đừng deploy. Đổi nơi chạy web không giải quyết được. Cần chờ chu kỳ mới hoặc
   nâng gói Supabase (tốn tiền, Peter quyết).
-- Ngày 26/11 đã thử dựng bản gộp #466 với máy chủ giả trả 402: build hỏng, 34 đường dẫn
-  không dựng được, có trang chủ và `/du-doan`. Chưa thử lại trên #517; đọc mã thì `lib/data.ts`
-  vẫn ném lỗi khi Supabase báo lỗi.
+- Ngày 18/12 đã thử trên nhánh #517 với máy chủ giả trả 402: `npm run build` hỏng, dừng ở
+  `/api/analysis/rss` hoặc `/news-sitemap.xml` với lỗi kiểu
+  `getAllAnalysisArticleSlugs: exceed_egress_quota`. Gặp lỗi này thì kiểm Supabase, đừng sửa mã.
 
 ## Các bước (cần Peter hoặc Nick, vì đụng tài khoản và DNS)
 
