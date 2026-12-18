@@ -14,6 +14,10 @@ băng thông (`exceed_egress_quota`). Ngày 16/12 chưa kiểm lại được.
 - Ngày 18/12 đã thử trên nhánh #517 với máy chủ giả trả 402: `npm run build` hỏng, dừng ở
   `/api/analysis/rss` hoặc `/news-sitemap.xml` với lỗi kiểu
   `getAllAnalysisArticleSlugs: exceed_egress_quota`. Gặp lỗi này thì kiểm Supabase, đừng sửa mã.
+- Cũng ngày 18/12, thử trường hợp web đã build xong rồi Supabase mới trả 402 (máy chủ giả):
+  trang trận, blog, tin, nhận định chưa từng đệm trả 500, không phải 404, nên mã không tự báo
+  "trang đã mất" cho Google. Trang giải đã đệm vẫn 200 (mới thử lúc đệm còn hạn). Slug lạ ở
+  `/du-doan/` trả 404; đọc mã thì do danh sách bài rỗng đã đệm từ lúc build giả.
 
 ## Các bước (cần Peter hoặc Nick, vì đụng tài khoản và DNS)
 
