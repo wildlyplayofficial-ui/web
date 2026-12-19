@@ -37,7 +37,11 @@ async function layTrang(p) {
 // Đọc hết trang trước khi tạo thư mục: một trang hỏng thì không để lại bản dở.
 const html = new Map();
 for (const p of TRANG) html.set(p, await (await layTrang(p)).text());
-const robots = await (await layTrang("/robots.txt")).text();
+// Bản tĩnh chỉ có /sitemap.xml: bỏ dòng khai sitemap khác (news-sitemap.xml sẽ trả 503).
+const robots = (await (await layTrang("/robots.txt")).text()).replace(
+  /^Sitemap:(?!.*\/sitemap\.xml\s*$).*\n?/gim,
+  "",
+);
 
 await mkdir(DICH, { recursive: true });
 await cp("public", DICH, { recursive: true });
