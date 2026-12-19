@@ -46,7 +46,12 @@ const robots = (await (await layTrang("/robots.txt")).text()).replace(
 await mkdir(DICH, { recursive: true });
 await cp("public", DICH, { recursive: true });
 await cp(".next/static", path.join(DICH, "_next/static"), { recursive: true });
-for (const [p, noiDung] of html) await ghi(p === "/" ? "index.html" : `${p.slice(1)}.html`, noiDung);
+// Ảnh chia sẻ vẽ động (/api/og/...) không có trên bản tĩnh: thay bằng ảnh có sẵn trong public/.
+// `\u0026` là dấu & trong dữ liệu RSC nhúng cùng trang, phải ăn luôn để không sót đuôi địa chỉ.
+const ANH_DONG = /https:\/\/www\.banhbong\.net\/api\/og\/(?:\\u0026|[^"\\\s<])+/g;
+for (const [p, noiDung] of html) {
+  await ghi(p === "/" ? "index.html" : `${p.slice(1)}.html`, noiDung.replace(ANH_DONG, `${SITE}/og-home.png`));
+}
 await ghi("robots.txt", robots);
 for (const t of ["/favicon.ico", "/manifest.webmanifest"]) {
   await ghi(t.slice(1), Buffer.from(await (await layTrang(t)).arrayBuffer()));
