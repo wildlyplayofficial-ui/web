@@ -8,6 +8,14 @@ Viết 14/12/2026. Chưa deploy. Web không dùng gì riêng của Vercel nên c
 Trang dựng sẵn đọc Supabase ngay lúc build. Ghi chú 25/11 nói Supabase cũng bị khoá vì vượt
 băng thông (`exceed_egress_quota`). Ngày 16/12 chưa kiểm lại được.
 
+**Kiểm ngày 19/12 18:40: kho ảnh Supabase trả file bình thường** (ảnh trong `blog-images` trả
+200/206, không phải 402). Khả năng cao khoá băng thông đã gỡ. Chưa kiểm được truy vấn dữ liệu
+(cần khoá), nên vẫn xem Dashboard trước khi deploy. Kiểm lại, không cần khoá:
+
+```bash
+curl -sS -I https://rtsyrktpodspdobelyqs.supabase.co/storage/v1/object/public/blog-images/bia-world-cup-2026.jpg | head -1
+```
+
 - Mở Supabase Dashboard, xem dự án còn báo vượt hạn mức không.
 - Nếu còn khoá: đừng deploy. Đổi nơi chạy web không giải quyết được. Cần chờ chu kỳ mới hoặc
   nâng gói Supabase (tốn tiền, Peter quyết).
