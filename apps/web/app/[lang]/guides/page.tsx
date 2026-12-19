@@ -7,6 +7,7 @@ import { getDict, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import type { PostListItem } from "@/lib/types";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { biaUrl, hasBia } from "@/lib/bia-guide";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 
 export const revalidate = 3600;
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "vi_VN",
       title: `${dict.guides.title} | banhbong.net`,
       description: dict.guides.seoDescription,
-      images: [{ url: `/api/og/editorial?title=Learn%20%E2%80%94%20Betting%20Guides&subtitle=Free%20guides%20to%20sharpen%20your%20edge&v=${OG_VERSION}`, width: 1200, height: 630 }],
+      images: [{ url: `/api/og/editorial?title=${encodeURIComponent("Hướng Dẫn")}&subtitle=${encodeURIComponent("Đọc kèo và phân tích bóng đá bằng số liệu")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
@@ -83,7 +84,7 @@ function GuideCard({ post, lang }: { post: PostListItem; lang: Lang }) {
       <div className="min-w-0">
         <div className="flex items-center gap-3 text-xs text-muted">
           <span className="rounded-full border border-brand/40 px-2 py-0.5 font-display font-semibold text-brand">
-            Guide
+            Hướng dẫn
           </span>
           <time dateTime={post.published_at ?? undefined}>
             {formatDate(post.published_at, lang)}
@@ -123,13 +124,17 @@ export default async function GuidesPage({ params }: Props) {
             <GuideCard key={post.id} post={post} lang={lang} />
           ))}
           <p className="pt-2 text-center text-sm text-muted">
-            Put it into practice with our{" "}
+            Muốn tự tính số liệu?{" "}
             <Link href={withLang("/calculators", lang)} className="font-semibold text-brand hover:underline">
-              free calculators &rarr;
+              Mở công cụ tính miễn phí &rarr;
             </Link>
           </p>
         </div>
       )}
+
+      <div className="pb-10">
+        <KhoiLinkDuDoan chu="/guides" lang={lang} />
+      </div>
     </div>
   );
 }

@@ -17,6 +17,8 @@ export function metadataTrang(lang: Lang, sp: Sp): Metadata {
     openGraph: { locale: "vi_VN", title: `${dict.archive.title} | banhbong.net`, description: dict.archive.subtitle, images: [{ url: `/api/og/record?page=archive&v=${OG_VERSION}`, width: 1200, height: 630 }] },
     // /archive KHÔNG phân trang (không đọc `page`) → đừng tự trỏ canonical theo `page`
     ...canonicalTrang("/archive", lang, sp, false),
+    // 13/12: trang thành tích đúng/sai → noindex, như /track-record.
+    robots: { index: false, follow: true },
   };
 }
 

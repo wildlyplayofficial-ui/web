@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buildAlternates, getDict, resolveLang, withLang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { DeVigCalculator } from "./calculator";
+import { NOINDEX_FOLLOW } from "@/lib/chi-muc";
 
 export const revalidate = 86400;
 
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: dict.calculators.deVig,
     description: dict.calculators.deVigDesc,
     alternates: buildAlternates("/calculators/de-vig", lang),
+    robots: NOINDEX_FOLLOW,
     openGraph: {
       title: `${dict.calculators.deVig} | banhbong.net`,
       description: dict.calculators.deVigDesc,

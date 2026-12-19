@@ -56,9 +56,11 @@ export function TranHero({ h, lang, tacGia, linkBai }: { h: HangDuDoan; lang: La
       {kenh && (
         <p className="mt-1 text-sm">
           Xem trực tiếp: <b>{kenh.kenh}</b>
-          <Link href={withLang(`/analysis/${kenh.bai}`, lang)} className="flex min-h-11 items-center justify-center text-brand hover:underline">
-            {kenh.linkChu}
-          </Link>
+          {kenh.bai && (
+            <Link href={withLang(`/analysis/${kenh.bai}`, lang)} className="flex min-h-11 items-center justify-center text-brand hover:underline">
+              {kenh.linkChu}
+            </Link>
+          )}
         </p>
       )}
       {h.that && (

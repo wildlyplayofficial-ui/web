@@ -66,10 +66,11 @@ export function cauHoiDuDoan(hang: readonly HangDuDoan[]): CauHoi[] {
   // Peter 11/11: /du-doan bỏ phần chấm đúng/sai → FAQ không nói chuyện chấm.
   const coDu = hang.filter((h) => h.du);
   if (coDu.length === 0) return [];
+  const soSapDa = coDu.filter((h) => h.sapDa).length;
   const ds: CauHoi[] = [
     {
       hoi: "banhbong.net đã dự đoán bao nhiêu trận?",
-      dap: `${coDu.length} trận có tỷ số chốt trước giờ bóng lăn, ${coDu.filter((h) => h.sapDa).length} trận sắp đá.`,
+      dap: `${coDu.length} trận có tỷ số chốt trước giờ bóng lăn${soSapDa > 0 ? `, ${soSapDa} trận sắp đá` : ""}.`,
     },
   ];
   const ke = hang.filter((h) => h.sapDa && h.du).sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc))[0];
@@ -111,6 +112,6 @@ export function metaDuDoan(now: number | Date): { tieuDe: string; moTa: string }
   const ngay = ngayVNChu(now);
   return {
     tieuDe: `Dự đoán bóng đá hôm nay ${ngay}`,
-    moTa: `Dự đoán tỷ số từng trận ngày ${ngay} (giờ Việt Nam): các giải đấu trong ngày, tỷ số chốt trước giờ bóng lăn.`,
+    moTa: `Dự đoán tỷ số bóng đá ngày ${ngay} (giờ Việt Nam), chốt trước giờ bóng lăn, kèm phong độ 5 trận của hai đội và tỷ lệ 1X2 khi có.`,
   };
 }

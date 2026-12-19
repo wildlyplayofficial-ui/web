@@ -63,6 +63,13 @@ export function Footer() {
         { href: "/doi/vietnam", label: "Việt Nam" },
         { href: "/lich-thi-dau-bong-da-2027", label: "Lịch thi đấu bóng đá 2027" },
       ],
+      // 13/12: trang chủ là trang duy nhất Google đã nhận → dẫn thẳng tới từng trang lịch 2027.
+      them: [
+        { href: "/lich-thi-dau-asian-cup-2027", label: "Lịch Asian Cup 2027" },
+        { href: "/world-cup-nu-2027", label: "World Cup nữ 2027" },
+        { href: "/sea-games-2027", label: "SEA Games 2027" },
+        { href: "/chung-ket-c1-2027", label: "Chung kết C1 2027" },
+      ],
     },
     {
       title: "Công cụ & dữ liệu",

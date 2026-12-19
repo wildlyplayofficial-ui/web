@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: dict.stats.subtitle,
     openGraph: { locale: "vi_VN", title: `${dict.stats.title} | banhbong.net`, description: dict.stats.subtitle, images: [{ url: `/api/og/record?page=stats&v=${OG_VERSION}`, width: 1200, height: 630 }] },
     alternates: buildAlternates("/stats", lang),
+    // 13/12: trang thành tích đúng/sai → noindex, như /track-record.
+    robots: { index: false, follow: true },
   };
 }
 

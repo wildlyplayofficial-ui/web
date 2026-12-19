@@ -3,6 +3,7 @@ import { OG_VERSION } from "@/lib/brand";
 import Link from "next/link";
 import { buildAlternates, getDict, resolveLang, withLang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { NOINDEX_FOLLOW } from "@/lib/chi-muc";
 
 export const revalidate = 86400;
 
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: dict.calculators.title,
     description: dict.calculators.subtitle,
     alternates: buildAlternates("/calculators", lang),
+    robots: NOINDEX_FOLLOW,
     openGraph: {
       locale: "vi_VN",
       title: `${dict.calculators.title} | banhbong.net`,

@@ -6,9 +6,10 @@ import type { GiaiTrang } from "@/lib/du-doan-loc";
 import { ngayThang, thuVN } from "@/lib/du-doan-tran";
 import { tomTatGiai } from "@/lib/du-doan-loc";
 import { bangTheoNgay, faqGiai } from "@/lib/du-doan-tong-quan";
-import type { HubGiaiData, NgayDuDoan } from "@/lib/giai-hub";
+import type { HubTheoTuoi, NgayDuDoan } from "@/lib/giai-hub";
 import { gioiThieuGiai } from "@/lib/gioi-thieu-giai";
 import { withLang, type Lang } from "@/lib/i18n";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 import { duongTipGiai } from "@/lib/tip-giai";
 import type { AnalysisArticle } from "@/lib/types";
 import { LogoLoi } from "@/components/logo-loi";
@@ -34,7 +35,7 @@ interface Props {
   compName: string;
   mua: string;
   giai: GiaiTrang;
-  data: HubGiaiData;
+  data: HubTheoTuoi;
   ngay: NgayDuDoan[];
   /** Bảng xếp hạng đầy đủ (LeagueTable + tab sân nhà/khách) dựng sẵn ở trang. */
   bang: ReactNode;
@@ -111,7 +112,7 @@ export function HubGiai(p: Props) {
       <header className="pt-6 pb-4">
         <h1 className="font-display text-[26px] font-bold leading-tight sm:text-3xl">{`Lịch thi đấu, kết quả, dự đoán ${compName} ${mua}`}</h1>
         <p className="mt-2 text-sm text-muted">
-          {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
+          {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, data.ngayChot ? `số liệu cầu thủ chốt ngày ${data.ngayChot}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
         </p>
         {/* Peter 15/11 "cái này để lên trên / kiểu 2 option khác cho user chọn". */}
         <nav aria-label={`Dự đoán khác ${compName}`} className="mt-4 flex flex-wrap items-center gap-2">
@@ -179,7 +180,9 @@ export function HubGiai(p: Props) {
           <Khoi
             id="luc-luong"
             tieuDe={data.coTreoGio ? "Lực lượng: chấn thương & treo giò" : "Chấn thương"}
-            phu={`${soVang} cầu thủ có thể vắng${data.vongToi ? ` ở vòng ${data.vongToi}` : ""}`}
+            phu={data.ngayChot
+              ? `Danh sách chốt ngày ${data.ngayChot}: ${soVang} cầu thủ`
+              : `${soVang} cầu thủ có thể vắng${data.vongToi ? ` ở vòng ${data.vongToi}` : ""}`}
           >
             <LucLuong data={data} />
           </Khoi>
@@ -218,6 +221,8 @@ export function HubGiai(p: Props) {
           </Khoi>
         </div>
       )}
+      {/* 5/12: trang giải không có trận sắp tới thì thân trang mất hết link về /du-doan. */}
+      <KhoiLinkDuDoan chu="/competitions" lang={lang} />
       {suKien && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(suKien) }} />}
     </div>
   );
