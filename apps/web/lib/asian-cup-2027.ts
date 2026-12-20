@@ -4,8 +4,8 @@
  * KHÔNG suy ra ngày đá từ lịch cũ. AFC ra lịch mới → sửa file này, trang tự đổi theo.
  * Đổi ngày ở đây thì vẽ lại hình lịch: node apps/web/scripts/ve-hinh-lich-2027.mjs (chạy từ gốc repo).
  */
-export const CAP_NHAT = "17/12/2026";
-export const CAP_NHAT_ISO = "2026-12-17";
+export const CAP_NHAT = "20/12/2026";
+export const CAP_NHAT_ISO = "2026-12-20";
 export const CHUA_CONG_BO = "Chưa công bố";
 
 export interface MocLich {
@@ -101,6 +101,10 @@ export const HOI_DAP: { hoi: string; dap: string }[] = [
     dap: "Chưa thấy công bố nào, tính đến 17/12/2026. Hội đồng FIFA đã họp tại Doha ngày 16/12/2026, nhưng thông cáo chính thức sau cuộc họp không nhắc đến Asian Cup 2027.",
   },
   {
+    hoi: "Trận giao hữu Nhật Bản – Việt Nam ngày 30/12/2026 còn đá không?",
+    dap: "Không. Theo VnExpress ngày 13/11/2026, Liên đoàn Bóng đá Nhật Bản đã hủy trận này sau khi Asian Cup 2027 bị hoãn. Trận đấu từng dự kiến đá tại sân Panasonic Suita (Osaka).",
+  },
+  {
     hoi: "V-League 2026/27 có đổi lịch vì Asian Cup dời không?",
     dap: "Có. Theo Báo Gia Lai ngày 21/11/2026, VPF đã thông báo điều chỉnh và ban hành lịch giai đoạn 2: V.League 1 kết thúc ngày 9/5/2027 thay vì 22/5/2027, Cúp Quốc gia kết thúc ngày 16/5/2027.",
   },
@@ -124,6 +128,8 @@ export const NGUON: { ten: string; url: string }[] = [
   { ten: "Bóng Đá+, 3/11/2026: Các giải đấu của Việt Nam sẽ được điều chỉnh theo lịch Asian Cup 2027", url: "https://bongdaplus.vn/bong-da-viet-nam/cac-giai-dau-cua-viet-nam-se-duoc-dieu-chinh-theo-lich-asian-cup-2027-5280092611.html" },
   { ten: "Báo Gia Lai, 21/11/2026: VPF điều chỉnh lịch thi đấu các giải chuyên nghiệp mùa 2026/27", url: "https://baogialai.com.vn/vpf-dieu-chinh-lich-thi-dau-cac-giai-bong-da-chuyen-nghiep-quoc-gia-mua-giai-202627-post605606.html" },
   { ten: "Thanh Niên, 27/10/2026: VTV và TV360 phát trực tiếp Asian Cup 2027", url: "https://thanhnien.vn/them-kenh-phat-truc-tiep-asian-cup-2027-co-doi-tuyen-viet-nam-vtv-nhap-cuoc-song-hanh-cung-tv360-185261027191302414.htm" },
+  { ten: "VnExpress, 13/11/2026: Hủy trận giao hữu Nhật Bản – Việt Nam", url: "https://vnexpress.net/huy-tran-giao-huu-nhat-ban-viet-nam-5144444.html" },
+  { ten: "Thanh Niên, 13/11/2026: hủy trận giao hữu đội tuyển Việt Nam đấu Nhật Bản", url: "https://thanhnien.vn/chinh-thuc-huy-tran-giao-huu-doi-tuyen-viet-nam-dau-nhat-ban-hlv-moriyasu-noi-loi-chia-tay-185261113163959488.htm" },
   { ten: "Wikipedia: Vietnam at the AFC Asian Cup (các kỳ Việt Nam đã dự)", url: "https://en.wikipedia.org/wiki/Vietnam_at_the_AFC_Asian_Cup" },
   { ten: "AFC: trang chính thức Asian Cup Saudi Arabia 2027", url: "https://www.the-afc.com/en/national/afc_asian_cup.html" },
 ];
