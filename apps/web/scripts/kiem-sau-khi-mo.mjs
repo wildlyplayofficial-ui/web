@@ -1,4 +1,5 @@
-// Kiểm SEO sau khi web mở lại: đi hết URL trong sitemap, báo trang nào Google không lấy được.
+// Kiểm SEO sau khi web mở lại: đi hết URL trong sitemap, báo trang nào Google không lấy được,
+// rồi thử các link nội bộ trên những trang đó để bắt link hỏng.
 // Chỉ đọc (GET). Chạy: node apps/web/scripts/kiem-sau-khi-mo.mjs [https://www.banhbong.net]
 // Thoát mã 1 nếu có LỖI. CHÚ Ý chỉ để xem lại, không làm thoát lỗi.
 // Đếm chữ lấy phần trong <main> (không có thì cả trang), nên là số gần đúng.
@@ -60,6 +61,35 @@ async function kiemTrang(urlSitemap) {
   return { url, loi, chuY, than };
 }
 
+// Link nội bộ (bỏ ?query, #neo, /api, /_next và tệp có đuôi) → trang đầu tiên gắn link đó.
+function gomLink(ketQua) {
+  const link = new Map();
+  for (const k of ketQua) {
+    for (const [, p] of (k.than ?? "").matchAll(/<a\b[^>]*?\shref=["'](?:https:\/\/www\.banhbong\.net)?(\/(?!\/)[^"'?#]*)/g)) {
+      if (/^\/(api|_next)\/|\.\w+$/.test(p)) continue;
+      const url = boGach(`${GOC}${p}`);
+      if (!link.has(url)) link.set(url, k.url);
+    }
+  }
+  return link;
+}
+
+// Trang trong sitemap đã kiểm ở trên; đây là các trang chỉ được link tới (vd /blog/… trên /doi/vietnam).
+async function kiemLink(ketQua) {
+  const daKiem = new Set(ketQua.map((k) => boGach(k.url)));
+  const ds = [...gomLink(ketQua)].filter(([url]) => !daKiem.has(url));
+  const loi = [];
+  for (let i = 0; i < ds.length; i += SONG_SONG) {
+    await Promise.all(ds.slice(i, i + SONG_SONG).map(async ([url, tu]) => {
+      const { ma, loi: loiMang } = await lay(url);
+      if (ma >= 300 && ma < 400) in_(`CHÚ Ý ${url}: link chuyển hướng ${ma} (từ ${tu})`);
+      else if (ma !== 200) loi.push(`${url}: link hỏng, trả ${ma || loiMang} (từ ${tu})`);
+    }));
+  }
+  in_(`Đã kiểm thêm ${ds.length} link nội bộ.`);
+  return loi;
+}
+
 async function chay() {
   const robots = await lay(`${GOC}/robots.txt`);
   if (robots.ma !== 200) return [`robots.txt trả ${robots.ma || robots.loi}`];
@@ -89,6 +119,7 @@ async function chay() {
     for (const c of k.chuY) in_(`CHÚ Ý ${k.url}: ${c}`);
   }
   in_(`Đã kiểm ${ds.length} URL trong sitemap.`);
+  loiChung.push(...(await kiemLink(ketQua)));
   return loiChung;
 }
 
