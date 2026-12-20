@@ -9,8 +9,8 @@ import { DU_LIEU as C1 } from "@/lib/chung-ket-c1-2027";
 import { DU_LIEU as WC_NU } from "@/lib/world-cup-nu-2027";
 import { DU_LIEU as SEA } from "@/lib/sea-games-2027";
 
-export const CAP_NHAT = "15/12/2026";
-export const CAP_NHAT_ISO = "2026-12-15";
+export const CAP_NHAT = "20/12/2026";
+export const CAP_NHAT_ISO = "2026-12-20";
 
 export const DU_LIEU: DuLieuTrang = {
   duong: "/lich-thi-dau-bong-da-2027",
@@ -65,6 +65,23 @@ export const DU_LIEU: DuLieuTrang = {
       ],
     },
     {
+      id: "fifa-days",
+      tieuDe: "Lịch FIFA Days 2027: 4 đợt đá quốc tế của đội tuyển nam",
+      doan: [
+        "FIFA Days là các đợt dành cho trận đấu giữa các đội tuyển quốc gia. Theo lịch thi đấu quốc tế nam của FIFA (bản tháng 4/2026), năm 2027 có 4 đợt. Riêng đợt tháng 9 – 10 cho mỗi đội đá tối đa 4 trận, và SEA Games (18 – 29/9) trùng một phần thời gian với đợt này.",
+        "Bản lịch trên phát hành trước khi AFC dời Asian Cup, nên trong đó Asian Cup vẫn ghi ở tháng 1/2027.",
+      ],
+      bang: {
+        cot: ["Đợt (2027)", "Số trận tối đa mỗi đội"],
+        hang: [
+          ["22 – 30/3", "2"],
+          ["7 – 15/6", "2"],
+          ["20/9 – 5/10", "4"],
+          ["8 – 16/11", "2"],
+        ],
+      },
+    },
+    {
       id: "chua-co",
       tieuDe: "Giải nào chưa có trong trang này",
       doan: [
@@ -76,10 +93,12 @@ export const DU_LIEU: DuLieuTrang = {
     { hoi: "Năm 2027 có những giải bóng đá lớn nào?", dap: "Chung kết Cúp C1 (5/6), World Cup nữ (24/6 – 25/7), SEA Games (18 – 29/9) và Asian Cup (23/12/2027 – 21/1/2028, lịch mới chờ FIFA phê duyệt)." },
     { hoi: "Chung kết Europa League và Conference League 2027 đá ngày nào, ở đâu?", dap: "Europa League: 26/5/2027 ở Frankfurt (Đức). Conference League: 2/6/2027 ở sân Beşiktaş, Istanbul; Liên đoàn Thổ Nhĩ Kỳ có thể xin chuyển sang sân mới ở Ankara nếu sân xây xong kịp. Theo giờ Việt Nam, hai trận rơi vào rạng sáng 27/5 và 3/6." },
     { hoi: "Asian Cup 2027 đá khi nào?", dap: "AFC dời giải sang 23/12/2027 – 21/1/2028 ngày 3/11/2026, còn chờ FIFA phê duyệt. Lịch cũ 7/1 – 5/2/2027 đã bỏ." },
+    { hoi: "FIFA Days 2027 rơi vào những ngày nào?", dap: "Theo lịch của FIFA cho đội tuyển nam: 22 – 30/3, 7 – 15/6, 20/9 – 5/10 và 8 – 16/11/2027." },
     { hoi: "Việt Nam có đá World Cup nữ 2027 không?", dap: "Không, đội tuyển nữ Việt Nam không giành vé dự vòng chung kết." },
     { hoi: "Bao giờ có lịch thi đấu chi tiết từng trận?", dap: "Mỗi giải có lịch riêng. Trang World Cup nữ 2027 đã có lịch 48 trận vòng bảng và các mốc vòng loại theo giờ Việt Nam. Lịch từng trận Asian Cup (theo ngày mới) và bóng đá SEA Games chưa công bố." },
   ],
   nguon: [...NGUON_ASIAN_CUP, ...C1.nguon,
+    { ten: "FIFA: Men's International Match Calendar 2023-2030, bản tháng 4/2026 (FIFA Days 2027)", url: "https://digitalhub.fifa.com/m/3123d37097318f7f/original/Men-s-International-Match-Calendar-2023-2030_EN.pdf" },
     { ten: "Wikipedia: 2027 UEFA Europa League final (ngày, sân, giờ đá)", url: "https://en.wikipedia.org/wiki/2027_UEFA_Europa_League_final" },
     { ten: "Eintracht Frankfurt, 22/5/2024: Frankfurt đăng cai chung kết Europa League 2027", url: "https://en.eintracht.de/news/zuschlag-fuer-europa-league-endspiel-2027-158972" },
     { ten: "Wikipedia: 2027 UEFA Conference League final (ngày, sân, khả năng đổi sân)", url: "https://en.wikipedia.org/wiki/2027_UEFA_Conference_League_final" },

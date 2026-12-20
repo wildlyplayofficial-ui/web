@@ -97,7 +97,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 function html(h, fontDir, markUrl) {
   const nCot = Math.max(...h.hang.map((r) => r.length));
-  const co = nCot === 3 ? 26 : h.hang.length > 5 ? 29 : 31;
+  const co = nCot === 3 ? (h.hang.length > 6 ? 23 : 26) : h.hang.length > 5 ? 29 : 31;
   const rows = h.hang
     .map(
       (r) =>
