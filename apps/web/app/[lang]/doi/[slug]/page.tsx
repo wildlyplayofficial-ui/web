@@ -7,7 +7,7 @@ import { getNewsByTeam, getHeadline, type NewsItem } from "@/lib/news";
 import { getAnalysisByTeam } from "@/lib/analysis-articles";
 import type { AnalysisArticle } from "@/lib/types";
 import { baiDungDoi, getTeamHub, TEAM_HUBS } from "@/lib/teams";
-import { BaiTuyenVietNam } from "@/components/bai-tuyen-viet-nam";
+import { BaiTuyenVietNam, LichTuyenVietNam } from "@/components/bai-tuyen-viet-nam";
 import { demBaiHub } from "@/lib/hub-doi";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { locales } from "@/lib/format";
@@ -151,6 +151,7 @@ export default async function TeamHub({ params }: Props) {
         </header>
 
         {slug === "vietnam" && <DuDoanVietNam lang={lang} />}
+        {slug === "vietnam" && <LichTuyenVietNam lang={lang} />}
         {slug === "vietnam" && <BaiTuyenVietNam lang={lang} />}
 
         {rows.length === 0 ? (

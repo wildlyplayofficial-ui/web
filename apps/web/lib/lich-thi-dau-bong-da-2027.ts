@@ -9,6 +9,13 @@ import { DU_LIEU as C1 } from "@/lib/chung-ket-c1-2027";
 import { DU_LIEU as WC_NU } from "@/lib/world-cup-nu-2027";
 import { DU_LIEU as SEA } from "@/lib/sea-games-2027";
 
+/** FIFA Days 2027 của đội tuyển nam: [đợt, số trận tối đa mỗi đội]. Trang /doi/vietnam dùng chung. */
+export const FIFA_DAYS_2027: string[][] = [
+  ["22 – 30/3", "2"],
+  ["7 – 15/6", "2"],
+  ["20/9 – 5/10", "4"],
+  ["8 – 16/11", "2"],
+];
 export const CAP_NHAT = "20/12/2026";
 export const CAP_NHAT_ISO = "2026-12-20";
 
@@ -73,12 +80,7 @@ export const DU_LIEU: DuLieuTrang = {
       ],
       bang: {
         cot: ["Đợt (2027)", "Số trận tối đa mỗi đội"],
-        hang: [
-          ["22 – 30/3", "2"],
-          ["7 – 15/6", "2"],
-          ["20/9 – 5/10", "4"],
-          ["8 – 16/11", "2"],
-        ],
+        hang: FIFA_DAYS_2027,
       },
     },
     {

@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { TRAN_VIET_NAM } from "@/lib/asian-cup-2027";
 import { withLang, type Lang } from "@/lib/i18n";
+import { FIFA_DAYS_2027 } from "@/lib/lich-thi-dau-bong-da-2027";
 
 /**
  * Khối bài về tuyển Việt Nam cho hub /doi/vietnam (8/12). Hub trước chỉ có thẻ tin gắn nhãn `vietnam`,
@@ -64,6 +66,32 @@ export function BaiTuyenVietNam({ lang }: { lang: Lang }) {
         <Link href={withLang("/lich-thi-dau-asian-cup-2027", lang)} className="font-semibold text-brand hover:underline">Lịch Asian Cup 2027</Link>
         <span className="text-muted"> · </span>
         <Link href={withLang("/du-doan", lang)} className="font-semibold text-brand hover:underline">Dự đoán bóng đá hôm nay</Link>
+      </p>
+    </section>
+  );
+}
+
+/** Lịch 2027 của tuyển: chỉ ghi mốc đã công bố, ngày giờ từng trận chưa có thì nói chưa có. */
+export function LichTuyenVietNam({ lang }: { lang: Lang }) {
+  if (lang !== "vi") return null;
+  return (
+    <section className="mb-8 rounded-card border border-line bg-card p-5" aria-labelledby="lich-tuyen-viet-nam">
+      <h2 id="lich-tuyen-viet-nam" className="font-display text-lg font-bold">Lịch tuyển Việt Nam 2027</h2>
+      <h3 className="mt-4 text-sm font-bold text-muted">FIFA Days (các đợt đá quốc tế)</h3>
+      <p className="mt-2 text-sm leading-relaxed">
+        {`Theo lịch của FIFA cho đội tuyển nam, năm 2027 có ${FIFA_DAYS_2027.length} đợt: ${FIFA_DAYS_2027.map(([dot]) => dot).join(", ")}. Đối thủ của Việt Nam trong từng đợt chưa được ghi ở trang này.`}
+      </p>
+      <h3 className="mt-4 text-sm font-bold text-muted">Asian Cup 2027, bảng E</h3>
+      <p className="mt-2 text-sm leading-relaxed">
+        Giải dời sang 23/12/2027 – 21/1/2028, lịch mới còn chờ FIFA phê duyệt. Ngày giờ từng trận chưa công bố.
+      </p>
+      <ul className="mt-2 list-disc pl-5 text-sm">
+        {TRAN_VIET_NAM.map((t) => (
+          <li key={t.tran}>{t.tran}</li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm">
+        <Link href={withLang("/lich-thi-dau-bong-da-2027", lang)} className="font-semibold text-brand hover:underline">Lịch bóng đá 2027</Link>
       </p>
     </section>
   );
