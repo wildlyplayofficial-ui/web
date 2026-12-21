@@ -159,7 +159,7 @@ export const DU_LIEU: DuLieuTrang = {
     { ten: "US Soccer: Mỹ là đội thứ 20 giành vé (27/11/2026)", url: "https://www.ussoccer.com/stories/2026/11/uswnt-vs-el-salvador-match-recap-highlights-concacaf-w-championship" },
     { ten: "ESPN: đội thắng tứ kết Concacaf có vé trực tiếp (27/11/2026)", url: "https://www.espn.com/soccer/report/_/gameId/401870040" },
     { ten: "Concacaf: Canada giành vé sau trận thắng Panama (28/11/2026)", url: "https://concacaf.com/competitions/w-championship/news/canada-secures-spot-in-women-s-world-cup-2027" },
-    { ten: "AP/ABC News: Mexico giành vé sau trận thắng Haiti 4-2 (28/11/2026)", url: "https://abcnews.com/Sports/wireStory/ovalle-scores-mexico-earns-womens-world-cup-berth-138505444" },
+    { ten: "AP/WRAL: Mexico giành vé sau trận thắng Haiti 4-2 (28/11/2026)", url: "https://www.wral.com/news/ap/4a118-ovalle-scores-twice-and-mexico-earns-womens-world-cup-berth-with-4-2-qualifying-win-over-haiti/" },
     { ten: "Concacaf: cặp bán kết và play-in", url: "https://www.concacaf.com/competitions/w-championship/news/2026-concacaf-w-championship-semifinal-and-play-in-matchups-confirmed" },
     { ten: "FIFA: kết quả play-in Concacaf (2/12/2026)", url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027/articles/el-salvador-costa-rica-panama-haiti-play-ins-roundup" },
     { ten: "Concacaf: Haiti thắng Panama ở play-in", url: "https://www.concacaf.com/competitions/w-championship/news/haiti-secures-win-against-panama-in-w-championship-play-in" },
