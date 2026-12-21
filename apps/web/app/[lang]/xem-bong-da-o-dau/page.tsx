@@ -139,7 +139,9 @@ export default async function XemBongDaODau({ params }: Props) {
             của các giải và đội lớn, và giờ đá đã đổi sang giờ Việt Nam. Trận châu Âu đá buổi tối bên đó
             thường rơi vào khuya hoặc rạng sáng ở mình, nên nhìn đúng giờ Việt Nam sẽ đỡ lỡ trận.
           </p>
-          <p>Danh sách tự cập nhật khi có bài mới. Bấm vào tên bài để xem chi tiết từng giải.</p>
+          {xem.length + lich.length + gio.length > 0 && (
+            <p>Danh sách tự cập nhật khi có bài mới. Bấm vào tên bài để xem chi tiết từng giải.</p>
+          )}
         </div>
       </section>
 
@@ -174,10 +176,6 @@ export default async function XemBongDaODau({ params }: Props) {
       <DanhSach id="xem-o-dau" ten="Xem ở đâu" muc={xem} lang={lang} />
       <DanhSach id="lich-ca-mua" ten="Lịch thi đấu cả mùa" muc={lich} lang={lang} />
       <DanhSach id="da-may-gio" ten="Đá mấy giờ (giờ Việt Nam)" muc={gio} lang={lang} />
-
-      {xem.length + lich.length + gio.length === 0 && (
-        <p className="pb-10 text-muted">Chưa có bài nào. Ghé lại sau nhé.</p>
-      )}
 
       <div className="pb-10">
         <KhoiLinkDuDoan chu={DUONG} lang={lang} />
