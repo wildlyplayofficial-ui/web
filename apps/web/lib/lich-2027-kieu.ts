@@ -10,6 +10,8 @@ export interface KhoiNoiDung {
 export interface DuLieuTrang {
   duong: string;
   h1: string;
+  /** Tựa <title> ngắn khi h1 quá dài cho kết quả tìm kiếm. */
+  tua?: string;
   moTa: string;
   /** Dòng phụ trên ảnh chia sẻ. */
   ogPhu: string;

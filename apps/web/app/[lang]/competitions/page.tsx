@@ -19,14 +19,20 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = resolveLang((await params).lang);
   const dict = getDict(lang);
+  // 28/11: tựa "Bảng xếp hạng" + mô tả 49 ký tự quá ngắn trên kết quả Google.
+  const title = lang === "vi" ? "Bảng xếp hạng, lịch thi đấu các giải bóng đá" : dict.standings.title;
+  const description =
+    lang === "vi"
+      ? "Bảng xếp hạng, lịch thi đấu và phong độ 5 trận gần nhất của từng giải bóng đá, cập nhật mỗi giờ. Kèm đường dẫn tới trang dự đoán tỷ số theo giải."
+      : dict.standings.subtitle;
   return {
-    title: dict.standings.title,
-    description: dict.standings.subtitle,
+    title,
+    description,
     openGraph: {
       locale: "vi_VN",
-      title: `${dict.standings.title} | banhbong.net`,
-      description: dict.standings.subtitle,
-      images: [{ url: `/api/og/editorial?title=Competitions&subtitle=Standings%2C%20fixtures%2C%20and%20predictions%20by%20league&v=${OG_VERSION}`, width: 1200, height: 630 }],
+      title: `${title} | banhbong.net`,
+      description,
+      images: [{ url: `/api/og/editorial?title=${encodeURIComponent("Các Giải Đấu")}&subtitle=${encodeURIComponent("Bảng xếp hạng, lịch thi đấu và dự đoán theo giải")}&v=${OG_VERSION}`, width: 1200, height: 630 }],
     },
     alternates: buildAlternates("/competitions", lang),
     // 7/12: mục lục ~380 chữ chỉ trích BXH từng giải → noindex,follow + rút khỏi sitemap (hub /competitions/{slug} vẫn index).
@@ -45,7 +51,7 @@ const DEFAULT_COLORS = { border: "border-line", bg: "bg-card", text: "text-muted
 export default async function CompetitionsHub({ params }: Props) {
   const lang = resolveLang((await params).lang);
   const dict = getDict(lang);
-  const competitions = await getStandingsCompetitions().catch(() => []);
+  const competitions = await getStandingsCompetitions();
   const active = competitions.filter((c) => c.status === "active" && c.slug);
   // 16/11: trang chỉ còn ~62 chữ. Mỗi giải thêm 1 dòng đội đầu bảng (số thật từ BXH, đã đệm 1 giờ);
   // lỗi hoặc bảng rỗng → không hiện gì.
@@ -57,8 +63,11 @@ export default async function CompetitionsHub({ params }: Props) {
     const d = lang === "vi" ? hubCuaGiai(slug)?.data : null;
     const vua = d?.top.ban[0];
     if (!d || !vua || !d.vongXong) return null;
+    const ghiBan = `Sau vòng ${d.vongXong}, ${vua.ten} (${vua.doi}) ghi nhiều bàn nhất với ${vua.gt} bàn`;
+    // Số cũ: danh sách vắng mặt không còn đúng cho vòng tới nên không nhắc.
+    if (d.ngayChot) return `${ghiBan}.`;
     const vang = d.vang.reduce((n, x) => n + x.ds.length, 0);
-    return `Sau vòng ${d.vongXong}, ${vua.ten} (${vua.doi}) ghi nhiều bàn nhất với ${vua.gt} bàn; ${vang} cầu thủ có thể vắng mặt.`;
+    return `${ghiBan}; ${vang} cầu thủ có thể vắng mặt.`;
   };
 
   return (

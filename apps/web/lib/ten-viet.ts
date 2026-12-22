@@ -55,7 +55,10 @@ const GIAI: Record<string, string> = {
   "Africa Cup Of Nations": "Cúp châu Phi (CAN)",
 };
 
-export const tenDoiViet = (ten: string) => DOI_TUYEN[ten] ?? ten;
+/** CLB mà nguồn dữ liệu ghi khác tên người đọc tìm. */
+const CLB: Record<string, string> = { Brestois: "Brest", Paris: "Paris FC" };
+
+export const tenDoiViet = (ten: string) => DOI_TUYEN[ten] ?? CLB[ten] ?? ten;
 export const tenGiaiViet = (ten: string) => GIAI[ten] ?? ten;
 const GIAI_GOC = Object.fromEntries(Object.entries(GIAI).map(([goc, viet]) => [viet, goc]));
 /** Tên giải gốc (tiếng Anh) từ tên Việt; tên chưa có trong bảng thì trả lại nguyên. */

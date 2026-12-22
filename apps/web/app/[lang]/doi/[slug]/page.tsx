@@ -6,7 +6,9 @@ import { buildAlternates, PUBLIC_LANGS, resolveLang, withLang, type Lang } from 
 import { getNewsByTeam, getHeadline, type NewsItem } from "@/lib/news";
 import { getAnalysisByTeam } from "@/lib/analysis-articles";
 import type { AnalysisArticle } from "@/lib/types";
-import { getTeamHub, TEAM_HUBS } from "@/lib/teams";
+import { baiDungDoi, getTeamHub, TEAM_HUBS } from "@/lib/teams";
+import { BaiTuyenVietNam, LichTuyenVietNam } from "@/components/bai-tuyen-viet-nam";
+import { demBaiHub } from "@/lib/hub-doi";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { locales } from "@/lib/format";
 import { doiDuocIndex } from "@/lib/chi-muc";
@@ -15,10 +17,6 @@ import { DuDoanVietNam } from "@/components/du-doan-viet-nam";
 /* eslint-disable @next/next/no-img-element */
 
 export const revalidate = 3600;
-
-/** Đủ bài mới cho Google index — dưới ngưỡng thì noindex để tránh "trang mỏng" dìm
- *  cả site (Jane 21/8). Tự bật index khi 1 đội tích đủ bài, không cần sửa tay. */
-const MIN_INDEX = 12;
 
 export function generateStaticParams() {
   // Chỉ dựng bản tiếng Việt. /en /th /es đã 301 về VI từ 23/8 nên 3 bản kia là
@@ -67,6 +65,13 @@ const LABELS: Record<
   },
 };
 
+/** 20/12: "Tin & Nhận định Việt Nam" không nói đây là trang đội tuyển, không có chữ "lịch" — hub VN có tựa riêng. */
+const TUYEN_VN = {
+  tua: "Đội tuyển Việt Nam: lịch 2027, đối đầu, nhận định",
+  h1: "Đội tuyển Việt Nam: lịch thi đấu, đối đầu, nhận định",
+  moTa: "Lịch tuyển Việt Nam 2027: FIFA Days, bảng E Asian Cup với Hàn Quốc, UAE, Yemen. Kèm lịch sử đối đầu, thành tích và nhận định trước trận.",
+};
+
 function fmtDate(iso: string | null, lang: Lang): string {
   if (!iso) return "";
   return new Intl.DateTimeFormat(locales[lang], {
@@ -84,18 +89,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!team) return {};
   const L = LABELS[lang];
   // Noindex khi chưa đủ bài (tránh trang mỏng dìm site) — tự bật index khi đủ.
-  const [news, analysis] = await Promise.all([getNewsByTeam(slug, MIN_INDEX), getAnalysisByTeam(slug, MIN_INDEX)]);
-  const dense = news.length + analysis.length >= MIN_INDEX;
+  const { du: dense } = await demBaiHub(team, lang);
+  const tua = slug === "vietnam" ? TUYEN_VN.tua : L.about(team.name);
+  const moTa = slug === "vietnam" ? TUYEN_VN.moTa : L.sub(team.name);
   return {
-    title: L.about(team.name),
-    description: L.sub(team.name),
+    title: tua,
+    description: moTa,
     alternates: buildAlternates(`/doi/${slug}`, lang),
     // 14/11: hub CLB chỉ là danh sách link (mỏng) → noindex; chỉ hub trong doiDuocIndex còn index.
     robots: { index: dense && doiDuocIndex(slug), follow: true },
     openGraph: {
       locale: "vi_VN",
-      title: `${L.about(team.name)} | banhbong.net`,
-      description: L.sub(team.name),
+      title: `${tua} | banhbong.net`,
+      description: moTa,
       images: team.crest ? [{ url: team.crest }] : undefined,
     },
   };
@@ -130,7 +136,9 @@ export default async function TeamHub({ params }: Props) {
         img: a.hero_image ?? `/api/og/analysis/${a.slug}?locale=${lang}&v=${OG_VERSION}`,
       }),
     ),
-  ].sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""));
+  ]
+    .filter((r) => baiDungDoi(team, r.title))
+    .sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""));
 
   return (
     <>
@@ -146,15 +154,18 @@ export default async function TeamHub({ params }: Props) {
             <img src={team.crest} alt="" width={64} height={64} className="h-16 w-16 shrink-0 object-contain" />
           )}
           <div>
-            <h1 className="font-display text-2xl font-bold sm:text-3xl">{L.about(team.name)}</h1>
-            <p className="mt-1 text-sm text-muted">{L.sub(team.name)}</p>
+            <h1 className="font-display text-2xl font-bold sm:text-3xl">{slug === "vietnam" ? TUYEN_VN.h1 : L.about(team.name)}</h1>
+            <p className="mt-1 text-sm text-muted">{slug === "vietnam" ? TUYEN_VN.moTa : L.sub(team.name)}</p>
           </div>
         </header>
 
         {slug === "vietnam" && <DuDoanVietNam lang={lang} />}
+        {slug === "vietnam" && <LichTuyenVietNam lang={lang} />}
+        {slug === "vietnam" && <BaiTuyenVietNam lang={lang} />}
 
+        {/* Hub VN đã có lịch + hồ sơ ở trên: không có tin thì thôi, không báo "Chưa có bài". */}
         {rows.length === 0 ? (
-          <p className="py-10 text-muted">{L.empty}</p>
+          slug !== "vietnam" && <p className="py-10 text-muted">{L.empty}</p>
         ) : (
           <div className="grid gap-4 pb-10 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((r) => (

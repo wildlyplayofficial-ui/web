@@ -6,6 +6,8 @@ import { getAllAnalysisArticleSlugs } from "@/lib/analysis-articles";
 import { laBlogLichCaMua, laTrangLichCaMua } from "@/lib/chi-muc";
 import { resolveLang, withLang, type Lang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
+import { BangKenhGiai } from "@/components/bang-kenh-giai";
 
 /**
  * Hub /xem-bong-da-o-dau (16/11/2026). GSC: nhóm "xem … ở đâu / lịch cả mùa / đá mấy giờ" là nhóm
@@ -18,8 +20,9 @@ export const revalidate = 3600;
 
 const DUONG = "/xem-bong-da-o-dau";
 const TIEU_DE = "Xem bóng đá ở đâu: kênh chiếu & lịch thi đấu các giải 2026-27";
+const TUA = "Xem bóng đá ở đâu, kênh chiếu, lịch 2026-27";
 const MO_TA =
-  "Gom đủ bài xem bóng đá ở đâu, lịch thi đấu cả mùa và giờ đá theo giờ Việt Nam của Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Cúp C1, V-League và các giải khác.";
+  "Xem bóng đá ở đâu: kênh chiếu, lịch cả mùa, giờ Việt Nam của Ngoại hạng Anh, La Liga, Serie A, Bundesliga, Ligue 1, Cúp C1 và V-League.";
 
 type Bai = { slug: string; title: string };
 type Muc = { href: string; ten: string; slug: string };
@@ -51,17 +54,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = withLang(DUONG, lang);
   const og = `/api/og/editorial?title=${encodeURIComponent("Xem bóng đá ở đâu")}&subtitle=${encodeURIComponent("Kênh chiếu & lịch thi đấu 2026-27")}&v=${OG_VERSION}`;
   return {
-    title: TIEU_DE,
+    title: TUA,
     description: MO_TA,
     alternates: { canonical },
     openGraph: {
       locale: "vi_VN",
-      title: `${TIEU_DE} | banhbong.net`,
+      title: `${TUA} | banhbong.net`,
       description: MO_TA,
       url: canonical,
       images: [{ url: og, width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title: `${TIEU_DE} | banhbong.net`, description: MO_TA },
+    twitter: { card: "summary_large_image", title: `${TUA} | banhbong.net`, description: MO_TA },
   };
 }
 
@@ -136,9 +139,13 @@ export default async function XemBongDaODau({ params }: Props) {
             của các giải và đội lớn, và giờ đá đã đổi sang giờ Việt Nam. Trận châu Âu đá buổi tối bên đó
             thường rơi vào khuya hoặc rạng sáng ở mình, nên nhìn đúng giờ Việt Nam sẽ đỡ lỡ trận.
           </p>
-          <p>Danh sách tự cập nhật khi có bài mới. Bấm vào tên bài để xem chi tiết từng giải.</p>
+          {xem.length + lich.length + gio.length > 0 && (
+            <p>Danh sách tự cập nhật khi có bài mới. Bấm vào tên bài để xem chi tiết từng giải.</p>
+          )}
         </div>
       </section>
+
+      <BangKenhGiai />
 
       {bang.length > 0 && (
         <section aria-labelledby="theo-giai" className="pb-8">
@@ -170,9 +177,9 @@ export default async function XemBongDaODau({ params }: Props) {
       <DanhSach id="lich-ca-mua" ten="Lịch thi đấu cả mùa" muc={lich} lang={lang} />
       <DanhSach id="da-may-gio" ten="Đá mấy giờ (giờ Việt Nam)" muc={gio} lang={lang} />
 
-      {xem.length + lich.length + gio.length === 0 && (
-        <p className="pb-10 text-muted">Chưa có bài nào. Ghé lại sau nhé.</p>
-      )}
+      <div className="pb-10">
+        <KhoiLinkDuDoan chu={DUONG} lang={lang} />
+      </div>
     </div>
   );
 }

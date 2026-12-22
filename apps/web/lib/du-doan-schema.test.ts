@@ -98,6 +98,10 @@ describe("cauHoiDuDoan — FAQ chỉ có số thật", () => {
     expect(ds.some((c) => c.hoi.startsWith("Dự đoán đúng"))).toBe(false);
     expect(ds.find((c) => c.hoi.startsWith("Trận sắp tới"))?.dap).toContain("Việt Nam thắng 2-1");
   });
+  it("hết trận sắp đá thì không ghi '0 trận sắp đá'", () => {
+    const ds = cauHoiDuDoan([{ ...HANG, sapDa: false }]);
+    expect(ds[0].dap).toBe("1 trận có tỷ số chốt trước giờ bóng lăn.");
+  });
   it("sau trận: không có câu thành tích đúng/sai", () => {
     const ds = cauHoiDuDoan([{ ...HANG, sapDa: false, that: [2, 1], dung: true, dungTySo: false }]);
     expect(ds.some((c) => c.hoi.startsWith("Dự đoán đúng"))).toBe(false);

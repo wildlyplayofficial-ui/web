@@ -11,6 +11,6 @@ describe("tenGiaiViet — 5 giải lớn từ tệp PredictZ vòng kế", () => 
 
   it("tên Việt khớp được kênh phát sóng (dòng kênh từng ẩn ở trận Bundesliga/Ligue 1/Serie A)", () => {
     expect(["Germany Bundesliga", "France Ligue 1", "Italy Serie A"].map((g) => kenhTheoTenViet(tenGiaiViet(g))?.kenh))
-      .toEqual(["TV360", "VTVcab", "VTVcab"]);
+      .toEqual(["TV360", "VTVcab", "MyTV"]);
   });
 });

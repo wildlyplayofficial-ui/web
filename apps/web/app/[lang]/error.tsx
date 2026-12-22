@@ -29,8 +29,8 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
         >
           Thử lại
         </button>
-        <a href="/news" className="text-sm font-semibold text-brand hover:underline">
-          Xem tin mới nhất
+        <a href="/du-doan" className="text-sm font-semibold text-brand hover:underline">
+          Xem dự đoán bóng đá
         </a>
       </div>
     </main>

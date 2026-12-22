@@ -21,3 +21,14 @@ const BY_SLUG: Record<string, TeamHub> = Object.fromEntries(TEAM_HUBS.map((t) =>
 export function getTeamHub(slug: string): TeamHub | null {
   return BY_SLUG[slug] ?? null;
 }
+
+/**
+ * Hub đội tuyển: nhãn `vietnam` trên bài bị gắn nhầm vào mọi bài có "giờ Việt Nam" / "xem ở đâu tại Việt Nam"
+ * (8/12: 54/56 thẻ trên /doi/vietnam là tin Ngoại hạng Anh, lịch La Liga…). Chỉ giữ bài mà tựa nhắc tên đội
+ * ngoài các cụm chỉ giờ/nơi xem. Hub CLB giữ nguyên.
+ */
+export function baiDungDoi(team: TeamHub, title: string): boolean {
+  if (team.kind !== "nation") return true;
+  const boCum = title.replace(new RegExp(`(giờ|ở|tại)\\s+${team.name}`, "gi"), "");
+  return boCum.toLowerCase().includes(team.name.toLowerCase());
+}

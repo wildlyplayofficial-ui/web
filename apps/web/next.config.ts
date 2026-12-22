@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
       // hỏng thì cũng không còn đường nào render ra được trang ngoại ngữ.
       { source: "/:lang(vi)/daily-line", destination: "/:lang/goalline" },
       { source: "/:lang(vi)/daily-line/:path*", destination: "/:lang/goalline/:path*" },
+      // 9/12/2026: đường không tiền tố → /vi/... (trước đây proxy.ts làm việc này trên MỌI
+      // lượt xem, kể cả trang đã đệm sẵn → mỗi lượt bot là một lần chạy hàm, Vercel khoá vì
+      // fluidCpuDuration). Rewrite ở đây do tầng định tuyến xử, không chạy hàm.
+      // Luật afterFiles: tệp public/ và route tĩnh (api, admin, tma, sitemap...) được phục vụ trước.
+      { source: "/", destination: "/vi" },
+      {
+        source: "/:path((?!vi/|vi$|api/|api$|admin/|admin$|tma/|tma$|_next/|sitemap|news-sitemap|robots\\.txt|manifest|favicon).+)",
+        destination: "/vi/:path",
+      },
     ];
   },
   async redirects() {
@@ -160,6 +169,9 @@ const nextConfig: NextConfig = {
       // bắt trước và trả thẳng đích cuối, cái này chỉ còn lo phần đuôi chưa ai nhận.
       { source: "/:lang(en|th|es)", destination: "/", statusCode: 301 },
       { source: "/:lang(en|th|es)/:path*", destination: "/:path*", statusCode: 301 },
+      // /vi là bản trùng của đường không tiền tố (9/12/2026 dời từ proxy.ts về đây).
+      { source: "/vi", destination: "/", statusCode: 301 },
+      { source: "/vi/:path*", destination: "/:path*", statusCode: 301 },
       // RSS feed redirect — must come before the catch-all /news/:slug* below
       { source: "/news/rss.xml", destination: "/api/analysis/rss", statusCode: 301 },
       // /news mở lại thành mục riêng (Peter 8/8) — bỏ 4 dòng 301 catch-all cũ.

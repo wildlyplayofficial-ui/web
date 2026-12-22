@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAdminSession, logoutAction } from "@/lib/admin-auth";
+import { NOINDEX_FOLLOW } from "@/lib/chi-muc";
+
+// Trang quản trị (kể cả trang đăng nhập) không có gì cho Google.
+export const metadata: Metadata = { robots: NOINDEX_FOLLOW };
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard" },

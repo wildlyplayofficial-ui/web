@@ -6,6 +6,7 @@ import { KeoSeoContent } from "@/components/keo-seo-content";
 import { locales } from "@/lib/format";
 import { resolveLang, withLang, type Lang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 
 /**
  * Trang Kèo (Nick 23/8) — kèo Bet365 hiện tại + kèo đã chạy thế nào từ lúc mở
@@ -125,6 +126,10 @@ export default async function OddsBoardPage({ params }: Props) {
           <KeoSeoContent lang={lang} />
         </>
       )}
+
+      <div className="pb-10">
+        <KhoiLinkDuDoan chu="/keo" lang={lang} />
+      </div>
     </div>
   );
 }

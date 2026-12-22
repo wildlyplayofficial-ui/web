@@ -11,6 +11,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPost } from "@/lib/data";
 import { blogDuocIndex, NOINDEX_FOLLOW } from "@/lib/chi-muc";
+import { DINH_CHINH_BLOG } from "@/lib/blog-dinh-chinh";
 import { trichCauHoiNhanh } from "@/lib/faq-from-markdown";
 import { locales } from "@/lib/format";
 import { buildFAQPage } from "@/lib/jsonld";
@@ -130,6 +131,8 @@ export default async function GuidePage({ params }: Props) {
   // Schema built from DB field names only — no user-generated HTML. < escaped to prevent injection.
   const schema = JSON.stringify(buildArticleSchema(post, slug, lang)).replace(/</g, "\\u003c");
 
+  const dinhChinh = DINH_CHINH_BLOG[slug];
+
   // FAQPage rút từ mục "## Câu hỏi nhanh" trong thân bài. Từ 8/2023 Google chỉ
   // hiện FAQ rich result cho site nhà nước và y tế, nên cái này KHÔNG ra ô FAQ
   // trên trang kết quả — nó để AI/LLM trích lại câu trả lời. Chữ lấy từ DB nên
@@ -166,6 +169,15 @@ export default async function GuidePage({ params }: Props) {
       </header>
 
       <hr className="my-6 border-line" />
+
+      {dinhChinh && (
+        <aside className="rounded-card border border-brand/50 bg-card p-4 text-[15px] leading-relaxed text-ink">
+          <p>{dinhChinh.chu}</p>
+          <Link href={withLang(dinhChinh.href, lang)} className="mt-1 inline-block font-semibold text-brand hover:underline">
+            {dinhChinh.nhanLink} &rarr;
+          </Link>
+        </aside>
+      )}
 
       <div className="prose-md mt-8">
         <ReactMarkdown

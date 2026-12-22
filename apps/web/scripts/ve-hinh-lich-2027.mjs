@@ -27,7 +27,7 @@ const OUT = join(WEB, "public", "lich-2027");
 async function napDuLieu() {
   const tmp = mkdtempSync(join(tmpdir(), "lich2027-"));
   const lib = join(WEB, "lib");
-  for (const f of readdirSync(lib).filter((n) => /2027\.ts$/.test(n) || n === "lich-2027-kieu.ts")) {
+  for (const f of readdirSync(lib).filter((n) => /2027(-lich)?\.ts$/.test(n) || n === "lich-2027-kieu.ts")) {
     const js = ts.transpileModule(readFileSync(join(lib, f), "utf8"), {
       compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
     }).outputText.replace(/from "@\/lib\/([^"]+)"/g, 'from "./$1.mjs"');
@@ -97,7 +97,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 function html(h, fontDir, markUrl) {
   const nCot = Math.max(...h.hang.map((r) => r.length));
-  const co = nCot === 3 ? 26 : h.hang.length > 5 ? 29 : 31;
+  const co = nCot === 3 ? (h.hang.length > 6 ? 23 : 26) : h.hang.length > 5 ? 29 : 31;
   const rows = h.hang
     .map(
       (r) =>
