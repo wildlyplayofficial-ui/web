@@ -158,5 +158,20 @@
 {"ngay":"2026-12-07","giai":"Portugal Primeira Liga","nha":"Alverca","khach":"Moreirense","du":"Draw 1-1","tx":"Under 2.5","btts":"Có","kq":[4,2]},
 {"ngay":"2026-12-07","giai":"Bolivia Primera Division","nha":"Blooming","khach":"Real Potosi","du":"Away 0-1","tx":"Under 2.5","btts":"Không","kq":[0,2]},
 {"ngay":"2026-12-07","giai":"Bolivia Primera Division","nha":"Independiente Petrolero","khach":"The Strongest","du":"Draw 1-1","tx":"Under 2.5","btts":"Có","kq":[3,5]},
-{"ngay":"2026-12-07","giai":"Bolivia Primera Division","nha":"Nacional Potosi","khach":"San Antonio Bulo Bulo","du":"Home 2-0","tx":"Under 2.5","btts":"Không","kq":[3,0]}
+{"ngay":"2026-12-07","giai":"Bolivia Primera Division","nha":"Nacional Potosi","khach":"San Antonio Bulo Bulo","du":"Home 2-0","tx":"Under 2.5","btts":"Không","kq":[3,0]},
+{"ngay":"2026-12-24","giai":"Indonesia Liga 1","nha":"Borneo Samarinda","khach":"Arema Malang","du":"Home 2-0","tx":"Under 2.5","btts":"Không","kq":[4,0]},
+{"ngay":"2026-12-24","giai":"Thailand League 1","nha":"Pattani","khach":"Chonburi","du":"Away 0-1","tx":"Under 2.5","btts":"Không","kq":[1,1]},
+{"ngay":"2026-12-24","giai":"Iran Pro League","nha":"Fajr Sepasi","khach":"Shams Azar Qazvin","du":"Home 1-0","tx":"Under 2.5","btts":"Không","kq":[1,1]},
+{"ngay":"2026-12-24","giai":"Iran Pro League","nha":"Zob Ahan Esfahan","khach":"Kheybar Khorramabad","du":"Draw 1-1","tx":"Under 2.5","btts":"Có","kq":[1,2]},
+{"ngay":"2026-12-24","giai":"Thailand League 1","nha":"Lamphun Warrior","khach":"Ratchaburi","du":"Away 1-2","tx":"Over 2.5","btts":"Có","kq":[2,3]},
+{"ngay":"2026-12-24","giai":"United Arab Emirates Pro League","nha":"Al Nas","khach":"Al Khaleej Khor Fakkan","du":"Draw 2-2","tx":"Over 2.5","btts":"Có","kq":[3,1]},
+{"ngay":"2026-12-24","giai":"Iran Pro League","nha":"Paykan","khach":"Sepahan","du":"Away 0-3","tx":"Over 2.5","btts":"Không","kq":[0,0]},
+{"ngay":"2026-12-24","giai":"Jordan Pro League","nha":"Al Jazeera Jordan","khach":"Al Arabi Jordan","du":"Draw 3-3","tx":"Over 2.5","btts":"Có","kq":[0,1]},
+{"ngay":"2026-12-24","giai":"Egypt Premier League","nha":"Al Ittihad","khach":"ZED FC","du":"Draw 1-1","tx":"Under 2.5","btts":"Có","kq":[2,0]},
+{"ngay":"2026-12-24","giai":"United Arab Emirates Pro League","nha":"Al Sharjah","khach":"Al Ain","du":"Draw 0-0","tx":"Under 2.5","btts":"Không","kq":[1,2]},
+{"ngay":"2026-12-24","giai":"Albania Kategoria Superiore","nha":"Dinamo Tirana","khach":"KF Tirana","du":"Home 3-0","tx":"Over 2.5","btts":"Không","kq":[1,0]},
+{"ngay":"2026-12-24","giai":"Albania Kategoria Superiore","nha":"Teuta Durres","khach":"Egnatia Rrogozhine","du":"Draw 2-2","tx":"Over 2.5","btts":"Có","kq":[3,0]},
+{"ngay":"2026-12-24","giai":"Egypt Premier League","nha":"Petrojet","khach":"Future","du":"Draw 0-0","tx":"Under 2.5","btts":"Không","kq":[0,1]},
+{"ngay":"2026-12-24","giai":"Morocco Botola Pro","nha":"Raja Casablanca","khach":"Wydad Casablanca","du":"Home 3-2","tx":"Over 2.5","btts":"Có","kq":[3,2]},
+{"ngay":"2026-12-24","giai":"Tanzania Premier League","nha":"Dodoma","khach":"Young Africans","du":"Away 0-3","tx":"Over 2.5","btts":"Không","kq":[0,5]}
 ]
