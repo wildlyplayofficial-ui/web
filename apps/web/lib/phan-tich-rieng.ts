@@ -60,16 +60,16 @@ const NGOAI_HANG_ANH: PhanTichRieng = {
 };
 
 const LA_LIGA: PhanTichRieng = {
-  tieuDe: "Nhận định La Liga sau vòng 18: Barcelona hơn Real Madrid 8 điểm, Málaga chưa thắng trận nào",
+  tieuDe: "Nhận định La Liga sau vòng 17: Barcelona hơn Real Madrid 8 điểm, Málaga chưa thắng trận nào",
   capNhat: "26/12/2026",
   capNhatIso: "2026-12-26",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 18,
+  sauVong: 17,
   doan: [
     {
       tieuDe: "Cuộc đua vô địch: Barcelona thắng 17 trong 18 trận",
       noiDung: [
-        "Barcelona dẫn đầu với 51 điểm sau 18 trận (17 thắng, 1 thua), ghi 71 bàn và thủng 18. Real Madrid đứng thứ 2 với 43 điểm, Atlético Madrid thứ 3 với 38 điểm. Barcelona thắng cả 5 trận gần nhất, ghi 20 bàn và chỉ thủng 3, hiệu số xG trừ xGA +2,26 mỗi trận cũng cao nhất giải.",
+        "Barcelona dẫn đầu với 51 điểm sau 18 trận (17 thắng, 1 thua), ghi 71 bàn và thủng 18. Barcelona, Real Madrid, Atlético Madrid và Real Sociedad đã đá 18 trận, các đội còn lại mới 17. Real Madrid đứng thứ 2 với 43 điểm, Atlético Madrid thứ 3 với 38 điểm. Barcelona thắng cả 5 trận gần nhất, ghi 20 bàn và chỉ thủng 3, hiệu số xG trừ xGA +2,26 mỗi trận cũng cao nhất giải.",
         "Raphinha dẫn đầu danh sách ghi bàn với 24 bàn (xG 17,80). Kylian Mbappé có 17 bàn nhưng xG của anh là 19,20, cao nhất La Liga. Lamine Yamal có 12 bàn và 11 kiến tạo.",
       ],
     },
