@@ -79,78 +79,58 @@ const NGOAI_HANG_ANH: PhanTichRieng = {
 };
 
 const LA_LIGA: PhanTichRieng = {
-  tieuDe: "Nhận định La Liga sau vòng 12: Barcelona hơn Real Madrid 3 điểm, đáy bảng có Málaga chưa thắng trận nào",
-  capNhat: "19/11/2026",
-  capNhatIso: "2026-11-19",
+  tieuDe: "Nhận định La Liga sau vòng 18: Barcelona hơn Real Madrid 8 điểm, Málaga chưa thắng trận nào",
+  capNhat: "26/12/2026",
+  capNhatIso: "2026-12-26",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 12,
+  sauVong: 18,
   doan: [
     {
-      tieuDe: "Cuộc đua vô địch: Barcelona hơn Real Madrid 3 điểm",
+      tieuDe: "Cuộc đua vô địch: Barcelona thắng 17 trong 18 trận",
       noiDung: [
-        "Barcelona dẫn đầu với 33 điểm, thắng 11 trận và thua 1. Họ ghi 48 bàn, nhiều nhất giải, thủng 13 bàn, hiệu số +35. Bình quân Barcelona ghi 4,00 bàn mỗi trận trong khi xG chỉ là 3,30, và hiệu số xG trừ xGA +2,19 mỗi trận cũng cao nhất La Liga. Năm trận gần nhất họ thắng bốn, thua một, ghi 17 bàn và thủng 6.",
-        "Real Madrid có 30 điểm, thắng 10, thua 2, và đang có phong độ tốt nhất giải: 5 trận gần nhất đều thắng, ghi 13 bàn, thủng 2. Atlético Madrid đứng thứ 3 với 28 điểm, thủng 10 bàn và giữ sạch lưới 6 trong 12 trận, nhiều nhất giải. Tuy vậy hiệu số xG của Atlético chỉ là +0,48, xếp thứ 4, thấp hơn nhiều so với hai đội đứng trên. Về cầu thủ, Raphinha dẫn đầu danh sách ghi bàn với 15 bàn (xG 11,20), Mbappé có 13 bàn (xG 14,60), Lamine Yamal có 10 bàn và 8 kiến tạo.",
+        "Barcelona dẫn đầu với 51 điểm sau 18 trận (17 thắng, 1 thua), ghi 71 bàn và thủng 18. Real Madrid đứng thứ 2 với 43 điểm, Atlético Madrid thứ 3 với 38 điểm. Barcelona thắng cả 5 trận gần nhất, ghi 20 bàn và chỉ thủng 3, hiệu số xG trừ xGA +2,26 mỗi trận cũng cao nhất giải.",
+        "Raphinha dẫn đầu danh sách ghi bàn với 24 bàn (xG 17,80). Kylian Mbappé có 17 bàn nhưng xG của anh là 19,20, cao nhất La Liga. Lamine Yamal có 12 bàn và 11 kiến tạo.",
       ],
     },
     {
-      tieuDe: "Top 4: Betis hơn Real Sociedad 4 điểm",
+      tieuDe: "Top 4: Betis giữ hạng 4, Villarreal đang lên",
       noiDung: [
-        "Real Betis đứng thứ 4 với 26 điểm (8 thắng, 2 hòa, 2 thua), hơn Real Sociedad 4 điểm và hơn Sevilla 8 điểm. Trang này tô vùng Champions League cho bốn hạng đầu, nên khoảng cách giữa hạng 4 và hạng 5 là điều đáng theo dõi. Betis thủng 15 bàn, nhưng thủ môn Álvaro Vallés có 48 pha cứu thua, nhiều nhất giải. xGA của họ là 1,73 mỗi trận, còn bàn thua thật chỉ 1,25, tức là hàng thủ đang được thủ môn gánh bớt. Real Sociedad thắng 4 trong 5 trận gần nhất và ghi 12 bàn.",
-        "Villarreal là trường hợp lệch nhất bảng. Họ xếp thứ 3 về hiệu số xG (+0,95) nhưng chỉ đứng thứ 8 với 15 điểm, vì mỗi trận tạo ra xG 2,02 mà chỉ ghi 1,42 bàn. Athletic Club và Rayo Vallecano mới đá 11 trận, ít hơn các đội còn lại một trận, nên điểm số của hai đội này chưa so được ngang hàng.",
+        "Real Betis đứng thứ 4 với 31 điểm sau 17 trận, hơn Sevilla 2 điểm. Betis chỉ có 5 điểm trong 5 trận gần nhất, còn Villarreal (27 điểm, hạng 7) thắng 4 trong 5 trận và có hiệu số xG +0,63, thứ 3 giải. Sevilla và Athletic Club mỗi đội lấy 11 điểm trong giai đoạn này.",
       ],
     },
     {
-      tieuDe: "Cuộc chiến trụ hạng: Málaga bị bỏ lại, nhóm 12 điểm rất đông",
+      tieuDe: "Cuộc chiến trụ hạng: Málaga 5 điểm",
       noiDung: [
-        "Málaga đứng cuối với 5 điểm sau 12 trận, chưa thắng trận nào (5 hòa, 7 thua), ghi 9 bàn và thủng 23. Valencia hạng 19 có 9 điểm và chỉ ghi 8 bàn, 0,67 mỗi trận, thấp nhất giải cùng Getafe. Elche hạng 18 có 10 điểm, Levante hạng 17 có 11 điểm. Bốn đội Espanyol, Rayo Vallecano, Getafe và Osasuna cùng 12 điểm (Rayo mới đá 11 trận), cách Elche đúng 2 điểm.",
-        "Racing Santander xếp hạng 10 với 14 điểm, nhưng thủng 30 bàn, nhiều nhất giải, hiệu số -13 và xGA 2,23 mỗi trận, tệ nhất La Liga. Đội này sống nhờ hàng công: Yassir Zabiri có 9 bàn trong tổng 17 bàn của cả đội. Osasuna còn lệ thuộc hơn, Ante Budimir ghi 8 trong 12 bàn của đội. Deportivo Alavés đang đứng thứ 12 với 13 điểm nhưng chỉ có 2 điểm trong 5 trận gần nhất, ngang Málaga.",
-      ],
-    },
-    {
-      tieuDe: "Vòng 13 nên theo dõi gì",
-      anSau: "2026-11-23T06:00:00+07:00",
-      noiDung: [
-        "Trang hiện có 5 trận của vòng 13, lịch của Barcelona chưa lên. Athletic Club tiếp Espanyol lúc 3h ngày 21/11 (giờ Việt Nam), hạng 7 gặp hạng 13. Lúc 20h cùng ngày, Alavés tiếp Deportivo La Coruña. Deportivo đã hòa 6 trận, nhiều thứ hai giải. Rayo Vallecano tiếp Valencia lúc 22h15, trận giữa hạng 14 và hạng 19.",
-        "Sáng Chủ nhật 22/11, Sevilla gặp Real Betis lúc 0h30, hạng 6 gặp hạng 4. Cuối vòng là Real Madrid tiếp Celta Vigo lúc 3h. Celta hòa 7 trong 12 trận, nhiều nhất giải, và chỉ thủng 10 bàn, 0,83 mỗi trận, ngang Real Madrid và Atlético. Đây là phép thử cho chuỗi 5 trận thắng liên tiếp của Real.",
+        "Málaga đứng cuối với 5 điểm sau 17 trận, chưa thắng trận nào (5 hòa, 12 thua), thua cả 5 trận gần nhất và thủng 43 bàn. Elche (12 điểm) và Levante (13 điểm) cũng nằm trong ba vị trí cuối. Celta Vigo hạng 17 mới có 14 điểm, chỉ 1 điểm trong 5 trận gần nhất.",
       ],
     },
   ],
 };
 
 const SERIE_A: PhanTichRieng = {
-  tieuDe: "Nhận định Serie A sau vòng 11: Lazio, Inter và Roma sát nhau, cuối bảng chưa ngã ngũ",
-  capNhat: "19/11/2026",
-  capNhatIso: "2026-11-19",
+  tieuDe: "Nhận định Serie A sau vòng 16: Lazio bất bại, hơn Inter 5 điểm",
+  capNhat: "26/12/2026",
+  capNhatIso: "2026-12-26",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 11,
+  sauVong: 16,
   doan: [
     {
-      tieuDe: "Cuộc đua vô địch: ba đội trong vòng 2 điểm",
+      tieuDe: "Cuộc đua vô địch: Lazio chưa thua sau 16 trận",
       noiDung: [
-        "Lazio dẫn đầu với 29 điểm, thắng 9, hòa 2 và chưa thua trận nào. Inter có 28 điểm, Roma 27 điểm, và Roma cũng bất bại (8 thắng, 3 hòa). Lazio thủng 9 bàn, ít nhất giải, nhưng số liệu xG không đứng về họ. Hiệu số xG trừ xGA của Lazio chỉ +0,34, thứ 7 giải, và họ ghi 2,27 bàn mỗi trận trong khi xG là 1,58. Mức vượt 0,69 bàn mỗi trận là lớn nhất Serie A. Phần Thông số của trang đã lưu ý, số dương lớn như vậy thường không giữ được lâu.",
-        "Inter thì ngược lại: hiệu số xG +1,65 mỗi trận, cao nhất giải, và họ sút trúng đích 6,9 lần mỗi trận, nhiều nhất. Inter ghi 28 bàn, thủng 13, thua 1 trận. Roma ghi 31 bàn, nhiều nhất giải, thủng 10, giữ sạch lưới 6 trận và có phong độ tốt nhất 5 vòng gần đây (4 thắng, 1 hòa, 17 bàn). Donyell Malen có 8 bàn cho Roma, còn xG của anh là 9,70, cao nhất giải.",
+        "Lazio dẫn đầu với 42 điểm (13 thắng, 3 hòa) và mới thủng 15 bàn, chỉ kém Como (14 bàn). Inter đứng thứ 2 với 37 điểm và ghi 48 bàn, nhiều nhất giải. Milan thứ 3 với 35 điểm. Roma và Como cùng 33 điểm.",
+        "Số liệu xG chưa nghiêng về đội đầu bảng. Hiệu số xG trừ xGA của Lazio là +0,34 mỗi trận, thứ 6 giải, và họ ghi 2,50 bàn mỗi trận trong khi xG là 1,71. Inter đứng đầu chỉ số này với +1,41. Donyell Malen của Roma dẫn đầu danh sách ghi bàn với 14 bàn, hơn Gustavo Varela (Monza) 1 bàn.",
       ],
     },
     {
-      tieuDe: "Top 4: Milan, Como và Frosinone",
+      tieuDe: "Top 4: Roma hụt hơi",
       noiDung: [
-        "Milan đứng thứ 4 với 24 điểm, hơn Como 1 điểm và hơn Frosinone 4 điểm. Trang này tô vùng Champions League cho bốn hạng đầu. Como thắng 4 trong 5 trận gần nhất, và Anastasios Douvikas có 5 bàn. Frosinone hạng 6 ghi 24 bàn nhưng thủng 15, xGA 2,03 mỗi trận, tệ thứ hai giải. Hàng công của họ khá đều: Antonio Raimondo 8 bàn, còn Kvernadze, Ghedjemis và Schmid mỗi người 4 kiến tạo.",
-        "Juventus hạng 7 với 18 điểm có hàng thủ tốt nhất giải theo xGA (0,72 mỗi trận) và giữ sạch lưới 5 trận, nhưng chỉ ghi 15 bàn. Hiệu số xG +0,73, thứ 3 giải, chưa chuyển thành điểm. Napoli hạng 10 với 15 điểm, hiệu số xG +0,54 xếp thứ 4, nhưng 5 trận gần nhất chỉ có 5 điểm.",
+        "Roma thua 3 trận gần nhất liên tiếp và bị Como bắt kịp về điểm. Monza (hạng 12) lại thắng 4 trong 5 trận gần nhất. Juventus hạng 6 có 27 điểm, giữ sạch lưới 8 trong 16 trận, nhiều nhất giải.",
       ],
     },
     {
-      tieuDe: "Cuộc chiến trụ hạng: năm đội trong 4 điểm",
+      tieuDe: "Cuộc chiến trụ hạng: bốn đội cách nhau 1 điểm",
       noiDung: [
-        "Udinese đứng cuối với 5 điểm (1 thắng, 2 hòa, 8 thua) và thủng 25 bàn. Venezia hạng 19 có 6 điểm, chỉ ghi 8 bàn, 0,73 mỗi trận, thấp nhất giải, và tịt ngòi 6 trong 11 trận. Monza hạng 18 có 7 điểm, thủng 25 bàn dù Gustavo Varela là vua phá lưới Serie A với 9 bàn.",
-        "Sassuolo (hạng 17, 8 điểm) thua cả 5 trận gần nhất và thủng 29 bàn, nhiều nhất giải, tức 2,64 mỗi trận. Parma cũng 8 điểm, với hiệu số xG -1,11, tệ nhất giải. Fiorentina hạng 15 có 9 điểm, thủng 25 bàn, và 91% trận của họ có từ 3 bàn trở lên. Từ hạng 20 lên hạng 15 chỉ cách nhau 4 điểm, nên chưa đội nào ở nửa dưới có thể coi là an toàn.",
-      ],
-    },
-    {
-      tieuDe: "Vòng 12 nên theo dõi gì",
-      anSau: "2026-11-23T06:00:00+07:00",
-      noiDung: [
-        "Trang hiện có 4 trận của vòng 12, chưa có lịch của Inter và Milan. Lúc 21h ngày 21/11 (giờ Việt Nam), Lazio tiếp Lecce. Lazio thắng 4 trong 5 trận gần nhất, Lecce chỉ lấy 4 điểm trong 5 trận gần nhất. Cùng giờ, Como tiếp Cagliari. Cagliari chỉ thắng 1 trong 5 trận gần nhất, nhưng thủ môn Elia Caprile có 48 pha cứu thua, nhiều nhất giải.",
-        "Lúc 0h ngày 22/11, Parma (hạng 16) tiếp Roma, đội đang có phong độ tốt nhất giải. Cuối vòng, Napoli tiếp Torino lúc 2h45, trận giữa hạng 10 và hạng 11, hơn kém nhau 1 điểm.",
+        "Parma và Venezia cùng 11 điểm, Udinese và Fiorentina cùng 12 điểm, Lecce 13 điểm. Parma có hiệu số xG -1,22 mỗi trận, thấp nhất giải. Cagliari (hạng 13, 17 điểm) mới lấy 1 điểm trong 5 trận gần nhất.",
       ],
     },
   ],
@@ -194,45 +174,29 @@ const BUNDESLIGA: PhanTichRieng = {
 };
 
 const LIGUE_1: PhanTichRieng = {
-  tieuDe: "Nhận định Ligue 1 sau vòng 10: PSG hơn Lille 2 điểm, Le Havre mới có 2 điểm",
-  capNhat: "19/11/2026",
-  capNhatIso: "2026-11-19",
+  tieuDe: "Nhận định Ligue 1 sau vòng 14: PSG hơn Marseille 9 điểm, Le Havre đứng cuối",
+  capNhat: "26/12/2026",
+  capNhatIso: "2026-12-26",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 10,
+  sauVong: 14,
   doan: [
     {
-      tieuDe: "Cuộc đua vô địch: PSG dẫn đầu, Lille và Paris FC bám sát",
+      tieuDe: "Cuộc đua vô địch: PSG bỏ xa phần còn lại",
       noiDung: [
-        "Paris Saint-Germain có 23 điểm (7 thắng, 2 hòa, 1 thua), hơn Lille 2 điểm và Paris FC 3 điểm. PSG thắng cả 5 trận gần nhất, ghi 14 bàn và thủng 3. Hiệu số xG trừ xGA của họ là +1,38 mỗi trận, cao nhất giải. Nhưng họ ghi 2,20 bàn mỗi trận trong khi xG là 2,60, tức là kết quả đang thấp hơn chất lượng cơ hội.",
-        "Lille hạng 2 thắng 6, hòa 3, thua 1, nhưng chỉ ghi 14 bàn sau 10 trận, 1,40 mỗi trận. Họ dựa vào hàng thủ: giữ sạch lưới 5 trận, nhiều thứ hai giải. Hiệu số xG của Lille là -0,17, xếp thứ 9. Paris FC hạng 3 có 20 điểm, và Lassine Sinayoko dẫn đầu danh sách ghi bàn với 9 bàn, tức là hơn một nửa trong 17 bàn của đội.",
+        "Paris Saint-Germain có 35 điểm (11 thắng, 2 hòa, 1 thua), hơn Marseille 9 điểm. PSG thắng cả 5 trận gần nhất, ghi 10 bàn, thủng 2, và có hiệu số xG trừ xGA +1,39 mỗi trận, cao nhất giải.",
+        "Estéban Lepaul của Rennes dẫn đầu danh sách ghi bàn với 12 bàn, hơn Amine Gouiri (Marseille) 1 bàn. Florian Thauvin của Lens dẫn đầu kiến tạo với 9 lần.",
       ],
     },
     {
-      tieuDe: "Top 4: Marseille đang thắng nhiều hơn chất lượng chơi",
+      tieuDe: "Cuộc đua top 4: từ hạng 2 đến hạng 6 chỉ cách 3 điểm",
       noiDung: [
-        "Marseille đứng thứ 4 với 18 điểm, cách PSG 5 điểm, và thắng cả 5 trận gần nhất với 15 bàn, nhiều nhất giải ở giai đoạn này. Nhưng cả mùa họ thua 4 trận, và hiệu số xG của họ là -0,55, xếp thứ 17 trong 18 đội. Marseille ghi 2,20 bàn mỗi trận trong khi xG là 1,70. Amine Gouiri có 7 bàn.",
-        "Lyon và Nice cùng 17 điểm. Lyon giữ sạch lưới 4 trận nhưng chỉ có 6 điểm trong 5 trận gần nhất, còn Nice thắng 4 trong 5 trận. Monaco hạng 7 có 16 điểm, hòa 4 trận và chưa thắng trận nào trong 5 trận gần nhất. Rennes hạng 8 cũng 16 điểm, ghi 21 và thủng 21 bàn, 90% trận của họ có từ 3 bàn trở lên.",
+        "Marseille đứng thứ 2 với 26 điểm dù hiệu số xG là -0,39 mỗi trận. Paris FC có 24 điểm và hiệu số xG +0,66, đứng thứ hai giải. Lyon, Monaco và Rennes cùng 23 điểm, Lille và Lorient 22 điểm. Lorient giữ sạch lưới 8 trong 14 trận, nhiều nhất giải.",
       ],
     },
     {
-      tieuDe: "Giữa bảng: Brest, Lorient và Lens",
+      tieuDe: "Cuộc chiến trụ hạng: Le Havre 8 điểm",
       noiDung: [
-        "Brest hạng 9 có 15 điểm nhưng hiệu số xG +0,78, xếp thứ 2 giải, nên đội này chơi tốt hơn thứ hạng. Lorient cùng 15 điểm, giữ sạch lưới 6 trong 10 trận, nhiều nhất giải, nhưng chỉ ghi 9 bàn. Lens hạng 11 có 13 điểm, và Florian Thauvin có 5 bàn. Strasbourg hạng 13 ghi 1,80 bàn mỗi trận, hơn xG 0,52, mức vượt lớn nhất giải.",
-      ],
-    },
-    {
-      tieuDe: "Cuộc chiến trụ hạng: Le Havre cách xa nhóm trên 6 điểm",
-      noiDung: [
-        "Le Havre đứng cuối với 2 điểm sau 10 trận (0 thắng, 2 hòa, 8 thua), thua cả 5 trận gần nhất và thủng 22 bàn. Ba đội Le Mans, Angers và Troyes cùng 8 điểm, hơn Le Havre 6 điểm. Troyes chỉ ghi 7 bàn, 0,70 mỗi trận, và tịt ngòi 6 trong 10 trận. Angers ghi 9 bàn, thủng 19. Le Mans thắng 1, hòa 5 trong 10 trận.",
-        "Auxerre hạng 14 và Strasbourg hạng 13 cùng 10 điểm. Auxerre thủng 24 bàn, nhiều nhất giải, dù Cameron Archer đã ghi 6 bàn.",
-      ],
-    },
-    {
-      tieuDe: "Vòng 11 nên theo dõi gì",
-      anSau: "2026-11-23T06:00:00+07:00",
-      noiDung: [
-        "Troyes tiếp Le Havre lúc 3h05 ngày 21/11 (giờ Việt Nam), trận giữa hạng 17 và hạng 18, đây là cơ hội cho Le Havre cắt chuỗi thua. Nice tiếp PSG lúc 23h15 cùng ngày: Nice thắng 4 trong 5 trận gần nhất, còn PSG thắng cả 5.",
-        "Sáng Chủ nhật 22/11, có bốn trận lúc 2h45: Lens gặp Toulouse, Lille gặp Lyon, Monaco gặp Auxerre và Strasbourg gặp Brest. Lille gặp Lyon là trận giữa hạng 2 và hạng 5, hai đội giữ sạch lưới nhiều thứ hai và thứ ba giải. Strasbourg gặp Brest cũng đáng chú ý: 90% trận của Strasbourg có từ 3 bàn trở lên, Brest là 60%.",
+        "Le Havre đứng cuối với 8 điểm, kém Angers 3 điểm. Họ vừa thắng 2 trận gần nhất sau 3 trận thua. Strasbourg và Auxerre cùng 13 điểm, Troyes 14 điểm. Angers thủng 30 bàn, ngang Rennes, nhiều nhất giải.",
       ],
     },
   ],
