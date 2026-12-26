@@ -1,5 +1,5 @@
 /**
- * Đính chính cho bài blog nằm trong DB, viết trước khi lịch đổi (AFC dời Asian Cup ngày 3/11/2026).
+ * Đính chính cho bài blog nằm trong DB mà thông tin đã cũ (lịch đổi, giải đã trao).
  * Trang bài hiện khung này ở đầu bài. Bài trong DB đã sửa xong thì xoá dòng tương ứng.
  */
 export interface DinhChinh {
@@ -18,5 +18,10 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
   "xem-v-league-2026-27-o-dau-fpt-play": {
     chu: "Lịch đã đổi vì Asian Cup 2027 dời: theo Báo Gia Lai (21/11/2026), VPF đã điều chỉnh lịch giai đoạn 2, V.League 1 kết thúc ngày 9/5/2027 thay vì 22/5/2027.",
     ...LINK_ASIAN_CUP,
+  },
+  "qua-bong-vang-ai-nhieu-nhat": {
+    chu: "Cập nhật: Quả bóng vàng 2026 đã trao ngày 26/10/2026 tại London. Harry Kane đoạt giải nam, Alexia Putellas đoạt giải nữ lần thứ ba. Các đoạn trong bài ghi “chưa có kết quả” là thông tin cũ.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
   },
 };
