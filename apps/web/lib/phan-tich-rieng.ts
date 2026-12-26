@@ -157,46 +157,37 @@ const SERIE_A: PhanTichRieng = {
 };
 
 const BUNDESLIGA: PhanTichRieng = {
-  tieuDe: "Nhận định Bundesliga sau vòng 9: Bayern và Dortmund cùng 21 điểm, Schalke và Gladbach chìm ở đáy",
-  capNhat: "19/11/2026",
-  capNhatIso: "2026-11-19",
+  tieuDe: "Nhận định Bundesliga sau vòng 14: Leverkusen dẫn đầu, bốn đội nằm trong 2 điểm",
+  capNhat: "26/12/2026",
+  capNhatIso: "2026-12-26",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 9,
+  sauVong: 14,
   doan: [
     {
-      tieuDe: "Cuộc đua vô địch: Bayern hơn về hiệu số, Dortmund hơn về độ chắc",
+      tieuDe: "Cuộc đua vô địch: Leverkusen 31 điểm, Bayern đứng thứ 4",
       noiDung: [
-        "Bayern München và Borussia Dortmund cùng có 21 điểm, cùng thắng 6, hòa 3 và chưa thua. Bayern xếp trên nhờ hiệu số +20 so với +9. Họ ghi 29 bàn, 3,22 bàn mỗi trận, và hiệu số xG trừ xGA là +2,59 mỗi trận, xa nhất giải, vì RB Leipzig đứng thứ hai về chỉ số này chỉ có +0,99. Michael Olise có 6 bàn cho Bayern.",
-        "Dortmund chỉ ghi 16 bàn nhưng thủng 7 và giữ sạch lưới 5 trận, ngang Leipzig nhiều nhất giải. Hiệu số xG của họ là +0,10, xếp thứ 8, và 3 trong 5 trận gần nhất đều là hòa, nên chuỗi bất bại của Dortmund mỏng hơn bảng điểm cho thấy.",
+        "Bayer Leverkusen dẫn đầu với 31 điểm (10 thắng, 1 hòa, 3 thua), hơn Freiburg và Borussia Dortmund đúng 1 điểm. Bayern München đứng thứ 4 với 29 điểm, mới thua 1 trận và có hiệu số +21, tốt nhất giải. Leverkusen thắng cả 5 trận gần nhất, ghi 16 bàn và chỉ thủng 3, phong độ tốt nhất Bundesliga lúc này.",
+        "Số liệu xG lại nghiêng về Bayern. Hiệu số xG trừ xGA của họ là +1,50 mỗi trận, trên RB Leipzig (+1,08), Leverkusen (+0,94) và Freiburg (+0,62). Dortmund cùng 30 điểm nhưng hiệu số xG âm (-0,24, thứ 12), bù lại giữ sạch lưới 7 trong 14 trận, nhiều nhất giải.",
       ],
     },
     {
-      tieuDe: "Freiburg, Leipzig và Leverkusen: ai bám được đỉnh bảng",
+      tieuDe: "Leipzig và Augsburg: hai hàng công ghi nhiều",
       noiDung: [
-        "Freiburg đứng thứ 3 với 19 điểm, hơn Leipzig 1 điểm và hơn Leverkusen 3 điểm. Hiệu số xG của Freiburg là +0,71, thứ 3 giải, khá hợp với thứ hạng. RB Leipzig thắng 6, thua 3, ghi 27 bàn (3,00 mỗi trận) và thủng 13. Họ có phong độ tốt nhất giải ở 5 trận gần nhất, 4 thắng 1 thua và 18 bàn. Leipzig đang ghi hơn xG khoảng 0,50 bàn mỗi trận, mức này khó giữ lâu.",
-        "Bayer Leverkusen thứ 5 với 16 điểm, Patrik Schick có 8 bàn, kém vua phá lưới Niclas Füllkrug đúng 1 bàn. Füllkrug ghi 9 trong 17 bàn của Werder Bremen, đội đứng thứ 6 với 15 điểm.",
+        "RB Leipzig đứng thứ 5 với 25 điểm và ghi 38 bàn, nhiều nhất giải. Antonio Nusa có 8 kiến tạo, ngang Harry Kane. Augsburg đứng thứ 6 với 21 điểm, thắng 4 trong 5 trận gần nhất và ghi 14 bàn trong giai đoạn đó.",
+        "Patrik Schick của Leverkusen dẫn đầu danh sách ghi bàn với 14 bàn (xG 11,10), hơn Niclas Füllkrug 3 bàn. Phillip Tietz của Mainz đứng thứ ba với 9 bàn.",
       ],
     },
     {
-      tieuDe: "Nhóm giữa bảng: bốn đội cùng 12 điểm",
+      tieuDe: "Cuộc chiến trụ hạng: Gladbach và Union Berlin bị bỏ lại",
       noiDung: [
-        "VfB Stuttgart, Hoffenheim, Eintracht Frankfurt và Hamburger SV cùng có 12 điểm, xếp từ hạng 8 đến hạng 11. Elversberg đứng thứ 7 với 13 điểm, nhưng hiệu số xG của họ là -0,69 và họ ghi 1,89 bàn mỗi trận trong khi xG chỉ là 1,39. Mainz hạng 12 có 10 điểm, hiệu số xG +0,25 xếp thứ 5 giải, nhưng chỉ thắng 1 trong 5 trận gần nhất.",
-        "Augsburg hạng 14 có 9 điểm, ghi 20 bàn và cũng thủng 20, trung bình 4,4 bàn mỗi trận, và 89% trận của họ có từ 3 bàn trở lên.",
+        "Borussia Mönchengladbach đứng cuối với 6 điểm, Union Berlin hạng 17 có 7 điểm và thủng 37 bàn. Union thua cả 5 trận gần nhất, ghi 5 bàn và thủng 16, hiệu số xG -1,38 cũng thấp nhất giải. Schalke 04 (hạng 16) và Paderborn (hạng 15) cùng 13 điểm, hơn Union 6 điểm. Thủ môn Loris Karius của Schalke có 64 pha cứu thua, nhiều nhất Bundesliga.",
       ],
     },
     {
-      tieuDe: "Cuộc chiến trụ hạng: Gladbach 4 điểm, Schalke không ghi nổi bàn",
+      tieuDe: "Bayern vắng Harry Kane",
+      anSau: "2027-01-16T00:00:00+07:00",
       noiDung: [
-        "Borussia Mönchengladbach đứng cuối với 4 điểm (1 thắng, 1 hòa, 7 thua), ghi 12 bàn và thủng 25. Schalke 04 hạng 17 có 6 điểm và chỉ ghi 5 bàn sau 9 trận, 0,56 mỗi trận, tịt ngòi 6 trận. Họ có đúng 1 điểm trong 5 trận gần nhất, tệ nhất giải. Union Berlin hạng 16 có 7 điểm, chỉ 7 bàn, và hiệu số xG -1,02 là thấp nhất giải.",
-        "Köln hạng 15 và Augsburg hạng 14 cùng 9 điểm, Paderborn hạng 13 có 10 điểm. Từ hạng 18 lên hạng 13 chỉ cách 6 điểm, còn 25 vòng để thay đổi.",
-      ],
-    },
-    {
-      tieuDe: "Vòng 10 nên theo dõi gì",
-      anSau: "2026-11-23T06:00:00+07:00",
-      noiDung: [
-        "Bayern tiếp Köln lúc 2h30 ngày 21/11 (giờ Việt Nam). Lúc 21h30 cùng ngày có năm trận: Leverkusen gặp Paderborn, Eintracht Frankfurt gặp Hoffenheim, Elversberg gặp Freiburg, Union Berlin gặp Leipzig và Gladbach gặp Dortmund. Trận cuối là đội cuối bảng đối đầu đội chưa thua và có hàng thủ giữ sạch lưới nhiều nhất giải.",
-        "Union vừa có ba trận hòa trong 5 trận gần nhất, và sẽ gặp Leipzig, đội ghi 18 bàn trong 5 trận đó. Sáng Chủ nhật 22/11, Schalke tiếp Stuttgart lúc 0h30. Stuttgart thắng 3 trong 5 trận gần nhất, còn Schalke chưa thắng trận nào trong 5 trận ấy.",
+        "Harry Kane chấn thương mắt cá ở trận gặp Köln ngày 20/11 và đã phẫu thuật, dự kiến nghỉ vài tháng. Giải còn 20 vòng, nên khoảng cách 2 điểm với Leverkusen là điều đáng theo dõi khi bóng lăn trở lại.",
       ],
     },
   ],
@@ -248,49 +239,36 @@ const LIGUE_1: PhanTichRieng = {
 };
 
 const CUP_C1: PhanTichRieng = {
-  tieuDe: "Nhận định Cúp C1 sau lượt 4 vòng phân hạng: PSG và Real Madrid cùng 12 điểm, chín đội dồn ở mức 9 điểm",
-  capNhat: "19/11/2026",
-  capNhatIso: "2026-11-19",
+  tieuDe: "Nhận định Cúp C1 sau lượt 6 vòng phân hạng: Real Madrid toàn thắng, Slovan đã bị loại",
+  capNhat: "26/12/2026",
+  capNhatIso: "2026-12-26",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 4,
+  sauVong: 6,
   doan: [
     {
       tieuDe: "Cách đọc bảng 36 đội",
       noiDung: [
-        "Cúp C1 mùa này dùng thể thức vòng phân hạng: 36 đội xếp chung một bảng, mỗi đội đá 8 trận với 8 đối thủ khác nhau. Theo bài thể thức trên banhbong.net, sau 8 lượt top 8 vào thẳng vòng 1/8, các đội hạng 9 đến 24 đá play-off hai lượt, còn hạng 25 trở xuống bị loại. Tại thời điểm viết, mới qua 4 vòng nên mỗi đội còn đúng 4 trận, và chưa đội nào chắc chắn ở các vạch 8, 24. Vì vậy bài này đọc bảng theo từng vạch thay vì chỉ nhìn đội đầu bảng.",
+        "Cúp C1 mùa này dùng thể thức vòng phân hạng: 36 đội xếp chung một bảng, mỗi đội đá 8 trận với 8 đối thủ khác nhau. Sau 8 lượt, top 8 vào thẳng vòng 1/8, các đội hạng 9 đến 24 đá play-off hai lượt, còn hạng 25 trở xuống bị loại. Đã qua 6 lượt, mỗi đội còn 2 trận.",
       ],
     },
     {
-      tieuDe: "Nhóm đầu: PSG và Real Madrid toàn thắng",
+      tieuDe: "Nhóm đầu: Real Madrid chắc suất top 8",
       noiDung: [
-        "Paris Saint-Germain và Real Madrid cùng thắng cả 4 trận, có 12 điểm. PSG ghi 20 bàn, thủng 5, hiệu số +15, tốt nhất bảng. Real Madrid ghi 13, thủng 7, hiệu số +6. Arsenal hạng 3 có 10 điểm (3 thắng, 1 hòa), thủng 3 bàn, ít nhất giải. Como bất ngờ đứng thứ 4 với 9 điểm và ghi 19 bàn, chỉ kém PSG 1 bàn. Anastasios Douvikas của Como dẫn đầu danh sách ghi bàn với 6 bàn, Erling Haaland và Nicolò Tresoldi (Club Brugge) có 5 bàn.",
-        "Vạch top 8 là chỗ chật nhất. Từ hạng 4 đến hạng 12 có chín đội cùng 9 điểm: Como, Barcelona, Aston Villa, Manchester City, Liverpool, Club Brugge, Sporting CP, Real Betis và Borussia Dortmund. Liverpool, Club Brugge và Sporting cùng hiệu số +4. Trên bảng của trang, Liverpool xếp thứ 8 nhờ ghi nhiều bàn hơn (14, so với 11 và 8). Bayern München hạng 13 có 8 điểm, chưa thua (2 thắng, 2 hòa), nên chỉ cách top 8 một điểm.",
+        "Real Madrid thắng cả 6 trận, có 18 điểm và đã chắc chắn nằm trong top 8. Barcelona đứng thứ 2 với 15 điểm, Paris Saint-Germain thứ 3 với 14 điểm, chưa thua và có hiệu số +15, tốt nhất bảng. Como, Real Betis và Borussia Dortmund cùng 13 điểm, Liverpool có 12 điểm.",
+        "Vạch top 8 đang rất sát: Sporting CP (hạng 8) và Arsenal (hạng 9) cùng 11 điểm, chỉ hơn nhau 1 bàn hiệu số. Aston Villa, Manchester City và Galatasaray ngay sau với 10 điểm.",
       ],
     },
     {
-      tieuDe: "Vạch hạng 24: sáu đội cùng 4 điểm",
+      tieuDe: "Vạch hạng 24: tám đội cùng 7 điểm",
       noiDung: [
-        "Roma (hạng 20), Shakhtar Donetsk, Viking, Atlético Madrid, PSV Eindhoven (hạng 24) và Bodø/Glimt (hạng 25) cùng có 4 điểm. Chỉ hiệu số tách PSV (-1) khỏi Bodø/Glimt (-5). Atlético mới có 4 bàn sau 4 trận. Roma ghi 10 bàn nhưng thủng 8, mới thắng 1 trận.",
-        "Ngay dưới vạch này là Porto, Napoli, Villarreal, AEK Athens, RB Leipzig, Sabah, Feyenoord và Lens, cùng 3 điểm. Napoli và RB Leipzig đều là đội mạnh ở giải trong nước, nhưng mới thắng 1 trận mỗi đội. Sau vòng 4, mỗi đội còn 4 trận, nên một chuỗi thắng đủ để đổi hạng rất nhiều.",
+        "Từ hạng 21 đến hạng 28 là tám đội cùng 7 điểm: Shakhtar Donetsk, LASK, Stuttgart, Viking, Napoli, RB Leipzig, Lille và Bodø/Glimt. Viking đang giữ vị trí cuối cùng được đi tiếp (hạng 24), Napoli đứng ngay dưới. Hai đội tách nhau bằng hiệu số (-2 so với -4).",
+        "Bayern München mới có 8 điểm và đứng thứ 18, cùng điểm với Atlético Madrid và Manchester United. Roma và Lens có 6 điểm. Slovan Bratislava thua cả 6 trận, thủng 22 bàn, và không còn cơ hội vào top 24.",
       ],
     },
     {
-      tieuDe: "Đáy bảng: Slovan chưa có điểm, Lille mới có 1 điểm",
+      tieuDe: "Số liệu cá nhân sau lượt 6",
       noiDung: [
-        "Slovan Bratislava thua cả 4 trận, ghi 1 bàn và thủng 17, hiệu số -16, tệ nhất giải. Slavia Praha và Lille cùng có 1 điểm, đều chưa thắng trận nào. Lille đang đứng thứ 2 ở Ligue 1 nhưng ở đây xếp thứ 35. Lens hạng 33 thủng 16 bàn sau 4 trận, hiệu số -12.",
-      ],
-    },
-    {
-      tieuDe: "Số liệu cá nhân sau vòng 4",
-      noiDung: [
-        "Về xG, Serhou Guirassy (Borussia Dortmund) dẫn đầu với 4,50, rồi đến Harry Kane (4,30) và Luis Suárez (4,20). Joshua Kimmich dẫn đầu xA với 2,30, còn Nico Paz của Como dẫn đầu kiến tạo với 5. Thủ môn Yann Sommer của Club Brugge có 27 pha cứu thua, nhiều nhất.",
-      ],
-    },
-    {
-      tieuDe: "Lực lượng trước vòng 5",
-      anSau: "2026-11-26T06:00:00+07:00",
-      noiDung: [
-        "Trang chưa có lịch vòng 5. Danh sách chấn thương của trang ghi 127 cầu thủ có thể vắng ở vòng này, Barcelona và Liverpool mỗi đội có 7 người, nhiều nhất. PSG có 5 người trong danh sách, trong đó Khvicha Kvaratskhelia nghỉ hết mùa.",
+        "Kylian Mbappé dẫn đầu danh sách ghi bàn với 8 bàn. Anastasios Douvikas, Erling Haaland, Nicolò Tresoldi và Luis Suárez cùng có 6 bàn. Nico Paz của Como dẫn đầu kiến tạo với 5. Về xG, Suárez đứng đầu (6,40), sát sau là Mbappé (6,30). Thủ môn Stas Pokatilov của Sabah có 36 pha cứu thua, nhiều nhất.",
       ],
     },
   ],
