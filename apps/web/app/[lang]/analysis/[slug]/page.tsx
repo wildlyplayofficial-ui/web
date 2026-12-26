@@ -34,6 +34,7 @@ import { ChonTran } from "@/components/chon-tran";
 import { suKienTran } from "@/lib/du-doan-schema";
 import { ODuDoanTran } from "@/components/o-du-doan-tran";
 import { ThanBaiMd } from "@/components/than-bai-md";
+import { KhoiDinhChinh } from "@/components/khoi-dinh-chinh";
 
 // ISR (15/11): force-static để fetch no-store bên trong không kéo trang về dựng động mỗi lượt.
 export const dynamic = "force-static";
@@ -331,6 +332,7 @@ function DeskArticleView({
       )}
 
       {quaHan && <KhoiDaKetThuc tin={quaHan} lang={lang} />}
+      <KhoiDinhChinh slug={article.slug} lang={lang} className="mt-6" />
 
       {/* Hero image — branded Desk OG card when no hero_image is set */}
       <div className="mt-6 overflow-hidden rounded-card">
@@ -504,6 +506,8 @@ export default async function AnalysisArticlePage({ params }: Props) {
       </div>
 
       <hr className="my-6 border-line" />
+
+      <KhoiDinhChinh slug={slug} lang={lang} />
 
       <div className="prose-md mt-8">
         <ReactMarkdown

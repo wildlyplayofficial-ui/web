@@ -24,4 +24,14 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     href: "/du-doan",
     nhanLink: "Xem dự đoán bóng đá hôm nay",
   },
+  "xem-mls-2026-o-dau-viet-nam": {
+    chu: "Cập nhật: mùa MLS 2026 đã kết thúc. Vancouver Whitecaps đoạt MLS Cup sau khi thắng New England Revolution 1-0 ở chung kết ngày 18/12/2026 (giờ Bắc Mỹ). Theo lịch MLS công bố, mùa ngắn 2027 đá vòng bảng từ 19/2 đến 8/5/2027.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
+  "lich-thi-dau-psg-2026-27-gio-viet-nam": {
+    chu: "Cập nhật 26/12/2026: bài này viết trước mùa giải, ngày đá trong lịch là ngày dự kiến và có thể đã đổi. Sau vòng 14, PSG dẫn đầu Ligue 1 với 35 điểm, hơn Marseille 9 điểm.",
+    href: "/competitions/ligue-1",
+    nhanLink: "Xem bảng xếp hạng Ligue 1",
+  },
 };
