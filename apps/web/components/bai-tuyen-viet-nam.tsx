@@ -6,7 +6,7 @@ import { FIFA_DAYS_2027 } from "@/lib/lich-thi-dau-bong-da-2027";
 /**
  * Khối bài về tuyển Việt Nam cho hub /doi/vietnam (8/12). Hub trước chỉ có thẻ tin gắn nhãn `vietnam`,
  * mà nhãn đó gắn nhầm vào tin Ngoại hạng Anh / lịch giờ Việt Nam. Các bài dưới đây đều nằm trong sitemap,
- * số liệu lấy đúng từ mô tả của từng bài.
+ * số liệu lấy từ mô tả của từng bài, đã cộng thêm 4 trận FIFA ASEAN Cup 2026 (26/9 đến 5/10).
  */
 type Bai = { slug: string; ten: string; tom: string };
 
@@ -14,13 +14,13 @@ export const BAI_TUYEN_VIET_NAM: { nhom: string; bai: Bai[] }[] = [
   {
     nhom: "Lịch sử đối đầu",
     bai: [
-      { slug: "viet-nam-thai-lan-doi-dau", ten: "Việt Nam - Thái Lan", tom: "61 trận: 26 thắng, 13 hòa, 22 thua. Việt Nam bất bại 4 trận gần nhất." },
+      { slug: "viet-nam-thai-lan-doi-dau", ten: "Việt Nam - Thái Lan", tom: "62 trận: 26 thắng, 13 hòa, 23 thua. Gần nhất thua 0-2 ngày 29/9/2026." },
       { slug: "viet-nam-indonesia-doi-dau", ten: "Việt Nam - Indonesia", tom: "51 trận. Từ 1991 chia đều 11 thắng, 11 hòa, 11 thua." },
-      { slug: "viet-nam-malaysia-doi-dau", ten: "Việt Nam - Malaysia", tom: "27 trận: thắng 19, hòa 3, thua 5, ghi 44 bàn." },
+      { slug: "viet-nam-malaysia-doi-dau", ten: "Việt Nam - Malaysia", tom: "28 trận: thắng 19, hòa 3, thua 6, ghi 44 bàn." },
       { slug: "viet-nam-singapore-doi-dau", ten: "Việt Nam - Singapore", tom: "24 trận: thắng 10, hòa 10, thua 4. Lần thua cuối là năm 1998." },
-      { slug: "viet-nam-philippines-doi-dau", ten: "Việt Nam - Philippines", tom: "19 trận: 15 thắng, 2 hòa, 2 thua, cả hai trận thua ở AFF Cup." },
+      { slug: "viet-nam-philippines-doi-dau", ten: "Việt Nam - Philippines", tom: "20 trận: 16 thắng, 2 hòa, 2 thua, cả hai trận thua ở AFF Cup." },
       { slug: "viet-nam-han-quoc-doi-dau", ten: "Việt Nam - Hàn Quốc", tom: "7 trận: thắng 1, thua 6. Trận thắng duy nhất 1-0 ở Muscat 2003." },
-      { slug: "viet-nam-pakistan-doi-dau", ten: "Việt Nam - Pakistan", tom: "Chưa từng gặp nhau trước 2/10/2026 tại Jakarta." },
+      { slug: "viet-nam-pakistan-doi-dau", ten: "Việt Nam - Pakistan", tom: "Gặp lần đầu ngày 2/10/2026 tại Jakarta, Việt Nam thắng 4-2." },
       { slug: "kyrgyzstan-manh-co-nao", ten: "Kyrgyzstan mạnh cỡ nào?", tom: "Hạng 104 FIFA, từng thắng Việt Nam 2-1, có vé Asian Cup 2027." },
     ],
   },
