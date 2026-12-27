@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { OG_VERSION } from "@/lib/brand";
 import { withLang, type Lang } from "@/lib/i18n";
-import type { AnalysisArticle } from "@/lib/types";
+import type { AnalysisListItem } from "@/lib/types";
 
 const ngay = (iso: string) =>
   new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "numeric", month: "numeric" }).format(new Date(iso));
 
 /** Bài mới nhất của giải (thật, từ analysis_articles) + trang trụ (lịch cả mùa, xem ở đâu). */
-export function BaiMoi({ bai, trangTru, lang }: { bai: AnalysisArticle[]; trangTru: AnalysisArticle[]; lang: Lang }) {
+export function BaiMoi({ bai, trangTru, lang }: { bai: AnalysisListItem[]; trangTru: AnalysisListItem[]; lang: Lang }) {
   return (
     <div>
       {bai.length > 0 && (
