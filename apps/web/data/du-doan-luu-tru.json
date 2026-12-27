@@ -17,5 +17,12 @@
 {"ngay":"2026-12-06","gioUtc":"2026-12-06T19:45:00Z","giai":"France Ligue 1","nha":"Marseille","khach":"Nice","kq":[1,0]},
 {"ngay":"2026-12-07","gioUtc":"2026-12-07T17:30:00Z","giai":"Italy Serie A","nha":"Venezia","khach":"Sassuolo","kq":[2,1]},
 {"ngay":"2026-12-07","gioUtc":"2026-12-07T19:45:00Z","giai":"Italy Serie A","nha":"Fiorentina","khach":"Cagliari","kq":[3,1]},
-{"ngay":"2026-12-07","gioUtc":"2026-12-07T20:00:00Z","giai":"Spain La Liga","nha":"Sevilla","khach":"Malaga","kq":[6,1]}
+{"ngay":"2026-12-07","gioUtc":"2026-12-07T20:00:00Z","giai":"Spain La Liga","nha":"Sevilla","khach":"Malaga","kq":[6,1]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T12:30:00Z","giai":"England Premier League","nha":"Aston Villa","khach":"Leeds","kq":[2,0]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T15:00:00Z","giai":"England Premier League","nha":"Everton","khach":"Sunderland","kq":[0,2]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T15:00:00Z","giai":"England Premier League","nha":"Fulham","khach":"Brighton","kq":[0,4]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T15:00:00Z","giai":"England Premier League","nha":"Ipswich","khach":"Brentford","kq":[0,0]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T15:00:00Z","giai":"England Premier League","nha":"Tottenham","khach":"Bournemouth","kq":[1,0]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T17:30:00Z","giai":"England Premier League","nha":"Hull","khach":"Liverpool","kq":[1,1]},
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T20:00:00Z","giai":"England Premier League","nha":"Newcastle","khach":"Man City","kq":[1,2]}
 ]
