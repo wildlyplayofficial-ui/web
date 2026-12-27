@@ -7,7 +7,7 @@
  * chỉ 3 bài là xem trước một trận).
  */
 import { duDoanCua, type DuDoanDayDu } from "./du-doan-nguon";
-import type { AnalysisArticle, DuDoan } from "./types";
+import type { AnalysisArticle, AnalysisListItem, DuDoan } from "./types";
 import type { MucDuDoan } from "./du-doan";
 
 /** Chữ cá cược: bài dính chữ này không được lên hub (luật pháp lý VN). Slug mất dấu
@@ -104,7 +104,7 @@ export function tongKetTheoTacGia(rows: readonly ({ tacGia: string } & KetQuaCha
 }
 
 /** Một bài → một mục: xếp sắp/đã đá, chấm nếu đã có tỷ số. Hàm thuần. */
-export function dungMuc(b: AnalysisArticle, tySo: readonly TySoThat[], now: number): MucDuDoan {
+export function dungMuc(b: AnalysisListItem, tySo: readonly TySoThat[], now: number): MucDuDoan {
   const duDoan = duDoanCua(b);
   const kickoffUtc = duDoan?.kickoff_utc ?? null;
   const ko = kickoffUtc ? Date.parse(kickoffUtc) : NaN;

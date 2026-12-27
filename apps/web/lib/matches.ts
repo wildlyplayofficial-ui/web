@@ -299,7 +299,7 @@ async function fetchTodaysMatchesImpl(): Promise<Match[]> {
       try {
         const { data: persisted } = await supabase
           .from("match_live_state")
-          .select("*")
+          .select("id,home_team,away_team,kickoff_utc,status,minute,home_score,away_score,competition,events_url")
           .gte("kickoff_utc", fallbackStart.toISOString())
           .lte("kickoff_utc", new Date(now.getTime() + WINDOW_MS).toISOString());
         if (persisted) {
@@ -468,7 +468,7 @@ export async function fetchTodaysMatchesFromDb(): Promise<Match[]> {
   try {
     const { data, error } = await supabase
       .from("match_live_state")
-      .select("*")
+      .select("id,home_team,away_team,kickoff_utc,status,minute,home_score,away_score,competition,events_url")
       .gte("kickoff_utc", dayStart.toISOString())
       .lte("kickoff_utc", windowEnd.toISOString())
       .order("kickoff_utc", { ascending: true });

@@ -8,7 +8,7 @@ import { getSupabase } from "./supabase";
 import { viPersona, viPersonaFields } from "./persona";
 import { mockFlags, mockPicks, mockPosts, mockVoteCounts } from "./mock";
 import type { Lang } from "./i18n";
-import type { MatchData, Pick, Post, PostListItem, SettledPick, TrackRecord, VoteCounts, VoteKind, WatchingRow } from "./types";
+import type { MatchData, NoPlayRow, Pick, Post, PostListItem, SettledPick, TrackRecord, VoteCounts, VoteKind, WatchingRow } from "./types";
 import { buildPlaySlug } from "./play-slug";
 import { chuanHoaAnh } from "./anh-qua-cong";
 
@@ -25,6 +25,13 @@ const SETTLED = ["won", "lost", "push"] as const;
  *  Cột `author` là NOT NULL mặc định 'curator' (add_pick_author.sql) nên lọc neq không
  *  làm rơi dòng nào của Chú Tám Banh. */
 const AN_AUTHOR = "scout";
+
+/** Cột ghi rõ để bớt egress Supabase. Thêm field vào kiểu trong types.ts thì thêm cột ở đây. */
+const PICK_COLS =
+  "id,fixture_id,league,kickoff_utc,home_team,away_team,market,selection,line,odds_publish,odds_close,stake_units,thesis,status,published_at,home_score,away_score,raw_outcome,units_pl,settled_at,publish_score_home,publish_score_away,home_id,away_id,sources,author,confidence";
+/** Chưa gồm `buzz_history` (cột nặng nhất, ~9 KB/dòng) — chỗ nào vẽ buzz thì nối thêm. */
+const WATCHING_COLS =
+  "id,home_team,away_team,league,kickoff_utc,note,note_translations,status,created_at,pick_id,author,close_note,presence";
 
 function utcDayRange(date: Date): { start: string; end: string } {
   const start = new Date(date);
@@ -50,7 +57,7 @@ async function getTodaysPicksImpl(): Promise<Pick[]> {
   // Nick 14/6: hide settled picks from Board (they belong in Archive), newest first
   const { data, error } = await supabase
     .from("picks")
-    .select("*")
+    .select(PICK_COLS)
     .gte("published_at", startIso)
     .eq("status", "published")
     .neq("author", AN_AUTHOR)
@@ -81,7 +88,7 @@ async function getPickBySlugImpl(slug: string): Promise<Pick | null> {
   // This is acceptable because picks table is small (<100 rows during WC).
   const { data, error } = await supabase
     .from("picks")
-    .select("*")
+    .select(PICK_COLS)
     .neq("status", "draft")
     .neq("author", AN_AUTHOR)
     .order("published_at", { ascending: false });
@@ -104,7 +111,7 @@ async function getPickImpl(id: string): Promise<Pick | null> {
   }
   const { data, error } = await supabase
     .from("picks")
-    .select("*")
+    .select(PICK_COLS)
     .eq("id", id)
     .neq("status", "draft")
     .neq("author", AN_AUTHOR)
@@ -216,7 +223,7 @@ export const getTrackRecordForAuthor = unstable_cache(
 async function getPickByIdImpl(id: string): Promise<Pick | null> {
   const supabase = getSupabase();
   if (!supabase) return mockPicks.find((p) => p.id === id) ?? null;
-  const { data, error } = await supabase.from("picks").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await supabase.from("picks").select(PICK_COLS).eq("id", id).maybeSingle();
   if (error) throw new Error(`getPickById: ${error.message}`);
   return (data as Pick) ?? null;
 }
@@ -231,6 +238,8 @@ const POST_TEXT_FIELDS = ["title", "body_md", "meta_title", "meta_description"] 
 
 /** Cột `posts` cho danh sách — KHÔNG kéo `body_md` (nặng nhất, gây vượt egress Supabase). */
 const POST_LIST_COLS = "id,type,slug,lang,title,published_at,status,meta_description";
+/** Trang một bài: thêm thân bài, bỏ bản nháp và các cột chỉ admin dùng. */
+const POST_COLS = `${POST_LIST_COLS},body_md,pick_ids,meta_title,target_keyword,source_refs,author` as const;
 const POST_LIST_TEXT_FIELDS = ["title", "body_md", "meta_description"] as const;
 type PostRow = PostListItem & { status: "published" };
 
@@ -295,7 +304,7 @@ async function getPostImpl(slug: string, lang: Lang): Promise<Post | null> {
   } else {
     const { data, error } = await supabase
       .from("posts")
-      .select("*")
+      .select(POST_COLS)
       .eq("slug", slug)
       .eq("status", "published")
       .neq("author", AN_AUTHOR);
@@ -645,12 +654,12 @@ export const getThesisTranslations = unstable_cache(
 );
 
 /** Related articles sharing the same pick_ids — for auto internal-linking. */
-export async function getPostsByPickIds(pickIds: string[], lang: string): Promise<Post[]> {
+export async function getPostsByPickIds(pickIds: string[], lang: string): Promise<PostListItem[]> {
   const supabase = getSupabase();
   if (!supabase || pickIds.length === 0) return [];
   const { data, error } = await supabase
     .from("posts")
-    .select("*")
+    .select(POST_LIST_COLS)
     .eq("status", "published")
     .eq("lang", lang)
     .neq("author", AN_AUTHOR)
@@ -658,7 +667,7 @@ export async function getPostsByPickIds(pickIds: string[], lang: string): Promis
     .order("published_at", { ascending: false })
     .limit(5);
   if (error) throw new Error(`getPostsByPickIds: ${error.message}`);
-  return (data ?? []) as Post[];
+  return (data ?? []) as PostListItem[];
 }
 
 /** All non-draft picks with slug + last activity date — sitemap + slug generation. */
@@ -669,12 +678,12 @@ export async function getAllPickRefs(): Promise<{ id: string; slug: string; upda
   }
   const { data, error } = await supabase
     .from("picks")
-    .select("*")
+    .select("id,kickoff_utc,home_team,away_team,selection,settled_at")
     .neq("status", "draft")
     .neq("author", AN_AUTHOR)
     .order("kickoff_utc", { ascending: false });
   if (error) throw new Error(`getAllPickRefs: ${error.message}`);
-  return ((data ?? []) as Pick[]).map(
+  return (data ?? []).map(
     (p) => ({ id: p.id, slug: buildPlaySlug(p), updated: p.settled_at ?? p.kickoff_utc }),
   );
 }
@@ -692,7 +701,7 @@ async function getActiveWatchingImpl(): Promise<WatchingRow[]> {
   if (!supabase) return []; // mock mode: no watching teasers
   const { data, error } = await supabase
     .from("watching")
-    .select("*")
+    .select(`${WATCHING_COLS},buzz_history`)
     .eq("status", "active")
     .neq("author", AN_AUTHOR)
     .order("kickoff_utc", { ascending: true });
@@ -707,21 +716,21 @@ export const getActiveWatching = unstable_cache(getActiveWatchingImpl, ["active-
 
 /** No-plays: watching rows evaluated and passed (status='expired') with kickoff today (UTC).
  *  The discipline moat — shown as a real list on /daily-board, close_note = the 1-line pass reason. */
-async function getTodaysNoPlaysImpl(): Promise<WatchingRow[]> {
+async function getTodaysNoPlaysImpl(): Promise<NoPlayRow[]> {
   const supabase = getSupabase();
   if (!supabase) return []; // mock mode: no no-play rows
   const dayStart = new Date().toISOString().slice(0, 10);
   const nextDay = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
   const { data, error } = await supabase
     .from("watching")
-    .select("*")
+    .select(WATCHING_COLS)
     .eq("status", "expired")
     .neq("author", AN_AUTHOR)
     .gte("kickoff_utc", `${dayStart}T00:00:00Z`)
     .lt("kickoff_utc", `${nextDay}T00:00:00Z`)
     .order("kickoff_utc", { ascending: true });
   if (error) throw new Error(`getTodaysNoPlays: ${error.message}`);
-  return (data ?? []) as WatchingRow[];
+  return (data ?? []) as NoPlayRow[];
 }
 
 export const getTodaysNoPlays = unstable_cache(getTodaysNoPlaysImpl, ["todays-no-plays"], {
@@ -781,7 +790,7 @@ async function getMatchBySlugImpl(slug: string): Promise<MatchData | null> {
 
   let watching: WatchingRow | null = null;
   let picks: Pick[] = [];
-  let posts: Post[] = [];
+  let posts: PostListItem[] = [];
 
   if (!supabase) {
     // Mock mode
@@ -825,7 +834,7 @@ async function getMatchBySlugImpl(slug: string): Promise<MatchData | null> {
       // show history even after /unwatch or auto-expire (Nick 18/6).
       supabase
         .from("watching")
-        .select("*")
+        .select(`${WATCHING_COLS},buzz_history`)
         .neq("author", AN_AUTHOR)
         .or(homeOr)
         .or(awayOr)
@@ -836,7 +845,8 @@ async function getMatchBySlugImpl(slug: string): Promise<MatchData | null> {
         .maybeSingle(),
       supabase
         .from("picks")
-        .select("*")
+        // Trang trận đọc thêm phần tổng kết sau trận.
+        .select(`${PICK_COLS},postmortem_approved,loss_type`)
         .neq("author", AN_AUTHOR)
         .or(homeOr)
         .or(awayOr)
@@ -846,7 +856,7 @@ async function getMatchBySlugImpl(slug: string): Promise<MatchData | null> {
         .order("published_at", { ascending: false }),
       supabase
         .from("posts")
-        .select("*")
+        .select(POST_LIST_COLS)
         .eq("status", "published")
         .neq("author", AN_AUTHOR)
         .or([
@@ -862,7 +872,7 @@ async function getMatchBySlugImpl(slug: string): Promise<MatchData | null> {
 
     watching = (watchRes.data as WatchingRow) ?? null;
     picks = (pickRes.data ?? []) as Pick[];
-    posts = (postRes.data ?? []) as Post[];
+    posts = (postRes.data ?? []) as PostListItem[];
   }
 
   // Nothing found at all — return null

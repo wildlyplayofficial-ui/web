@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
-import type { AnalysisArticle } from "./types";
+import type { AnalysisArticle, AnalysisListItem } from "./types";
 import { ganChuyenGia } from "./chuyen-gia";
 import { chuanHoaAnh } from "./anh-qua-cong";
 
@@ -38,6 +38,32 @@ export const getAnalysisArticles = unstable_cache(
   ["analysis-articles-cg"],
   { revalidate: 3600, tags: ["analysis-articles"] },
 );
+
+// Chỉ cột ĐANG CÓ trong CSDL (xin cột lạ là cả câu lỗi 400). Chạy migration du_doan / meta_description thì thêm vào đây.
+const ANALYSIS_LIST_COLS =
+  "slug,kind,tier,title,league,byline,author_type,match_id,linked_pick_id,hero_image,thumb_image,teams,published_at,updated_at,status";
+
+/** Như getAnalysisArticles nhưng không kéo `body`: cho trang giải + dự đoán, chỉ hiện tựa, ảnh, ngày. */
+async function getAnalysisListImpl(limit: number): Promise<AnalysisListItem[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("analysis_articles")
+    .select(ANALYSIS_LIST_COLS)
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    if (error.code === "42P01") return [];
+    throw new Error(`getAnalysisList: ${error.message}`);
+  }
+  return ((data ?? []) as unknown as AnalysisListItem[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
+}
+
+export const getAnalysisList = unstable_cache(getAnalysisListImpl, ["analysis-list-cg"], {
+  revalidate: 3600,
+  tags: ["analysis-articles"],
+});
 
 /** Single published Desk article by slug. */
 async function getAnalysisArticleBySlugImpl(
@@ -100,13 +126,17 @@ export const getAllAnalysisArticleSlugs = unstable_cache(
   { revalidate: 3600, tags: ["analysis-articles"] },
 );
 
+/** Bài trong hub đội: không kéo `body` (~7 KB/bài), hub chỉ hiện tựa, ảnh, ngày. */
+export type AnalysisHubItem = { [K in "slug" | "title" | "byline" | "hero_image" | "published_at" | "updated_at"]: AnalysisArticle[K] };
+const ANALYSIS_HUB_COLS = "slug,title,byline,hero_image,published_at,updated_at";
+
 /** Bài NHẬN ĐỊNH gắn nhãn 1 đội (hub /doi). Cột `teams` chưa có → trả rỗng. */
-async function getAnalysisByTeamImpl(team: string, limit = 40): Promise<AnalysisArticle[]> {
+async function getAnalysisByTeamImpl(team: string, limit = 40): Promise<AnalysisHubItem[]> {
   const supabase = getSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("analysis_articles")
-    .select("*")
+    .select(ANALYSIS_HUB_COLS)
     .contains("teams", [team])
     .eq("status", "published")
     .order("published_at", { ascending: false })
@@ -115,7 +145,7 @@ async function getAnalysisByTeamImpl(team: string, limit = 40): Promise<Analysis
     if (error.code === "42703" || error.message.includes("column") || error.message.includes("does not exist")) return [];
     throw new Error(`getAnalysisByTeam: ${error.message}`);
   }
-  return ((data ?? []) as AnalysisArticle[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
+  return ((data ?? []) as AnalysisHubItem[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
 }
 
 export const getAnalysisByTeam = unstable_cache(getAnalysisByTeamImpl, ["analysis-by-team-cg"], {

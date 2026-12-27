@@ -46,6 +46,9 @@ export interface AnalysisArticle {
   status: "draft" | "published";
 }
 
+/** Bài trong danh sách: không có thân bài (~7 KB/bài), chỗ nào cần trích đoạn thì dùng AnalysisArticle. */
+export type AnalysisListItem = Omit<AnalysisArticle, "body">;
+
 /** Cột `analysis_articles.du_doan`. Tên đội ghi ĐỦ như nguồn tỷ số
  *  ("Manchester United", không "Man Utd") để ghép được với bảng fixtures. */
 export interface DuDoan {
@@ -198,6 +201,9 @@ export interface WatchingRow {
   presence?: boolean;
 }
 
+/** Trận đã xem rồi bỏ qua: trang chỉ in lý do, không vẽ buzz nên không kéo `buzz_history`. */
+export type NoPlayRow = Omit<WatchingRow, "buzz_history">;
+
 /** Crowd poll (decision #5, 11/6): per-pick Follow / Fade / Skip tallies. */
 export type VoteKind = "follow" | "fade" | "skip";
 export type VoteCounts = Record<VoteKind, number>;
@@ -211,7 +217,7 @@ export interface MatchData {
   fixtureId: number;
   watching: WatchingRow | null;
   picks: Pick[];
-  posts: Post[];
+  posts: PostListItem[];
 }
 
 /** Mirrors the `track_record` view. Display rule (decision #2): half-win counts

@@ -11,7 +11,7 @@ import { gioiThieuGiai } from "@/lib/gioi-thieu-giai";
 import { withLang, type Lang } from "@/lib/i18n";
 import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
 import { duongTipGiai } from "@/lib/tip-giai";
-import type { AnalysisArticle } from "@/lib/types";
+import type { AnalysisListItem } from "@/lib/types";
 import { LogoLoi } from "@/components/logo-loi";
 import { BaiMoi } from "./bai-moi";
 import { DuDoanTheoNgay } from "./du-doan-ngay";
@@ -42,8 +42,8 @@ interface Props {
   dauBang: DauBang | null;
   /** Tên đội trong BXH — để khớp tên ngắn của tệp dự đoán ("Man City") ra logo. */
   tenBang: string[];
-  bai: AnalysisArticle[];
-  trangTru: AnalysisArticle[];
+  bai: AnalysisListItem[];
+  trangTru: AnalysisListItem[];
   /** 16/11 gộp trang giải: khối phong độ + thông số xG (trước ở /form/{giai}, /thong-so/{giai}). */
   soLieuDoi?: ReactNode;
 }
