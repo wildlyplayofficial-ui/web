@@ -119,7 +119,9 @@ async function getOddsBoardImpl(): Promise<OddsBoardMatch[]> {
   for (let tu = 0; ; tu += TRANG) {
     const { data, error } = await supabase
       .from("odds_snapshots")
-      .select("*")
+      .select(
+        "home_id,away_id,event_id,competition_id,home_team,away_team,kickoff_utc,bookmaker,market,hdp,home_odds,draw_odds,away_odds,over_odds,under_odds,captured_at",
+      )
       .gte("kickoff_utc", now)
       .lte("kickoff_utc", horizon)
       .order("captured_at", { ascending: true })

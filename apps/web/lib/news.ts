@@ -19,8 +19,9 @@ export interface NewsItem {
   headline_es: string | null;
   body_en: string | null;
   body_vi: string | null;
-  body_th: string | null;
-  body_es: string | null;
+  /** Chỉ có ở trang một bài (getNewsItemBySlug); danh sách không kéo hai bản này. */
+  body_th?: string | null;
+  body_es?: string | null;
   competition_id: string | null;
   match_id: string | null;
   pick_id: string | null;
@@ -40,8 +41,14 @@ export interface NewsItem {
   teams: string[] | null;
 }
 
-export function getHeadline(item: NewsItem, lang: Lang): string {
-  const key = `headline_${lang}` as keyof NewsItem;
+/** Tin trong hub đội: chỉ hiện tựa, ảnh, ngày nên không kéo thân bài. */
+export type NewsHubItem = Omit<NewsItem, "body_en" | "body_vi" | "body_th" | "body_es">;
+
+const NEWS_HUB_COLS =
+  "id,slug,type,headline_en,headline_vi,headline_th,headline_es,competition_id,match_id,pick_id,source,byline,hero_card_url,published_at,status,noindex,created_at,teams";
+
+export function getHeadline(item: NewsHubItem, lang: Lang): string {
+  const key = `headline_${lang}` as keyof NewsHubItem;
   return (item[key] as string) || item.headline_en;
 }
 
@@ -59,7 +66,7 @@ async function getNewsItemsImpl(
 
   let query = supabase
     .from("news_items")
-    .select("*")
+    .select(`${NEWS_HUB_COLS},body_vi,body_en`)
     .eq("status", "published")
     .order("published_at", { ascending: false })
     .limit(limit);
@@ -162,12 +169,12 @@ export const getKickoffByMatchId = unstable_cache(
 );
 
 /** Bài TIN gắn nhãn 1 đội (hub /doi). Cột `teams` chưa tồn tại (trước migration) → trả rỗng. */
-async function getNewsByTeamImpl(team: string, limit = 40): Promise<NewsItem[]> {
+async function getNewsByTeamImpl(team: string, limit = 40): Promise<NewsHubItem[]> {
   const supabase = getSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("news_items")
-    .select("*")
+    .select(NEWS_HUB_COLS)
     .contains("teams", [team])
     .eq("status", "published")
     .order("published_at", { ascending: false })
@@ -176,7 +183,7 @@ async function getNewsByTeamImpl(team: string, limit = 40): Promise<NewsItem[]> 
     if (error.code === "42703" || error.message.includes("column")) return [];
     throw new Error(`getNewsByTeam: ${error.message}`);
   }
-  return ((data ?? []) as NewsItem[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
+  return ((data ?? []) as NewsHubItem[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
 }
 
 export const getNewsByTeam = unstable_cache(getNewsByTeamImpl, ["news-by-team"], {

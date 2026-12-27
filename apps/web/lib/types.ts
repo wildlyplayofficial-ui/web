@@ -198,6 +198,9 @@ export interface WatchingRow {
   presence?: boolean;
 }
 
+/** Trận đã xem rồi bỏ qua: trang chỉ in lý do, không vẽ buzz nên không kéo `buzz_history`. */
+export type NoPlayRow = Omit<WatchingRow, "buzz_history">;
+
 /** Crowd poll (decision #5, 11/6): per-pick Follow / Fade / Skip tallies. */
 export type VoteKind = "follow" | "fade" | "skip";
 export type VoteCounts = Record<VoteKind, number>;
@@ -211,7 +214,7 @@ export interface MatchData {
   fixtureId: number;
   watching: WatchingRow | null;
   picks: Pick[];
-  posts: Post[];
+  posts: PostListItem[];
 }
 
 /** Mirrors the `track_record` view. Display rule (decision #2): half-win counts
