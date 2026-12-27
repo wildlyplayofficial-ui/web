@@ -18,6 +18,7 @@ import { chuyenGiaCua, duongDanChuyenGia, nguoiChuyenGia } from "@/lib/chuyen-gi
 import { jsonLd, suKienTran } from "@/lib/du-doan-schema";
 import { ketQuaDuocIndex, timLuuTru } from "@/lib/du-doan-luu-tru";
 import { taiDuDoan } from "@/lib/du-doan-tai";
+import { getAnalysisArticleBySlug } from "@/lib/analysis-articles";
 import { GIAI_TRANG } from "@/lib/du-doan-loc";
 import { hubCuaGiai } from "@/lib/giai-hub";
 import { cauTomTat, metaTran, tieuDeTran, timTran, tranLienQuan } from "@/lib/du-doan-tran";
@@ -106,7 +107,8 @@ export default async function TrangTran({ params }: Props) {
   }
   const h = timTran(hang, slug);
   if (!h) notFound();
-  const bai = muc.find((m) => m.bai.slug === slug)?.bai ?? null;
+  // Danh sách không mang thân bài: trận có bài thì lấy riêng bài đó.
+  const bai = muc.some((m) => m.bai.slug === slug) ? await getAnalysisArticleBySlug(slug) : null;
   const lienQuan = tranLienQuan(hang, h);
   const soLieu = soLieuTuan(slug);
   const lucLuong = lucLuongCua(slug);

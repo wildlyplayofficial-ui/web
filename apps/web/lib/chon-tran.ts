@@ -5,7 +5,7 @@
  */
 import { laBaiDuDoan } from "./du-doan-cham";
 import { duDoanCua, tenKhach, tenNha } from "./du-doan-nguon";
-import type { AnalysisArticle } from "./types";
+import type { AnalysisListItem } from "./types";
 
 export interface TranChon {
   slug: string;
@@ -21,7 +21,7 @@ const dinhDang = (iso: string, o: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", ...o }).format(new Date(iso));
 const ngayKhoa = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(iso));
 
-export function cacTranChon(bai: readonly AnalysisArticle[], now: number): NhomNgay[] {
+export function cacTranChon(bai: readonly AnalysisListItem[], now: number): NhomNgay[] {
   const homNay = ngayKhoa(new Date(now).toISOString());
   const tran = bai.flatMap((b) => {
     const d = laBaiDuDoan(b) ? duDoanCua(b) : null;

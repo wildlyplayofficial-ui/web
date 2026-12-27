@@ -46,6 +46,9 @@ export interface AnalysisArticle {
   status: "draft" | "published";
 }
 
+/** Bài trong danh sách: không có thân bài (~7 KB/bài), chỗ nào cần trích đoạn thì dùng AnalysisArticle. */
+export type AnalysisListItem = Omit<AnalysisArticle, "body">;
+
 /** Cột `analysis_articles.du_doan`. Tên đội ghi ĐỦ như nguồn tỷ số
  *  ("Manchester United", không "Man Utd") để ghép được với bảng fixtures. */
 export interface DuDoan {

@@ -1,9 +1,9 @@
 import { unstable_cache } from "next/cache";
-import { getAnalysisArticles } from "./analysis-articles";
+import { getAnalysisList } from "./analysis-articles";
 import { getSupabase } from "./supabase";
 import { dungMuc, laBaiDuDoan, type DuDoanChot, type KetQuaCham, type TySoThat } from "./du-doan-cham";
 import { duDoanCua, type DuDoanDayDu } from "./du-doan-nguon";
-import type { AnalysisArticle } from "./types";
+import type { AnalysisListItem } from "./types";
 
 /**
  * Dữ liệu hub /du-doan: bài dự đoán + tỷ số thật để chấm đúng/sai.
@@ -18,7 +18,7 @@ import type { AnalysisArticle } from "./types";
 const TRAN_BAI = 300;
 
 export interface MucDuDoan {
-  bai: AnalysisArticle;
+  bai: AnalysisListItem;
   /** Trận + tỷ số dự đoán (cột du_doan, hoặc lib/data/du-doan.json). */
   duDoan: DuDoanDayDu | null;
   /** Giờ đá. null = bài chưa khai trận → không xếp được sắp/đã đá. */
@@ -69,7 +69,7 @@ const getTySoThat = unstable_cache(getTySoThatImpl, ["du-doan-ty-so-that"], { re
 const ngayLech = (iso: string, ngay: number) => new Date(Date.parse(iso) + ngay * 86_400_000).toISOString();
 
 /** Mục của MỘT bài (ô dự đoán đầu bài): chỉ kéo tỷ số quanh giờ đá của trận đó. */
-export async function getMucMotBai(b: AnalysisArticle): Promise<MucDuDoan> {
+export async function getMucMotBai(b: AnalysisListItem): Promise<MucDuDoan> {
   const ko = duDoanCua(b)?.kickoff_utc;
   const now = Date.now();
   const tySo = ko && Date.parse(ko) < now ? await getTySoThat(ngayLech(ko, -2), ngayLech(ko, 2)).catch(() => []) : [];
@@ -77,14 +77,14 @@ export async function getMucMotBai(b: AnalysisArticle): Promise<MucDuDoan> {
 }
 
 /** Mọi bài dự đoán (cho ô "Chọn trận khác"); lỗi nguồn → rỗng, ô tự ẩn. */
-export function getBaiDuDoan(): Promise<AnalysisArticle[]> {
-  return getAnalysisArticles(undefined, TRAN_BAI)
+export function getBaiDuDoan(): Promise<AnalysisListItem[]> {
+  return getAnalysisList(TRAN_BAI)
     .then((ds) => ds.filter(laBaiDuDoan))
     .catch(() => []);
 }
 
 export async function getMucDuDoan(): Promise<MucDuDoan[]> {
-  const bai = (await getAnalysisArticles(undefined, TRAN_BAI)).filter(laBaiDuDoan);
+  const bai = (await getAnalysisList(TRAN_BAI)).filter(laBaiDuDoan);
   const now = Date.now();
 
   const daDa = bai

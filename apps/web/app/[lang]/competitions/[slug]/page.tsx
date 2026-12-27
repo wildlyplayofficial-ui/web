@@ -11,7 +11,7 @@ import { LeagueTable } from "@/components/standings-league";
 import { KnockoutBracket, MatchCard } from "@/components/knockout-bracket";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { CompetitionNews } from "@/components/competition-news";
-import { getAnalysisArticles } from "@/lib/analysis-articles";
+import { getAnalysisArticleBySlug, getAnalysisList } from "@/lib/analysis-articles";
 import { COMPETITION_LOGOS, localizedCompetitionName } from "@/lib/competition-logos";
 import { cungGiai } from "@/lib/giai-cua-bai";
 import { giaiBxhDuocIndex, laBaiTru, NOINDEX_FOLLOW } from "@/lib/chi-muc";
@@ -194,9 +194,9 @@ export default async function StandingSlugPage({ params }: Props) {
     isWorldCup ? getKnockoutRounds(comp.livescoreId).catch(() => []) : Promise.resolve([]),
     // livescore's table has no form for leagues — derive it from results.
     isWorldCup ? Promise.resolve<Record<string, string>>({}) : getCompetitionForm(comp.livescoreId).catch((): Record<string, string> => ({})),
-    // 300 = cùng tham số với mục lục /analysis → dùng chung bản đệm. Khối "bài
+    // 300 = cùng tham số với hub /du-doan → dùng chung bản đệm. Khối "bài
     // mới" vẫn chỉ xét 30 bài mới nhất như cũ; khối "trang trụ" xét hết.
-    getAnalysisArticles(undefined, 300),
+    getAnalysisList(300),
     // Bảng sân nhà / sân khách tính từ các trận đã đá (chỉ giải châu Âu, bảng phẳng).
     showQualification ? tranCuaGiai(comp.livescoreId).catch(() => tranCuaGiai(comp.livescoreId)).catch(() => []) : Promise.resolve([]),
   ]);
@@ -312,6 +312,9 @@ export default async function StandingSlugPage({ params }: Props) {
   const activeRounds = hasActiveRound
     ? knockoutRounds.filter((r) => !isRoundFinished(r))
     : knockoutRounds;
+
+  // Thẻ tin ở trang giải thường có trích đoạn → chỉ kéo thân bài của đúng 3 bài này.
+  const tinCoThan = (await Promise.all(compArticles.map((a) => getAnalysisArticleBySlug(a.slug)))).filter((a) => a !== null);
 
   return (
     <div className="mx-auto max-w-[1100px] px-5 pb-12">
@@ -497,7 +500,7 @@ export default async function StandingSlugPage({ params }: Props) {
       <DuDoanVongToi bxh={slug} lang={lang} />
       {/* Peter 11/11: tin + bài trụ xuống cuối trang, BXH lên trước. */}
       <div className="mt-12">
-      <CompetitionNews articles={compArticles} lang={lang} title={dict.news.title} />
+      <CompetitionNews articles={tinCoThan} lang={lang} title={dict.news.title} />
 
       {trangTru.length > 0 && (
         <section className="mt-10 rounded-card border border-line bg-card p-5" aria-labelledby="trang-tru-giai">

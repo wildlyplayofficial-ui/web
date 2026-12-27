@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { getSupabase } from "./supabase";
-import type { AnalysisArticle } from "./types";
+import type { AnalysisArticle, AnalysisListItem } from "./types";
 import { ganChuyenGia } from "./chuyen-gia";
 import { chuanHoaAnh } from "./anh-qua-cong";
 
@@ -38,6 +38,32 @@ export const getAnalysisArticles = unstable_cache(
   ["analysis-articles-cg"],
   { revalidate: 3600, tags: ["analysis-articles"] },
 );
+
+// Chỉ cột ĐANG CÓ trong CSDL (xin cột lạ là cả câu lỗi 400). Chạy migration du_doan / meta_description thì thêm vào đây.
+const ANALYSIS_LIST_COLS =
+  "slug,kind,tier,title,league,byline,author_type,match_id,linked_pick_id,hero_image,thumb_image,teams,published_at,updated_at,status";
+
+/** Như getAnalysisArticles nhưng không kéo `body`: cho trang giải + dự đoán, chỉ hiện tựa, ảnh, ngày. */
+async function getAnalysisListImpl(limit: number): Promise<AnalysisListItem[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("analysis_articles")
+    .select(ANALYSIS_LIST_COLS)
+    .eq("status", "published")
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    if (error.code === "42P01") return [];
+    throw new Error(`getAnalysisList: ${error.message}`);
+  }
+  return ((data ?? []) as unknown as AnalysisListItem[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
+}
+
+export const getAnalysisList = unstable_cache(getAnalysisListImpl, ["analysis-list-cg"], {
+  revalidate: 3600,
+  tags: ["analysis-articles"],
+});
 
 /** Single published Desk article by slug. */
 async function getAnalysisArticleBySlugImpl(
