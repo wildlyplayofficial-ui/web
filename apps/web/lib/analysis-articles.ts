@@ -100,13 +100,17 @@ export const getAllAnalysisArticleSlugs = unstable_cache(
   { revalidate: 3600, tags: ["analysis-articles"] },
 );
 
+/** Bài trong hub đội: không kéo `body` (~7 KB/bài), hub chỉ hiện tựa, ảnh, ngày. */
+export type AnalysisHubItem = { [K in "slug" | "title" | "byline" | "hero_image" | "published_at" | "updated_at"]: AnalysisArticle[K] };
+const ANALYSIS_HUB_COLS = "slug,title,byline,hero_image,published_at,updated_at";
+
 /** Bài NHẬN ĐỊNH gắn nhãn 1 đội (hub /doi). Cột `teams` chưa có → trả rỗng. */
-async function getAnalysisByTeamImpl(team: string, limit = 40): Promise<AnalysisArticle[]> {
+async function getAnalysisByTeamImpl(team: string, limit = 40): Promise<AnalysisHubItem[]> {
   const supabase = getSupabase();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("analysis_articles")
-    .select("*")
+    .select(ANALYSIS_HUB_COLS)
     .contains("teams", [team])
     .eq("status", "published")
     .order("published_at", { ascending: false })
@@ -115,7 +119,7 @@ async function getAnalysisByTeamImpl(team: string, limit = 40): Promise<Analysis
     if (error.code === "42703" || error.message.includes("column") || error.message.includes("does not exist")) return [];
     throw new Error(`getAnalysisByTeam: ${error.message}`);
   }
-  return ((data ?? []) as AnalysisArticle[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
+  return ((data ?? []) as AnalysisHubItem[]).map((a) => chuanHoaAnh(ganChuyenGia(a)));
 }
 
 export const getAnalysisByTeam = unstable_cache(getAnalysisByTeamImpl, ["analysis-by-team-cg"], {

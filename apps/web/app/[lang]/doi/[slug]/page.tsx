@@ -3,9 +3,8 @@ import { OG_VERSION } from "@/lib/brand";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildAlternates, PUBLIC_LANGS, resolveLang, withLang, type Lang } from "@/lib/i18n";
-import { getNewsByTeam, getHeadline, type NewsItem } from "@/lib/news";
-import { getAnalysisByTeam } from "@/lib/analysis-articles";
-import type { AnalysisArticle } from "@/lib/types";
+import { getNewsByTeam, getHeadline, type NewsHubItem } from "@/lib/news";
+import { getAnalysisByTeam, type AnalysisHubItem } from "@/lib/analysis-articles";
 import { baiDungDoi, getTeamHub, TEAM_HUBS } from "@/lib/teams";
 import { BaiTuyenVietNam, LichTuyenVietNam } from "@/components/bai-tuyen-viet-nam";
 import { demBaiHub } from "@/lib/hub-doi";
@@ -119,7 +118,7 @@ export default async function TeamHub({ params }: Props) {
   const [news, analysis] = await Promise.all([getNewsByTeam(slug, 40), getAnalysisByTeam(slug, 40)]);
   const rows: Row[] = [
     ...news.map(
-      (n: NewsItem): Row => ({
+      (n: NewsHubItem): Row => ({
         key: `n-${n.id}`,
         url: withLang(`/news/${n.slug}`, lang),
         title: getHeadline(n, lang),
@@ -128,7 +127,7 @@ export default async function TeamHub({ params }: Props) {
       }),
     ),
     ...analysis.map(
-      (a: AnalysisArticle): Row => ({
+      (a: AnalysisHubItem): Row => ({
         key: `a-${a.slug}`,
         url: withLang(`/analysis/${a.slug}`, lang),
         title: a.title,
