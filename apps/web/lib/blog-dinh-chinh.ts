@@ -34,4 +34,9 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     href: "/competitions/ligue-1",
     nhanLink: "Xem bảng xếp hạng Ligue 1",
   },
+  "bxh-lich-thi-dau-v-league-2026-27": {
+    chu: "Cập nhật 28/12/2026: lượt đi đã xong. Công an Hà Nội và Thép Xanh Nam Định cùng 30 điểm sau 13 trận, Ninh Bình 25 điểm, Hà Nội 24 điểm. Vòng 14 bắt đầu từ ngày 8/1/2027. Bảng xếp hạng và lịch trong bài là số ngày 17/10.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
 };
