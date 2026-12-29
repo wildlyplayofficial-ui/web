@@ -25,7 +25,8 @@ import { ThongKeCauThu } from "./thong-ke";
 export interface DauBang {
   nhat: { ten: string; diem: number };
   nhi: { ten: string; diem: number };
-  vong: number;
+  /** null khi các đội đá số trận lệch nhau (đá bù, đá trước) — khi đó không nêu số vòng. */
+  vong: number | null;
   /** Bảng có tab sân nhà / sân khách (Cúp C1 không có). */
   coSan: boolean;
 }
@@ -55,18 +56,20 @@ function cauDauBang(compName: string, mua: string, d: DauBang): string {
   const dau = cach === 0
     ? `${d.nhat.ten} và ${d.nhi.ten} cùng có ${d.nhat.diem} điểm ở hai vị trí đầu bảng`
     : `${d.nhat.ten} đang dẫn đầu ${compName} với ${d.nhat.diem} điểm, hơn ${d.nhi.ten} ${cach} điểm`;
-  return `Bảng xếp hạng ${compName} mùa ${mua} cập nhật sau vòng ${d.vong}: ${dau}. Bảng dưới có đủ các đội${d.coSan ? ", xem riêng thành tích sân nhà và sân khách" : ""}.`;
+  const moc = d.vong === null ? "hiện tại (các đội đá chưa đều số trận)" : `cập nhật sau vòng ${d.vong}`;
+  return `Bảng xếp hạng ${compName} mùa ${mua} ${moc}: ${dau}. Bảng dưới có đủ các đội${d.coSan ? ", xem riêng thành tích sân nhà và sân khách" : ""}.`;
 }
 
 function cauHoi({ compName, mua, data, ngay, dauBang }: Props): CauHoiHub[] {
   const ds: CauHoiHub[] = [];
   if (dauBang) {
     const cach = dauBang.nhat.diem - dauBang.nhi.diem;
+    const moc = dauBang.vong === null ? "Hiện tại" : `Sau ${dauBang.vong} vòng`;
     ds.push({
       hoi: `Ai đang dẫn đầu ${compName} ${mua}?`,
       dap: cach === 0
-        ? `Sau ${dauBang.vong} vòng, ${dauBang.nhat.ten} và ${dauBang.nhi.ten} cùng có ${dauBang.nhat.diem} điểm ở hai vị trí đầu bảng xếp hạng.`
-        : `Sau ${dauBang.vong} vòng, ${dauBang.nhat.ten} dẫn đầu với ${dauBang.nhat.diem} điểm, hơn ${dauBang.nhi.ten} ${cach} điểm.`,
+        ? `${moc}, ${dauBang.nhat.ten} và ${dauBang.nhi.ten} cùng có ${dauBang.nhat.diem} điểm ở hai vị trí đầu bảng xếp hạng.`
+        : `${moc}, ${dauBang.nhat.ten} dẫn đầu với ${dauBang.nhat.diem} điểm, hơn ${dauBang.nhi.ten} ${cach} điểm.`,
     });
   }
   if (ngay.length > 0 && data.vongToi) {
