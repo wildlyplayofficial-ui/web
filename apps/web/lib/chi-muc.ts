@@ -151,8 +151,8 @@ export function blogDuocIndex(slug: string, now: number = Date.now()): boolean {
   return true;
 }
 
-/** Trang giải (/competitions/{slug}) vào sitemap: giải lớn + World Cup. */
-export const GIAI_BXH_SITEMAP = new Set(["premier-league", "la-liga", "serie-a", "bundesliga", "ligue-1", "champions-league", "world-cup-2026"]);
+/** Trang giải (/competitions/{slug}) vào sitemap: giải lớn. World Cup 2026 đã xong, trang noindex nên không mời (27/12). */
+export const GIAI_BXH_SITEMAP = new Set(["premier-league", "la-liga", "serie-a", "bundesliga", "ligue-1", "champions-league"]);
 
 /** 5 giải lớn tự dựng bảng từ trận đã đá khi nguồn trả rỗng, nên luôn có nội dung. */
 const GIAI_BXH_TU_DUNG = new Set(["premier-league", "la-liga", "serie-a", "bundesliga", "ligue-1"]);
