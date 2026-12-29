@@ -54,6 +54,26 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     href: "/du-doan",
     nhanLink: "Xem dự đoán bóng đá hôm nay",
   },
+  "xem-serie-a-2026-27-o-dau-viet-nam": {
+    chu: "Cập nhật 29/12/2026: Lazio dẫn đầu Serie A với 42 điểm sau 16 trận, Inter 37 điểm, Milan 35 điểm. Đoạn ghi giải mới đá ba vòng là số ngày 9/9.",
+    href: "/competitions/serie-a",
+    nhanLink: "Xem bảng xếp hạng Serie A",
+  },
+  "xem-bundesliga-2026-27-o-dau-tv360": {
+    chu: "Cập nhật 29/12/2026: sau 14 trận, Bayer Leverkusen dẫn đầu Bundesliga với 31 điểm, Freiburg và Borussia Dortmund cùng 30 điểm.",
+    href: "/competitions/bundesliga",
+    nhanLink: "Xem bảng xếp hạng Bundesliga",
+  },
+  "xem-ligue-1-2026-27-o-dau-viet-nam": {
+    chu: "Cập nhật 29/12/2026: sau 14 trận, PSG dẫn đầu Ligue 1 với 35 điểm, Marseille 26 điểm, Paris FC 24 điểm.",
+    href: "/competitions/ligue-1",
+    nhanLink: "Xem bảng xếp hạng Ligue 1",
+  },
+  "xem-ngoai-hang-anh-2026-27-o-dau-fpt-play-thay-k-plus": {
+    chu: "Cập nhật 29/12/2026: sau 17 trận, Arsenal dẫn đầu Ngoại hạng Anh với 38 điểm, Manchester City 34 điểm, Brighton 33 điểm.",
+    href: "/competitions/premier-league",
+    nhanLink: "Xem bảng xếp hạng Ngoại hạng Anh",
+  },
   "viet-nam-philippines-doi-dau": {
     chu: "Cập nhật: trận ngày 26/9/2026 đã đá, Việt Nam thắng Philippines 1-0 ở FIFA ASEAN Cup, Đình Bắc ghi bàn.",
     href: "/du-doan",
