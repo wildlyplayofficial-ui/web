@@ -24,6 +24,11 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     href: "/du-doan",
     nhanLink: "Xem dự đoán bóng đá hôm nay",
   },
+  "xem-la-liga-2026-27-o-dau-sctv": {
+    chu: "Cập nhật 29/12/2026: El Clásico lượt đi đã đá ngày 25/10/2026, Real Madrid thắng Barcelona 2-1 tại Camp Nou. Trận lượt về còn ở phía trước, dự kiến ngày 9/5/2027 tại Bernabéu.",
+    href: "/competitions/la-liga",
+    nhanLink: "Xem bảng xếp hạng La Liga",
+  },
   "xem-mls-2026-o-dau-viet-nam": {
     chu: "Cập nhật: mùa MLS 2026 đã kết thúc. Vancouver Whitecaps đoạt MLS Cup sau khi thắng New England Revolution 1-0 ở chung kết ngày 18/12/2026 (giờ Bắc Mỹ). Theo lịch MLS công bố, mùa ngắn 2027 đá vòng bảng từ 19/2 đến 8/5/2027.",
     href: "/du-doan",
