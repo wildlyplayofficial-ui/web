@@ -24,36 +24,36 @@ export interface PhanTichRieng {
 }
 
 const NGOAI_HANG_ANH: PhanTichRieng = {
-  tieuDe: "Nhận định Ngoại hạng Anh sau vòng 16: Arsenal hơn Man City 6 điểm, Manchester United đứng cuối",
-  capNhat: "26/12/2026",
-  capNhatIso: "2026-12-26",
+  tieuDe: "Nhận định Ngoại hạng Anh sau vòng 17: Arsenal hơn Man City 4 điểm, Aston Villa thắng 4 trong 5 trận gần nhất",
+  capNhat: "29/12/2026",
+  capNhatIso: "2026-12-29",
   tacGia: "Ban biên tập banhbong.net",
-  sauVong: 16,
+  sauVong: 17,
   doan: [
     {
-      tieuDe: "Cuộc đua vô địch: Arsenal hơn 6 điểm",
+      tieuDe: "Cuộc đua vô địch: khoảng cách còn 4 điểm",
       noiDung: [
-        "Arsenal có 37 điểm sau 16 trận (11 thắng, 4 hòa, 1 thua), hơn Manchester City 6 điểm và hơn Brighton 7 điểm. Năm trận gần nhất họ hòa 3 rồi thắng 2.",
-        "Hiệu số xG trừ xGA của Man City là +0,73 mỗi trận, cao nhất giải, Arsenal đứng thứ hai với +0,66 và Brighton thứ ba với +0,62. Brighton cũng là đội thủng lưới ít nhất (11 bàn), giữ sạch lưới 10 trong 16 trận và có hiệu số bàn thắng +21, tốt nhất giải. Erling Haaland dẫn đầu danh sách ghi bàn với 15 bàn (xG 12,68).",
+        "Arsenal có 38 điểm sau 17 trận (11 thắng, 5 hòa, 1 thua), hơn Manchester City 4 điểm và hơn Brighton 5 điểm. Năm trận gần nhất Arsenal thắng 2, hòa 3.",
+        "Hiệu số xG trừ xGA mỗi trận của Brighton là +0,77, cao nhất giải, Man City đứng ngay sau với +0,76 và Arsenal thứ ba với +0,66. Brighton cũng thủng lưới ít nhất (11 bàn), giữ sạch lưới 11 trong 17 trận và có hiệu số bàn thắng +25, tốt nhất giải. Erling Haaland dẫn đầu danh sách ghi bàn với 16 bàn (xG 13,43).",
       ],
     },
     {
-      tieuDe: "Top 4: Liverpool giữ chỗ, Leeds bám sau 2 điểm",
+      tieuDe: "Top 4: Aston Villa và Leeds áp sát Liverpool",
       noiDung: [
-        "Liverpool đứng thứ 4 với 29 điểm, Leeds thứ 5 với 27 điểm. Brentford, Aston Villa và Newcastle cùng 25 điểm. Newcastle thắng 4 trong 5 trận gần nhất, phong độ tốt nhất giải, còn Aston Villa ghi 15 bàn trong 5 trận đó, nhiều nhất giải. Florian Wirtz của Liverpool dẫn đầu kiến tạo với 8 lần.",
+        "Liverpool đứng thứ 4 với 30 điểm, Aston Villa thứ 5 với 28 điểm, Leeds thứ 6 với 27 điểm, Brentford và Chelsea cùng 26 điểm. Aston Villa có phong độ tốt nhất giải: 13 trên 15 điểm, ghi 15 bàn và thủng 4 trong 5 trận gần nhất. Liverpool lấy 8 điểm trong cùng quãng đó. Ba cầu thủ cùng dẫn đầu kiến tạo với 8 lần là Manzambi (Aston Villa), Gvardiol (Man City) và Wirtz (Liverpool).",
       ],
     },
     {
-      tieuDe: "Cuộc chiến trụ hạng: Manchester United 11 điểm",
+      tieuDe: "Cuộc chiến trụ hạng: ba đội cuối cùng 13 điểm",
       noiDung: [
-        "Manchester United đứng cuối với 11 điểm (2 thắng, 5 hòa, 9 thua). Hiệu số xG của họ chỉ là -0,06 mỗi trận, nhưng họ ghi 1,31 bàn mỗi trận trong khi xG là 1,87. Ipswich và Crystal Palace cùng 12 điểm, Fulham 13 điểm. Palace thủng 38 bàn, nhiều nhất giải. Ipswich mới có 1 điểm trong 5 trận gần nhất.",
+        "Fulham, Crystal Palace và Ipswich cùng 13 điểm, Manchester United hạng 17 chỉ hơn 1 điểm. Palace thủng 39 bàn, nhiều nhất giải. Ipswich mới có 1 điểm trong 5 trận gần nhất. Manchester United (3 thắng, 5 hòa, 9 thua) ghi 1,35 bàn mỗi trận trong khi xG là 1,79.",
       ],
     },
     {
-      tieuDe: "Vòng 17 nên theo dõi gì",
-      anSau: "2026-12-28T04:00:00+07:00",
+      tieuDe: "Vòng 18 nên theo dõi gì",
+      anSau: "2026-12-31T06:00:00+07:00",
       noiDung: [
-        "Aston Villa tiếp Leeds lúc 19h30 ngày 26/12 (giờ Việt Nam), hai đội cách nhau 2 điểm. Liverpool làm khách trên sân Hull City lúc 0h30 ngày 27/12. Thủ môn Tzolakis của Hull đang có 68 pha cứu thua, nhiều nhất giải. Arsenal đá trên sân Crystal Palace lúc 2h ngày 28/12.",
+        "Rạng sáng 30/12 (giờ Việt Nam), Man City làm khách trên sân Everton lúc 3h15, còn Tottenham tiếp Brighton lúc 2h30. Rạng sáng 31/12, Aston Villa tiếp Liverpool lúc 3h15 trong cuộc gặp của hạng 5 và hạng 4, cách nhau 2 điểm. Arsenal đá trên sân Fulham lúc 2h30, Manchester United tiếp Sunderland cùng giờ.",
       ],
     },
   ],
