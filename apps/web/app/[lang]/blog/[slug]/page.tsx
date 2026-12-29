@@ -18,6 +18,7 @@ import { buildFAQPage } from "@/lib/jsonld";
 import { buildAlternates, getDict, LANGS, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
+import { BaiLienQuan } from "@/components/bai-lien-quan";
 
 // ISR (15/11): force-static để fetch no-store bên trong không kéo trang về dựng động mỗi lượt.
 export const dynamic = "force-static";
@@ -190,6 +191,8 @@ export default async function GuidePage({ params }: Props) {
       </div>
 
       <KhoiLinkDuDoan chu={`${post.title} ${slug}`} lang={lang} />
+
+      <BaiLienQuan slug={slug} lang={lang} />
 
       {/* A4: Internal-linking hub→spoke */}
       <nav className="mt-8 flex flex-wrap gap-3 text-xs">
