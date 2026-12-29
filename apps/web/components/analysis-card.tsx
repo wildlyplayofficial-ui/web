@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { OG_VERSION } from "@/lib/brand";
 import { locales } from "@/lib/format";
+import { nhanLoaiBai } from "@/lib/nhan-loai-bai";
 import { withLang, type Lang } from "@/lib/i18n";
 import type { AnalysisArticle } from "@/lib/types";
 
@@ -51,7 +52,7 @@ export function AnalysisCard({
   href?: string;
 }) {
   const hero = article.hero_image ?? `/api/og/analysis/${article.slug}?locale=${lang}&v=${OG_VERSION}`;
-  const kindLabel = article.kind.charAt(0).toUpperCase() + article.kind.slice(1);
+  const kindLabel = nhanLoaiBai(article.kind);
   const badgeColor = KIND_COLORS[article.kind] ?? KIND_COLORS.roundup;
 
   if (variant === "list") {

@@ -8,6 +8,7 @@ import { getPost, getMatchBySlug, REPORT_SLUG_RE } from "@/lib/data";
 import { getAnalysisArticleBySlug } from "@/lib/analysis-articles";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { locales } from "@/lib/format";
+import { nhanLoaiBai } from "@/lib/nhan-loai-bai";
 import { buildAlternates, getDict, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import type { AnalysisArticle } from "@/lib/types";
 import { isViBlockedGuide } from "@/lib/vi-blocked-guides";
@@ -306,7 +307,7 @@ function DeskArticleView({
       <header className="mt-6">
         <div className="mb-3 flex items-center gap-2">
           <span className="inline-block rounded-md border border-brand/30 bg-brand/10 px-3 py-1 font-display text-xs font-bold uppercase tracking-wide text-brand">
-            {article.kind}
+            {nhanLoaiBai(article.kind)}
           </span>
           <span className="text-xs text-muted">{article.league}</span>
         </div>
