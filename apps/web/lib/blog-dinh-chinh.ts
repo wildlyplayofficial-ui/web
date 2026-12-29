@@ -54,4 +54,34 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     href: "/du-doan",
     nhanLink: "Xem dự đoán bóng đá hôm nay",
   },
+  "viet-nam-philippines-doi-dau": {
+    chu: "Cập nhật: trận ngày 26/9/2026 đã đá, Việt Nam thắng Philippines 1-0 ở FIFA ASEAN Cup, Đình Bắc ghi bàn.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
+  "viet-nam-pakistan-doi-dau": {
+    chu: "Cập nhật: trận ngày 2/10/2026 đã đá, Việt Nam thắng ngược Pakistan 4-2 ở FIFA ASEAN Cup.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
+  "viet-nam-indonesia-doi-dau": {
+    chu: "Cập nhật: FIFA ASEAN Cup 2026 đã kết thúc. Indonesia vô địch sau khi hòa Thái Lan 2-2 ở chung kết và thắng luân lưu 4-2. Việt Nam xếp thứ tư.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
+  "thanh-tich-cao-nhat-cua-tuyen-viet-nam": {
+    chu: "Cập nhật: trên bảng xếp hạng FIFA tháng 10/2026, Việt Nam đứng hạng 99 thế giới với 1.231,29 điểm. Con số “khoảng 98” trong bài là ước tính trước ngày công bố.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
+  "kyrgyzstan-manh-co-nao": {
+    chu: "Cập nhật: trận ngày 17/11/2026 đã đá, Việt Nam thua Kyrgyzstan 1-2. Đình Bắc mở tỷ số, Kyrgyzstan ghi hai bàn cuối trận.",
+    href: "/du-doan",
+    nhanLink: "Xem dự đoán bóng đá hôm nay",
+  },
+  "jj-gabriel-la-ai": {
+    chu: "Cập nhật: JJ Gabriel đã tròn 16 tuổi ngày 6/10/2026. Các đoạn trong bài ghi 15 tuổi là số tại thời điểm viết.",
+    href: "/competitions/premier-league",
+    nhanLink: "Xem bảng xếp hạng Ngoại hạng Anh",
+  },
 };
