@@ -24,5 +24,8 @@
 {"ngay":"2026-12-26","gioUtc":"2026-12-26T15:00:00Z","giai":"England Premier League","nha":"Ipswich","khach":"Brentford","kq":[0,0]},
 {"ngay":"2026-12-26","gioUtc":"2026-12-26T15:00:00Z","giai":"England Premier League","nha":"Tottenham","khach":"Bournemouth","kq":[1,0]},
 {"ngay":"2026-12-26","gioUtc":"2026-12-26T17:30:00Z","giai":"England Premier League","nha":"Hull","khach":"Liverpool","kq":[1,1]},
-{"ngay":"2026-12-26","gioUtc":"2026-12-26T20:00:00Z","giai":"England Premier League","nha":"Newcastle","khach":"Man City","kq":[1,2]}
+{"ngay":"2026-12-26","gioUtc":"2026-12-26T20:00:00Z","giai":"England Premier League","nha":"Newcastle","khach":"Man City","kq":[1,2]},
+{"ngay":"2026-12-29","gioUtc":"2026-12-29T19:30:00Z","giai":"England Premier League","nha":"Hull","khach":"Leeds","kq":[0,5]},
+{"ngay":"2026-12-29","gioUtc":"2026-12-29T19:30:00Z","giai":"England Premier League","nha":"Tottenham","khach":"Brighton","kq":[1,1]},
+{"ngay":"2026-12-29","gioUtc":"2026-12-29T20:15:00Z","giai":"England Premier League","nha":"Everton","khach":"Man City","kq":[0,0]}
 ]
