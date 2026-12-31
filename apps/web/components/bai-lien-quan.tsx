@@ -3,6 +3,7 @@ import { chonBaiLienQuan } from "@/lib/bai-lien-quan";
 import { blogVaoSitemap } from "@/lib/chi-muc";
 import { getBlogs } from "@/lib/data";
 import { withLang, type Lang } from "@/lib/i18n";
+import { tieuDeBai } from "@/lib/tieu-de-bai";
 
 /** Khối "Bài liên quan" cuối trang blog: chỉ dẫn tới bài còn trong sitemap. */
 export async function BaiLienQuan({ slug, lang }: { slug: string; lang: Lang }) {
@@ -16,7 +17,7 @@ export async function BaiLienQuan({ slug, lang }: { slug: string; lang: Lang }) 
         {ds.map((b) => (
           <li key={b.slug}>
             <Link href={withLang(`/blog/${b.slug}`, lang)} className="inline-flex min-h-11 items-center text-sm text-brand hover:underline">
-              {b.title}
+              {tieuDeBai(b.title)}
             </Link>
           </li>
         ))}
