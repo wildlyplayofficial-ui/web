@@ -36,6 +36,7 @@ import { suKienTran } from "@/lib/du-doan-schema";
 import { ODuDoanTran } from "@/components/o-du-doan-tran";
 import { ThanBaiMd } from "@/components/than-bai-md";
 import { KhoiDinhChinh } from "@/components/khoi-dinh-chinh";
+import { tieuDeBai } from "@/lib/tieu-de-bai";
 
 // ISR (15/11): force-static để fetch no-store bên trong không kéo trang về dựng động mỗi lượt.
 export const dynamic = "force-static";
@@ -139,7 +140,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { post } = resolved;
-  const title = post.meta_title ?? post.title;
+  const title = tieuDeBai(post.meta_title ?? post.title);
   const description = post.meta_description
     ?? post.body_md.replace(/[#*_>\-`]/g, "").trim().slice(0, 160);
   // Bài `blog` sống ở CẢ HAI đường dẫn: /blog/{slug} và /analysis/{slug}. Trong
@@ -453,7 +454,7 @@ export default async function AnalysisArticlePage({ params }: Props) {
     : null;
 
   const schemaData = buildArticleSchema(
-    post.meta_title ?? post.title,
+    tieuDeBai(post.meta_title ?? post.title),
     post.meta_description ?? undefined,
     post.published_at,
     postAuthorName(post),
@@ -465,7 +466,7 @@ export default async function AnalysisArticlePage({ params }: Props) {
     <article className="mx-auto max-w-[720px] px-5 py-12">
       <JsonLd data={schemaData} />
 
-      <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: dict.analysis.title, url: "/analysis" }, { name: post.title, url: `/analysis/${slug}` }]} />
+      <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: dict.analysis.title, url: "/analysis" }, { name: tieuDeBai(post.title), url: `/analysis/${slug}` }]} />
 
       <Link
         href={withLang("/analysis", lang)}
@@ -485,7 +486,7 @@ export default async function AnalysisArticlePage({ params }: Props) {
             {dict.watching.badge}
           </span>
         )}
-        <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
+        <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{tieuDeBai(post.title)}</h1>
         {published && (
           <p className="mt-3 text-sm text-muted">
             <time dateTime={post.published_at ?? undefined}>{published}</time>
