@@ -30,6 +30,10 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     chu: "Lịch đã đổi vì Asian Cup 2027 dời: theo Báo Gia Lai (21/11/2026), VPF đã điều chỉnh lịch giai đoạn 2, V.League 1 kết thúc ngày 9/5/2027 thay vì 22/5/2027.",
     ...LINK_ASIAN_CUP,
   },
+  "kyrgyzstan-manh-co-nao": {
+    chu: "Bài này viết ngày 11/11/2026, trước trận Việt Nam gặp Kyrgyzstan tối 17/11. Các đoạn nói về trận đó và bảng xếp hạng FIFA ngày 18/11 như việc sắp tới là thông tin cũ. Asian Cup 2027 cũng đã dời sang 23/12/2027 – 21/1/2028.",
+    ...LINK_ASIAN_CUP,
+  },
   "xem-cup-c1-2026-27-o-dau-vtvcab": {
     chu: "Cập nhật 1/1/2027: lượt 1 đến 6 của league phase đã đá xong, còn lượt 7 và 8 trong tháng 1/2027. Đoạn trong bài ghi lượt tiếp theo là lượt 5 là thông tin cũ.",
     href: "/competitions/champions-league",
