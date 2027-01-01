@@ -66,3 +66,9 @@ const HUB: Record<string, string> = {
   "UEFA Champions League": "champions-league",
 };
 export const hubGiai = (giai: string): string | null => HUB[giai] ?? null;
+
+/** Giờ đá (ms) của trận mới nhất đã có kết quả trong giải — mốc để biết số liệu hub có bị bỏ lại không. */
+export function tranDaDaMoiNhat(slugHub: string, ds: readonly TranLuuTru[] = KHO): number | undefined {
+  const gio = ds.flatMap((t) => (t.gioUtc && hubGiai(t.giai) === slugHub ? [Date.parse(t.gioUtc)] : []));
+  return gio.length > 0 ? Math.max(...gio) : undefined;
+}

@@ -115,7 +115,7 @@ export function HubGiai(p: Props) {
       <header className="pt-6 pb-4">
         <h1 className="font-display text-[26px] font-bold leading-tight sm:text-3xl">{`Lịch thi đấu, kết quả, dự đoán ${compName} ${mua}`}</h1>
         <p className="mt-2 text-sm text-muted">
-          {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, data.ngayChot ? `số liệu cầu thủ chốt ngày ${data.ngayChot}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
+          {[`Mùa ${mua}`, data.vongXong && !data.ngayChot ? `cập nhật sau vòng ${data.vongXong}` : null, data.ngayChot ? `số liệu cầu thủ chốt ngày ${data.ngayChot}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
         </p>
         {/* Peter 15/11 "cái này để lên trên / kiểu 2 option khác cho user chọn". */}
         <nav aria-label={`Dự đoán khác ${compName}`} className="mt-4 flex flex-wrap items-center gap-2">

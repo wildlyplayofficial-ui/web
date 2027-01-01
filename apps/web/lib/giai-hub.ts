@@ -1,5 +1,6 @@
 import DATA from "../data/giai-hub.json";
 import type { HangDuDoan } from "./du-doan-hang";
+import { tranDaDaMoiNhat } from "./du-doan-luu-tru";
 import { GIAI_TRANG, tranCuaGiai, type GiaiTrang } from "./du-doan-loc";
 import { badgeNho, teamBadge } from "./team-badges";
 
@@ -74,7 +75,7 @@ const HUB = DATA as unknown as Record<string, HubGiaiData>;
 export function hubCuaGiai(slugBxh: string, bayGio: number = Date.now()): { data: HubTheoTuoi; giai: GiaiTrang } | null {
   const data = HUB[slugBxh];
   const giai = GIAI_TRANG.find((g) => g.bxh === slugBxh);
-  return data && giai ? { data: theoTuoiSoLieu(data, bayGio), giai } : null;
+  return data && giai ? { data: theoTuoiSoLieu(data, bayGio, tranDaDaMoiNhat(slugBxh)), giai } : null;
 }
 
 /** Quá hạn này kể từ giờ máy cập nhật thì là số cũ (cùng mốc 14 ngày với phân tích viết tay). */
@@ -83,10 +84,14 @@ const HAN_HUB_CU_MS = 14 * 24 * 60 * 60 * 1000;
 /** `ngayChot` (dd/mm/yyyy, giờ VN) chỉ có khi số đã cũ; trang dựa vào đó để ghi rõ ngày. */
 export type HubTheoTuoi = HubGiaiData & { ngayChot?: string };
 
+/** Giải đã đá thêm mà quá chừng này máy vẫn chưa ghi số mới: nguồn đang bị chặn (1/1: FotMob 403). */
+const TRE_SAU_TRAN_MS = 36 * 60 * 60 * 1000;
+
 /** Số cũ thì bỏ phần nói về vòng SẮP đá (số vòng tới, sắp treo giò), giữ số đã xảy ra. */
-export function theoTuoiSoLieu(data: HubGiaiData, bayGio: number): HubTheoTuoi {
+export function theoTuoiSoLieu(data: HubGiaiData, bayGio: number, tranMoiNhat?: number): HubTheoTuoi {
   const luc = Date.parse(data.capNhat);
-  if (bayGio - luc <= HAN_HUB_CU_MS) return data;
+  const biBoLai = tranMoiNhat !== undefined && tranMoiNhat - luc > TRE_SAU_TRAN_MS;
+  if (bayGio - luc <= HAN_HUB_CU_MS && !biBoLai) return data;
   const [nam, thang, ngay] = new Date(luc + 7 * 60 * 60 * 1000).toISOString().slice(0, 10).split("-");
   return { ...data, vongToi: null, sapTreo: undefined, ngayChot: `${ngay}/${thang}/${nam}` };
 }
