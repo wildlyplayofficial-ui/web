@@ -22,6 +22,16 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     chu: "Lịch đã đổi: ngày 3/11/2026, AFC dời Asian Cup 2027 sang 23/12/2027 – 21/1/2028 (chờ FIFA phê duyệt). Đoạn trong bài ghi giải đá từ tháng 1/2027 là thông tin cũ.",
     ...LINK_ASIAN_CUP,
   },
+  "viet-nam-indonesia-doi-dau": {
+    chu: "Cập nhật: FIFA ASEAN Cup 2026 đã kết thúc ngày 5/10/2026. Indonesia vô địch, Việt Nam thua Malaysia ở trận tranh hạng ba, nên hai đội không gặp nhau tại giải. Các đoạn trong bài nói về lần gặp kế tiếp ở giải này là thông tin cũ.",
+    href: "/doi/vietnam",
+    nhanLink: "Xem trang tuyển Việt Nam",
+  },
+  "jj-gabriel-la-ai": {
+    chu: "Bài này viết ngày 22/9/2026. JJ Gabriel đã tròn 16 tuổi ngày 6/10/2026; chuyện hợp đồng và tương lai ở Man United có thể đã khác so với bài.",
+    href: "/competitions/premier-league",
+    nhanLink: "Xem lịch và bảng xếp hạng Ngoại hạng Anh",
+  },
   "xem-asian-cup-2027-o-dau-tv360": {
     chu: "Lịch đã đổi: ngày 3/11/2026, AFC dời Asian Cup 2027 sang 23/12/2027 – 21/1/2028 (chờ FIFA phê duyệt). Ngày giờ trận đấu theo lịch tháng 1/2027 không còn áp dụng.",
     ...LINK_ASIAN_CUP,
