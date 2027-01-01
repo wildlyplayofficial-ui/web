@@ -67,6 +67,19 @@ const HUB: Record<string, string> = {
 };
 export const hubGiai = (giai: string): string | null => HUB[giai] ?? null;
 
+/** Kết quả trong kho của giải, đá sau mốc `sauMs`: lấy đợt gần nhất (7 ngày tính từ trận mới nhất), cũ trước. */
+export function ketQuaTuKho(slugHub: string, sauMs: number, ds: readonly TranLuuTru[] = KHO) {
+  const moi = ds.flatMap((t) =>
+    t.gioUtc && hubGiai(t.giai) === slugHub && Date.parse(t.gioUtc) > sauMs
+      ? [{ nha: t.nha, khach: t.khach, bn: t.kq[0], bk: t.kq[1], gioUtc: t.gioUtc }]
+      : [],
+  );
+  const cuoi = Math.max(...moi.map((m) => Date.parse(m.gioUtc)));
+  return moi
+    .filter((m) => cuoi - Date.parse(m.gioUtc) < 7 * 24 * 60 * 60 * 1000)
+    .sort((a, b) => Date.parse(a.gioUtc) - Date.parse(b.gioUtc));
+}
+
 /** Giờ đá (ms) của trận mới nhất đã có kết quả trong giải — mốc để biết số liệu hub có bị bỏ lại không. */
 export function tranDaDaMoiNhat(slugHub: string, ds: readonly TranLuuTru[] = KHO): number | undefined {
   const gio = ds.flatMap((t) => (t.gioUtc && hubGiai(t.giai) === slugHub ? [Date.parse(t.gioUtc)] : []));

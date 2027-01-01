@@ -175,7 +175,7 @@ export function HubGiai(p: Props) {
         </Khoi>
         {p.soLieuDoi}
         {data.ketQua.length > 0 && (
-          <Khoi id="ket-qua" tieuDe={`Kết quả ${compName} vòng ${data.vongXong}`}>
+          <Khoi id="ket-qua" tieuDe={data.kqTuKho ? `Kết quả ${compName} mới nhất` : `Kết quả ${compName} vòng ${data.vongXong}`}>
             <KetQuaVong ds={data.ketQua} logo={data.logo} />
           </Khoi>
         )}
