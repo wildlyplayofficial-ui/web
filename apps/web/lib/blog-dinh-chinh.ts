@@ -30,6 +30,11 @@ export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
     chu: "Lịch đã đổi vì Asian Cup 2027 dời: theo Báo Gia Lai (21/11/2026), VPF đã điều chỉnh lịch giai đoạn 2, V.League 1 kết thúc ngày 9/5/2027 thay vì 22/5/2027.",
     ...LINK_ASIAN_CUP,
   },
+  "xem-cup-c1-2026-27-o-dau-vtvcab": {
+    chu: "Cập nhật 1/1/2027: lượt 1 đến 6 của league phase đã đá xong, còn lượt 7 và 8 trong tháng 1/2027. Đoạn trong bài ghi lượt tiếp theo là lượt 5 là thông tin cũ.",
+    href: "/competitions/champions-league",
+    nhanLink: "Xem lịch và bảng xếp hạng Cúp C1",
+  },
   "qua-bong-vang-ai-nhieu-nhat": {
     chu: "Cập nhật: Quả bóng vàng 2026 đã trao ngày 26/10/2026 tại London. Harry Kane đoạt giải nam, Alexia Putellas đoạt giải nữ lần thứ ba. Các đoạn trong bài ghi “chưa có kết quả” là thông tin cũ.",
     href: "/du-doan",
