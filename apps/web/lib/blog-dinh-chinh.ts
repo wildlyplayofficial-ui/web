@@ -6,11 +6,22 @@ export interface DinhChinh {
   chu: string;
   href: string;
   nhanLink: string;
+  /** Có khi mô tả của bài cũng sai: thay mô tả (dòng Google hiện) và bỏ FAQ schema rút từ thân bài. */
+  moTa?: string;
 }
 
 const LINK_ASIAN_CUP = { href: "/lich-thi-dau-asian-cup-2027", nhanLink: "Xem lịch Asian Cup 2027 mới" };
 
 export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
+  "viet-nam-han-quoc-doi-dau": {
+    chu: "Lịch đã đổi: ngày 3/11/2026, AFC dời Asian Cup 2027 sang 23/12/2027 – 21/1/2028 (chờ FIFA phê duyệt). Việt Nam gặp Hàn Quốc không còn đá ngày 15/1/2027 như trong bài, ngày mới chưa công bố.",
+    moTa: "Việt Nam gặp Hàn Quốc 7 trận từ 1991: thắng 1, thua 6, hiệu số 2-23. Hai đội cùng bảng E Asian Cup 2027, giải đã dời sang 23/12/2027 – 21/1/2028.",
+    ...LINK_ASIAN_CUP,
+  },
+  "viet-nam-malaysia-doi-dau": {
+    chu: "Lịch đã đổi: ngày 3/11/2026, AFC dời Asian Cup 2027 sang 23/12/2027 – 21/1/2028 (chờ FIFA phê duyệt). Đoạn trong bài ghi giải đá từ tháng 1/2027 là thông tin cũ.",
+    ...LINK_ASIAN_CUP,
+  },
   "xem-asian-cup-2027-o-dau-tv360": {
     chu: "Lịch đã đổi: ngày 3/11/2026, AFC dời Asian Cup 2027 sang 23/12/2027 – 21/1/2028 (chờ FIFA phê duyệt). Ngày giờ trận đấu theo lịch tháng 1/2027 không còn áp dụng.",
     ...LINK_ASIAN_CUP,

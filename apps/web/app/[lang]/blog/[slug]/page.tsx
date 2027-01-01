@@ -12,6 +12,7 @@ import remarkGfm from "remark-gfm";
 import { getPost } from "@/lib/data";
 import { blogDuocIndex, NOINDEX_FOLLOW } from "@/lib/chi-muc";
 import { KhoiDinhChinh } from "@/components/khoi-dinh-chinh";
+import { DINH_CHINH_BLOG } from "@/lib/blog-dinh-chinh";
 import { trichCauHoiNhanh } from "@/lib/faq-from-markdown";
 import { locales } from "@/lib/format";
 import { buildFAQPage } from "@/lib/jsonld";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Not found" };
 
   const title = tieuDeBai(post.meta_title ?? post.title);
-  const description = post.meta_description
+  const description = DINH_CHINH_BLOG[slug]?.moTa ?? post.meta_description
     ?? post.body_md.replace(/[#*_>\-`]/g, "").trim().slice(0, 160);
   const canonical = `${BASE}${withLang(`/blog/${slug}`, lang)}`;
 
@@ -97,7 +98,7 @@ function buildArticleSchema(post: {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: tieuDeBai(post.meta_title ?? post.title),
-    description: post.meta_description ?? undefined,
+    description: DINH_CHINH_BLOG[slug]?.moTa ?? post.meta_description ?? undefined,
     datePublished: post.published_at ?? undefined,
     dateModified: post.published_at ?? undefined,
     inLanguage: post.lang,
@@ -137,7 +138,7 @@ export default async function GuidePage({ params }: Props) {
   // hiện FAQ rich result cho site nhà nước và y tế, nên cái này KHÔNG ra ô FAQ
   // trên trang kết quả — nó để AI/LLM trích lại câu trả lời. Chữ lấy từ DB nên
   // phải escape `<` y như schema Article ở trên.
-  const cauHoiNhanh = trichCauHoiNhanh(post.body_md);
+  const cauHoiNhanh = DINH_CHINH_BLOG[slug]?.moTa ? [] : trichCauHoiNhanh(post.body_md);
   const faqSchema = cauHoiNhanh.length
     ? JSON.stringify(buildFAQPage(cauHoiNhanh)).replace(/</g, "\\u003c")
     : null;
