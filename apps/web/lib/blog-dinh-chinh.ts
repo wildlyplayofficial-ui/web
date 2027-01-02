@@ -11,8 +11,48 @@ export interface DinhChinh {
 }
 
 const LINK_ASIAN_CUP = { href: "/lich-thi-dau-asian-cup-2027", nhanLink: "Xem lịch Asian Cup 2027 mới" };
+const LINK_TUYEN = { href: "/doi/vietnam", nhanLink: "Xem trang tuyển Việt Nam" };
+const LINK_DU_DOAN = { href: "/du-doan", nhanLink: "Xem dự đoán bóng đá hôm nay" };
 
 export const DINH_CHINH_BLOG: Record<string, DinhChinh> = {
+  "viet-nam-thai-lan-doi-dau": {
+    chu: "Cập nhật: hai đội đã gặp nhau ngày 29/9/2026 tại FIFA ASEAN Cup, Việt Nam thua 0-2. Tổng cộng 62 trận: 26 thắng, 13 hòa, 23 thua. Số 61 trận và chuỗi bất bại trong bài là số trước trận này.",
+    moTa: "Việt Nam và Thái Lan đã gặp nhau 62 trận: 26 thắng, 13 hòa, 23 thua. Lần gặp gần nhất, Việt Nam thua 0-2 ngày 29/9/2026.",
+    ...LINK_TUYEN,
+  },
+  "viet-nam-philippines-doi-dau": {
+    chu: "Cập nhật: sau trận ngày 26/9/2026 tại FIFA ASEAN Cup, hai đội đã gặp nhau 20 trận, Việt Nam thắng 16, hòa 2, thua 2. Số 19 trận trong bài là số trước trận này.",
+    moTa: "Việt Nam và Philippines đã gặp nhau 20 trận: Việt Nam thắng 16, hòa 2, thua 2. Hai trận thua đều ở AFF Cup.",
+    ...LINK_TUYEN,
+  },
+  "viet-nam-pakistan-doi-dau": {
+    chu: "Cập nhật: trận đầu tiên giữa hai đội đã đá ngày 2/10/2026 tại Jakarta, Việt Nam thắng 4-2. Bài này viết trước trận.",
+    moTa: "Việt Nam gặp Pakistan lần đầu ngày 2/10/2026 tại Jakarta và thắng 4-2.",
+    ...LINK_TUYEN,
+  },
+  "bxh-lich-thi-dau-v-league-2026-27": {
+    chu: "Bài này cập nhật lần cuối ngày 17/10/2026. Bảng xếp hạng và lịch vòng 4, vòng 5 trong bài không còn là thông tin mới nhất.",
+    moTa: "Bảng xếp hạng V-League 2026/27 và lịch vòng 4, vòng 5 tại thời điểm 17/10/2026.",
+    ...LINK_DU_DOAN,
+  },
+  "xem-europa-league-2026-27-o-dau": {
+    chu: "Bài này cập nhật lần cuối ngày 14/10/2026. Lượt đấu ngày 15/10 mà bài gọi là lượt kế tiếp đã qua.",
+    ...LINK_DU_DOAN,
+  },
+  "cau-thu-dat-nhat-the-gioi-2026": {
+    chu: "Bài này dùng số liệu đến đầu tháng 9/2026, chưa tính các thương vụ từ kỳ chuyển nhượng tháng 1/2027.",
+    ...LINK_DU_DOAN,
+  },
+  "lich-thi-dau-bong-da-cuoi-tuan-10-13-10": {
+    chu: "Đây là lịch cuối tuần 10-13/10/2026, các trận trong bài đã qua.",
+    moTa: "Lịch 10 trận đáng xem cuối tuần 10-13/10/2026 (đã qua), giờ Việt Nam.",
+    ...LINK_DU_DOAN,
+  },
+  "lich-thi-dau-bong-da-cuoi-tuan-31-10-2-11": {
+    chu: "Đây là lịch cuối tuần 31/10 – 2/11/2026, các trận trong bài đã qua.",
+    moTa: "Lịch 10 trận đáng xem cuối tuần 31/10 – 2/11/2026 (đã qua), giờ Việt Nam.",
+    ...LINK_DU_DOAN,
+  },
   "viet-nam-han-quoc-doi-dau": {
     chu: "Lịch đã đổi: ngày 3/11/2026, AFC dời Asian Cup 2027 sang 23/12/2027 – 21/1/2028 (chờ FIFA phê duyệt). Việt Nam gặp Hàn Quốc không còn đá ngày 15/1/2027 như trong bài, ngày mới chưa công bố.",
     moTa: "Việt Nam gặp Hàn Quốc 7 trận từ 1991: thắng 1, thua 6, hiệu số 2-23. Hai đội cùng bảng E Asian Cup 2027, giải đã dời sang 23/12/2027 – 21/1/2028.",
