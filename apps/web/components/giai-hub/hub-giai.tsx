@@ -25,7 +25,8 @@ import { ThongKeCauThu } from "./thong-ke";
 export interface DauBang {
   nhat: { ten: string; diem: number };
   nhi: { ten: string; diem: number };
-  vong: number;
+  /** null khi các đội đá số trận lệch nhau (đá bù, đá trước) — khi đó không nêu số vòng. */
+  vong: number | null;
   /** Bảng có tab sân nhà / sân khách (Cúp C1 không có). */
   coSan: boolean;
 }
@@ -55,18 +56,20 @@ function cauDauBang(compName: string, mua: string, d: DauBang): string {
   const dau = cach === 0
     ? `${d.nhat.ten} và ${d.nhi.ten} cùng có ${d.nhat.diem} điểm ở hai vị trí đầu bảng`
     : `${d.nhat.ten} đang dẫn đầu ${compName} với ${d.nhat.diem} điểm, hơn ${d.nhi.ten} ${cach} điểm`;
-  return `Bảng xếp hạng ${compName} mùa ${mua} cập nhật sau vòng ${d.vong}: ${dau}. Bảng dưới có đủ các đội${d.coSan ? ", xem riêng thành tích sân nhà và sân khách" : ""}.`;
+  const moc = d.vong === null ? "hiện tại (các đội đá chưa đều số trận)" : `cập nhật sau vòng ${d.vong}`;
+  return `Bảng xếp hạng ${compName} mùa ${mua} ${moc}: ${dau}. Bảng dưới có đủ các đội${d.coSan ? ", xem riêng thành tích sân nhà và sân khách" : ""}.`;
 }
 
 function cauHoi({ compName, mua, data, ngay, dauBang }: Props): CauHoiHub[] {
   const ds: CauHoiHub[] = [];
   if (dauBang) {
     const cach = dauBang.nhat.diem - dauBang.nhi.diem;
+    const moc = dauBang.vong === null ? "Hiện tại" : `Sau ${dauBang.vong} vòng`;
     ds.push({
       hoi: `Ai đang dẫn đầu ${compName} ${mua}?`,
       dap: cach === 0
-        ? `Sau ${dauBang.vong} vòng, ${dauBang.nhat.ten} và ${dauBang.nhi.ten} cùng có ${dauBang.nhat.diem} điểm ở hai vị trí đầu bảng xếp hạng.`
-        : `Sau ${dauBang.vong} vòng, ${dauBang.nhat.ten} dẫn đầu với ${dauBang.nhat.diem} điểm, hơn ${dauBang.nhi.ten} ${cach} điểm.`,
+        ? `${moc}, ${dauBang.nhat.ten} và ${dauBang.nhi.ten} cùng có ${dauBang.nhat.diem} điểm ở hai vị trí đầu bảng xếp hạng.`
+        : `${moc}, ${dauBang.nhat.ten} dẫn đầu với ${dauBang.nhat.diem} điểm, hơn ${dauBang.nhi.ten} ${cach} điểm.`,
     });
   }
   if (ngay.length > 0 && data.vongToi) {
@@ -112,7 +115,7 @@ export function HubGiai(p: Props) {
       <header className="pt-6 pb-4">
         <h1 className="font-display text-[26px] font-bold leading-tight sm:text-3xl">{`Lịch thi đấu, kết quả, dự đoán ${compName} ${mua}`}</h1>
         <p className="mt-2 text-sm text-muted">
-          {[`Mùa ${mua}`, data.vongXong ? `cập nhật sau vòng ${data.vongXong}` : null, data.ngayChot ? `số liệu cầu thủ chốt ngày ${data.ngayChot}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
+          {[`Mùa ${mua}`, data.vongXong && !data.ngayChot ? `cập nhật sau vòng ${data.vongXong}` : null, data.ngayChot ? `số liệu cầu thủ chốt ngày ${data.ngayChot}` : null, "giờ Việt Nam"].filter(Boolean).join(" · ")}
         </p>
         {/* Peter 15/11 "cái này để lên trên / kiểu 2 option khác cho user chọn". */}
         <nav aria-label={`Dự đoán khác ${compName}`} className="mt-4 flex flex-wrap items-center gap-2">
@@ -172,7 +175,7 @@ export function HubGiai(p: Props) {
         </Khoi>
         {p.soLieuDoi}
         {data.ketQua.length > 0 && (
-          <Khoi id="ket-qua" tieuDe={`Kết quả ${compName} vòng ${data.vongXong}`}>
+          <Khoi id="ket-qua" tieuDe={data.kqTuKho ? `Kết quả ${compName} mới nhất` : `Kết quả ${compName} vòng ${data.vongXong}`}>
             <KetQuaVong ds={data.ketQua} logo={data.logo} />
           </Khoi>
         )}

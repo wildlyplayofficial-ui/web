@@ -6,20 +6,12 @@ import { getAnalysisArticles } from "@/lib/analysis-articles";
 import { taiDuDoan } from "@/lib/du-doan-tai";
 import { duongTran } from "@/lib/du-doan-tran";
 import { locales } from "@/lib/format";
+import { nhanLoaiBai } from "@/lib/nhan-loai-bai";
 import { getDict, withLang, type Lang } from "@/lib/i18n";
 import { canonicalTrang } from "@/lib/canonical-trang";
 import type { AnalysisArticle } from "@/lib/types";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
-
-/** Nhãn tiếng Việt của loại bài Desk. */
-const DESK_KIND_LABELS: Record<string, string> = {
-  preview: "Trước trận",
-  recap: "Sau trận",
-  roundup: "Tổng hợp",
-  analysis: "Phân tích",
-  news: "Tin",
-};
 
 /** Badge colors for Desk article kinds. */
 const DESK_KIND_COLORS: Record<string, string> = {
@@ -91,7 +83,7 @@ function extractExcerpt(body: string | null, maxLen = 140): string {
 /** Card for a Desk-authored analysis article (spec §2B). */
 function DeskCard({ article, lang, href }: { article: AnalysisArticle; lang: Lang; href: string }) {
   const excerpt = extractExcerpt(article.body);
-  const kindLabel = DESK_KIND_LABELS[article.kind] ?? "Bài viết";
+  const kindLabel = nhanLoaiBai(article.kind);
   const badgeColor = DESK_KIND_COLORS[article.kind] ?? DESK_KIND_COLORS.roundup;
 
   return (

@@ -89,14 +89,15 @@ function tomTatBang(rows: StandingTeam[], compName: string): string | null {
   if (rows.length < 4 || new Set(rows.map((r) => r.groupName).filter(Boolean)).size > 1) return null;
   const bang = rows.slice().sort((a, b) => a.rank - b.rank);
   const [nhat, nhi, ba] = bang;
-  const vong = Math.max(...bang.map((r) => r.played));
-  if (vong === 0) return null;
+  if (bang.every((r) => r.played === 0)) return null;
+  // Có đội đá sớm/đá bù thì số trận lệch nhau: không ghi số vòng, tránh báo vòng chưa diễn ra.
+  const moc = bang.every((r) => r.played === nhat.played) ? `sau ${nhat.played} vòng` : "hiện tại";
   const cach = nhat.points - nhi.points;
   const dau = cach === 0
     ? `${nhat.name} và ${nhi.name} cùng ${nhat.points} điểm ở hai vị trí đầu`
     : `${nhat.name} dẫn đầu với ${nhat.points} điểm, hơn ${nhi.name} ${cach} điểm`;
   const cuoi = bang[bang.length - 1];
-  return `Bảng xếp hạng ${compName} sau ${vong} vòng: ${dau}, ${ba.name} thứ ba (${ba.points} điểm); ${cuoi.name} đứng cuối với ${cuoi.points} điểm. Kèm lịch thi đấu giờ Việt Nam, phong độ 5 trận và dự đoán tỷ số từng trận.`;
+  return `Bảng xếp hạng ${compName} ${moc}: ${dau}, ${ba.name} thứ ba (${ba.points} điểm); ${cuoi.name} đứng cuối với ${cuoi.points} điểm. Kèm lịch thi đấu giờ Việt Nam, phong độ 5 trận và dự đoán tỷ số từng trận.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -264,7 +265,7 @@ export default async function StandingSlugPage({ params }: Props) {
           giai={hub.giai}
           data={hub.data}
           ngay={duDoanTheoNgay(hang, hub.giai, homNayVN())}
-          dauBang={nhat && nhi && nhat.played > 0 ? { nhat: { ten: nhat.name, diem: nhat.points }, nhi: { ten: nhi.name, diem: nhi.points }, vong: Math.max(...sortedRows.map((r) => r.played)), coSan } : null}
+          dauBang={nhat && nhi && nhat.played > 0 ? { nhat: { ten: nhat.name, diem: nhat.points }, nhi: { ten: nhi.name, diem: nhi.points }, vong: sortedRows.every((r) => r.played === nhat.played) ? nhat.played : null, coSan } : null}
           tenBang={sortedRows.map((r) => r.name)}
           bai={baiCuaGiai.filter((a) => !laBaiTru(a.slug)).slice(0, 4)}
           trangTru={baiCuaGiai.filter((a) => laBaiTru(a.slug))}

@@ -11,6 +11,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPost } from "@/lib/data";
 import { blogDuocIndex, NOINDEX_FOLLOW } from "@/lib/chi-muc";
+import { KhoiDinhChinh } from "@/components/khoi-dinh-chinh";
 import { DINH_CHINH_BLOG } from "@/lib/blog-dinh-chinh";
 import { trichCauHoiNhanh } from "@/lib/faq-from-markdown";
 import { locales } from "@/lib/format";
@@ -18,6 +19,8 @@ import { buildFAQPage } from "@/lib/jsonld";
 import { buildAlternates, getDict, LANGS, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
 import { KhoiLinkDuDoan } from "@/components/khoi-link-du-doan";
+import { BaiLienQuan } from "@/components/bai-lien-quan";
+import { tieuDeBai } from "@/lib/tieu-de-bai";
 
 // ISR (15/11): force-static để fetch no-store bên trong không kéo trang về dựng động mỗi lượt.
 export const dynamic = "force-static";
@@ -41,8 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost(slug, lang);
   if (!post) return { title: "Not found" };
 
-  const title = post.meta_title ?? post.title;
-  const description = post.meta_description
+  const title = tieuDeBai(post.meta_title ?? post.title);
+  const description = DINH_CHINH_BLOG[slug]?.moTa ?? post.meta_description
     ?? post.body_md.replace(/[#*_>\-`]/g, "").trim().slice(0, 160);
   const canonical = `${BASE}${withLang(`/blog/${slug}`, lang)}`;
 
@@ -94,8 +97,8 @@ function buildArticleSchema(post: {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: post.meta_title ?? post.title,
-    description: post.meta_description ?? undefined,
+    headline: tieuDeBai(post.meta_title ?? post.title),
+    description: DINH_CHINH_BLOG[slug]?.moTa ?? post.meta_description ?? undefined,
     datePublished: post.published_at ?? undefined,
     dateModified: post.published_at ?? undefined,
     inLanguage: post.lang,
@@ -131,13 +134,11 @@ export default async function GuidePage({ params }: Props) {
   // Schema built from DB field names only — no user-generated HTML. < escaped to prevent injection.
   const schema = JSON.stringify(buildArticleSchema(post, slug, lang)).replace(/</g, "\\u003c");
 
-  const dinhChinh = DINH_CHINH_BLOG[slug];
-
   // FAQPage rút từ mục "## Câu hỏi nhanh" trong thân bài. Từ 8/2023 Google chỉ
   // hiện FAQ rich result cho site nhà nước và y tế, nên cái này KHÔNG ra ô FAQ
   // trên trang kết quả — nó để AI/LLM trích lại câu trả lời. Chữ lấy từ DB nên
   // phải escape `<` y như schema Article ở trên.
-  const cauHoiNhanh = trichCauHoiNhanh(post.body_md);
+  const cauHoiNhanh = DINH_CHINH_BLOG[slug]?.moTa ? [] : trichCauHoiNhanh(post.body_md);
   const faqSchema = cauHoiNhanh.length
     ? JSON.stringify(buildFAQPage(cauHoiNhanh)).replace(/</g, "\\u003c")
     : null;
@@ -149,7 +150,7 @@ export default async function GuidePage({ params }: Props) {
       {faqSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />
       )}
-      <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: dict.blog.title, url: "/blog" }, { name: post.title, url: `/blog/${slug}` }]} />
+      <BreadcrumbJsonLd items={[{ name: "Home", url: "/" }, { name: dict.blog.title, url: "/blog" }, { name: tieuDeBai(post.title), url: `/blog/${slug}` }]} />
 
       <Link
         href={withLang("/blog", lang)}
@@ -159,7 +160,7 @@ export default async function GuidePage({ params }: Props) {
       </Link>
 
       <header className="mt-6">
-        <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{post.title}</h1>
+        <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{tieuDeBai(post.title)}</h1>
         {published && (
           <p className="mt-3 text-sm text-muted">
             <time dateTime={post.published_at ?? undefined}>{published}</time>
@@ -170,14 +171,7 @@ export default async function GuidePage({ params }: Props) {
 
       <hr className="my-6 border-line" />
 
-      {dinhChinh && (
-        <aside className="rounded-card border border-brand/50 bg-card p-4 text-[15px] leading-relaxed text-ink">
-          <p>{dinhChinh.chu}</p>
-          <Link href={withLang(dinhChinh.href, lang)} className="mt-1 inline-block font-semibold text-brand hover:underline">
-            {dinhChinh.nhanLink} &rarr;
-          </Link>
-        </aside>
-      )}
+      <KhoiDinhChinh slug={slug} lang={lang} />
 
       <div className="prose-md mt-8">
         <ReactMarkdown
@@ -199,6 +193,8 @@ export default async function GuidePage({ params }: Props) {
       </div>
 
       <KhoiLinkDuDoan chu={`${post.title} ${slug}`} lang={lang} />
+
+      <BaiLienQuan slug={slug} lang={lang} />
 
       {/* A4: Internal-linking hub→spoke */}
       <nav className="mt-8 flex flex-wrap gap-3 text-xs">

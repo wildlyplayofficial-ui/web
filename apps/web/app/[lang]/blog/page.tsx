@@ -12,6 +12,8 @@ import { locales } from "@/lib/format";
 import { getDict, resolveLang, withLang, type Lang } from "@/lib/i18n";
 import type { PostListItem } from "@/lib/types";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
+import { tieuDeBai } from "@/lib/tieu-de-bai";
+import { DINH_CHINH_BLOG } from "@/lib/blog-dinh-chinh";
 
 export const revalidate = 3600;
 
@@ -61,7 +63,7 @@ function extractExcerpt(body: string | null | undefined, maxLen = 140): string {
 }
 
 function BlogCard({ post, lang, href }: { post: PostListItem; lang: Lang; href: string }) {
-  const excerpt = post.meta_description || extractExcerpt(post.body_md);
+  const excerpt = DINH_CHINH_BLOG[post.slug]?.moTa ?? (post.meta_description || extractExcerpt(post.body_md));
   return (
     <Link
       href={withLang(href, lang)}
@@ -76,7 +78,7 @@ function BlogCard({ post, lang, href }: { post: PostListItem; lang: Lang; href: 
         </time>
       </div>
       <h2 className="mt-3 font-display text-xl font-bold transition-colors group-hover:text-brand">
-        {post.title}
+        {tieuDeBai(post.title)}
       </h2>
       {excerpt && (
         <p className="mt-2 text-sm text-muted line-clamp-2">{excerpt}</p>
